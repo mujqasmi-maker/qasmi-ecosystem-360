@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QASMI ECOSYSTEM 360 &amp; ISLAMIC HUB</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+/* adhan.js v4.4.3 — bundled inline so prayer-time calculation never depends on an external CDN (fixes "adhan is not defined" in sandboxed/offline viewers) */
+!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t="undefined"!=typeof globalThis?globalThis:t||self).adhan={})}(this,function(t){"use strict";function e(t,e,n){return(e=function(t){var e=function(t,e){if("object"!=typeof t||!t)return t;var n=t[Symbol.toPrimitive];if(void 0!==n){var r=n.call(t,e);if("object"!=typeof r)return r;throw new TypeError("@@toPrimitive must return a primitive value.")}return("string"===e?String:Number)(t)}(t,"string");return"symbol"==typeof e?e:e+""}(e))in t?Object.defineProperty(t,e,{value:n,enumerable:!0,configurable:!0,writable:!0}):t[e]=n,t}function n(t,e){var n=Object.keys(t);if(Object.getOwnPropertySymbols){var r=Object.getOwnPropertySymbols(t);e&&(r=r.filter(function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable})),n.push.apply(n,r)}return n}function r(t){for(var r=1;r<arguments.length;r++){var i=null!=arguments[r]?arguments[r]:{};r%2?n(Object(i),!0).forEach(function(n){e(t,n,i[n])}):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(i)):n(Object(i)).forEach(function(e){Object.defineProperty(t,e,Object.getOwnPropertyDescriptor(i,e))})}return t}const i={Shafi:"shafi",Hanafi:"hanafi"};const a={MiddleOfTheNight:"middleofthenight",SeventhOfTheNight:"seventhofthenight",TwilightAngle:"twilightangle",recommended:t=>t.latitude>48?a.SeventhOfTheNight:a.MiddleOfTheNight};class s{constructor(t,e){this.latitude=t,this.longitude=e}}const o={Nearest:"nearest",Up:"up",None:"none"};function h(t,e){const n=t.getFullYear(),r=t.getMonth(),i=t.getDate()+e,a=t.getHours(),s=t.getMinutes(),o=t.getSeconds();return new Date(n,r,i,a,s,o)}function u(t,e){return l(t,60*e)}function l(t,e){return new Date(t.getTime()+1e3*e)}function c(t){let e=arguments.length>1&&void 0!==arguments[1]?arguments[1]:o.Nearest;const n=t.getUTCSeconds();let r=n>=30?60-n:-1*n;return e===o.Up?r=60-n:e===o.None&&(r=0),l(t,r)}function d(t){return t%4==0&&(t%100!=0||t%400==0)}function g(t){let e=0;const n=[31,d(t.getFullYear())?29:28,31,30,31,30,31,31,30,31,30,31];for(let r=0;r<t.getMonth();r++)e+=n[r];return e+=t.getDate(),e}function m(t){return t instanceof Date&&!isNaN(t.valueOf())}function f(t){return t*Math.PI/180}function M(t){return 180*t/Math.PI}function p(t,e){return t-e*Math.floor(t/e)}function b(t){return p(t,360)}const w={General:"general",Ahmer:"ahmer",Abyad:"abyad"},A={meanSolarLongitude(t){const e=t;return b(280.4664567+36000.76983*e+3032e-7*Math.pow(e,2))},meanLunarLongitude:t=>b(218.3165+481267.8813*t),ascendingLunarNodeLongitude(t){const e=t;return b(125.04452-1934.136261*e+.0020708*Math.pow(e,2)+Math.pow(e,3)/45e4)},meanSolarAnomaly(t){const e=t;return b(357.52911+35999.05029*e-1537e-7*Math.pow(e,2))},solarEquationOfTheCenter(t,e){const n=t,r=f(e);return(1.914602-.004817*n-14e-6*Math.pow(n,2))*Math.sin(r)+(.019993-101e-6*n)*Math.sin(2*r)+289e-6*Math.sin(3*r)},apparentSolarLongitude(t,e){const n=t,r=125.04-1934.136*n;return b(e+A.solarEquationOfTheCenter(n,A.meanSolarAnomaly(n))-.00569-.00478*Math.sin(f(r)))},meanObliquityOfTheEcliptic(t){const e=t;return 23.439291-.013004167*e-1.639e-7*Math.pow(e,2)+5.036e-7*Math.pow(e,3)},apparentObliquityOfTheEcliptic(t,e){const n=125.04-1934.136*t;return e+.00256*Math.cos(f(n))},meanSiderealTime(t){const e=t;return b(280.46061837+360.98564736629*(36525*e+2451545-2451545)+387933e-9*Math.pow(e,2)-Math.pow(e,3)/3871e4)},nutationInLongitude(t,e,n,r){const i=e,a=n,s=r;return-17.2/3600*Math.sin(f(s))-1.32/3600*Math.sin(2*f(i))-.23/3600*Math.sin(2*f(a))+.21/3600*Math.sin(2*f(s))},nutationInObliquity(t,e,n,r){const i=e,a=n,s=r;return 9.2/3600*Math.cos(f(s))+.57/3600*Math.cos(2*f(i))+.1/3600*Math.cos(2*f(a))-.09/3600*Math.cos(2*f(s))},altitudeOfCelestialBody(t,e,n){const r=t,i=e,a=n,s=Math.sin(f(r))*Math.sin(f(i)),o=Math.cos(f(r))*Math.cos(f(i))*Math.cos(f(a));return M(Math.asin(s+o))},approximateTransit(t,e,n){const r=t,i=p((n+-1*r-e)/360,1),a=p((12-r/15)/24,1);return i-a>.5?i-1:a-i>.5?i+1:i},correctedTransit(t,e,n,r,i,a){const s=t,o=r,h=i,u=a,l=-1*e,c=b(n+360.985647*s),d=b(A.interpolateAngles(o,h,u,s));var g;return 24*(s+((g=c-l-d)>=-180&&g<=180?g:g-360*Math.round(g/360))/-360)},correctedHourAngle(t,e,n,r,i,a,s,o,h,u,l){const c=t,d=e,g=i,m=a,p=s,w=o,j=h,T=u,S=l,v=-1*n.longitude,y=Math.sin(f(d))-Math.sin(f(n.latitude))*Math.sin(f(j)),D=Math.cos(f(n.latitude))*Math.cos(f(j)),O=M(Math.acos(y/D)),N=r?c+O/360:c-O/360,P=b(g+360.985647*N),C=b(A.interpolateAngles(m,p,w,N)),L=A.interpolate(j,T,S,N),F=P-v-C;return 24*(N+(A.altitudeOfCelestialBody(n.latitude,L,F)-d)/(360*Math.cos(f(L))*Math.cos(f(n.latitude))*Math.sin(f(F))))},interpolate(t,e,n,r){const i=t-e,a=n-t;return t+r/2*(i+a+r*(a-i))},interpolateAngles(t,e,n,r){const i=b(t-e),a=b(n-t);return t+r/2*(i+a+r*(a-i))},julianDay(t,e,n){let r=arguments.length>3&&void 0!==arguments[3]?arguments[3]:0;const i=Math.trunc,a=i(e>2?t:t-1),s=i(e>2?e:e+12),o=n+r/24,h=i(a/100),u=i(2-h+i(h/4));return i(365.25*(a+4716))+i(30.6001*(s+1))+o+u-1524.5},julianCentury:t=>(t-2451545)/36525,seasonAdjustedMorningTwilight(t,e,n,r){const i=75+28.65/55*Math.abs(t),a=75+19.44/55*Math.abs(t),s=75+32.74/55*Math.abs(t),o=75+48.1/55*Math.abs(t),h=function(){const r=A.daysSinceSolstice(e,n,t);return r<91?i+(a-i)/91*r:r<137?a+(s-a)/46*(r-91):r<183?s+(o-s)/46*(r-137):r<229?o+(s-o)/46*(r-183):r<275?s+(a-s)/46*(r-229):a+(i-a)/91*(r-275)}();return l(r,Math.round(-60*h))},seasonAdjustedEveningTwilight(t,e,n,r,i){let a,s,o,h;i===w.Ahmer?(a=62+17.4/55*Math.abs(t),s=62-7.16/55*Math.abs(t),o=62+5.12/55*Math.abs(t),h=62+19.44/55*Math.abs(t)):i===w.Abyad?(a=75+25.6/55*Math.abs(t),s=75+7.16/55*Math.abs(t),o=75+36.84/55*Math.abs(t),h=75+1.488*Math.abs(t)):(a=75+25.6/55*Math.abs(t),s=75+2.05/55*Math.abs(t),o=75-9.21/55*Math.abs(t),h=75+6.14/55*Math.abs(t));const u=function(){const r=A.daysSinceSolstice(e,n,t);return r<91?a+(s-a)/91*r:r<137?s+(o-s)/46*(r-91):r<183?o+(h-o)/46*(r-137):r<229?h+(o-h)/46*(r-183):r<275?o+(s-o)/46*(r-229):s+(a-s)/91*(r-275)}();return l(r,Math.round(60*u))},daysSinceSolstice(t,e,n){let r;const i=d(e)?173:172,a=d(e)?366:365;return n>=0?(r=t+10,r>=a&&(r-=a)):(r=t-i,r<0&&(r+=a)),r}};class j{constructor(t){const e=A.julianCentury(t),n=A.meanSolarLongitude(e),r=A.meanLunarLongitude(e),i=A.ascendingLunarNodeLongitude(e),a=f(A.apparentSolarLongitude(e,n)),s=A.meanSiderealTime(e),o=A.nutationInLongitude(e,n,r,i),h=A.nutationInObliquity(e,n,r,i),u=A.meanObliquityOfTheEcliptic(e),l=f(A.apparentObliquityOfTheEcliptic(e,u));this.declination=M(Math.asin(Math.sin(l)*Math.sin(a))),this.rightAscension=b(M(Math.atan2(Math.cos(l)*Math.sin(a),Math.cos(a)))),this.apparentSiderealTime=s+3600*o*Math.cos(f(u+h))/3600}}class T{constructor(t,e){const n=A.julianDay(t.getFullYear(),t.getMonth()+1,t.getDate(),0);this.observer=e,this.solar=new j(n),this.prevSolar=new j(n-1),this.nextSolar=new j(n+1);const r=A.approximateTransit(e.longitude,this.solar.apparentSiderealTime,this.solar.rightAscension),i=-50/60;this.approxTransit=r,this.transit=A.correctedTransit(r,e.longitude,this.solar.apparentSiderealTime,this.solar.rightAscension,this.prevSolar.rightAscension,this.nextSolar.rightAscension),this.sunrise=A.correctedHourAngle(r,i,e,!1,this.solar.apparentSiderealTime,this.solar.rightAscension,this.prevSolar.rightAscension,this.nextSolar.rightAscension,this.solar.declination,this.prevSolar.declination,this.nextSolar.declination),this.sunset=A.correctedHourAngle(r,i,e,!0,this.solar.apparentSiderealTime,this.solar.rightAscension,this.prevSolar.rightAscension,this.nextSolar.rightAscension,this.solar.declination,this.prevSolar.declination,this.nextSolar.declination)}hourAngle(t,e){return A.correctedHourAngle(this.approxTransit,t,this.observer,e,this.solar.apparentSiderealTime,this.solar.rightAscension,this.prevSolar.rightAscension,this.nextSolar.rightAscension,this.solar.declination,this.prevSolar.declination,this.nextSolar.declination)}afternoon(t){const e=Math.abs(this.observer.latitude-this.solar.declination),n=t+Math.tan(f(e)),r=M(Math.atan(1/n));return this.hourAngle(r,!0)}}const S={AqrabBalad:"AqrabBalad",AqrabYaum:"AqrabYaum",Unresolved:"Unresolved"},v=t=>!isNaN(t.sunrise)&&!isNaN(t.sunset),y=function(t,e){let n=arguments.length>2&&void 0!==arguments[2]?arguments[2]:1,r=arguments.length>3&&void 0!==arguments[3]?arguments[3]:1;if(n>Math.ceil(182.5))return null;const i=new Date(e.getTime());i.setDate(i.getDate()+r*n);const a=h(i,1),s=new T(i,t),o=new T(a,t);return v(s)&&v(o)?{date:e,tomorrow:a,coordinates:t,solarTime:s,tomorrowSolarTime:o}:y(t,e,n+(r>0?0:1),-r)},D=(t,e,n)=>{const i=new T(e,r(r({},t),{},{latitude:n})),a=h(e,1),o=new T(a,r(r({},t),{},{latitude:n}));return v(i)&&v(o)?{date:e,tomorrow:a,coordinates:new s(n,t.longitude),solarTime:i,tomorrowSolarTime:o}:Math.abs(n)>=65?D(t,e,n-.5*Math.sign(n)):null};class O{constructor(t){let n=arguments.length>1&&void 0!==arguments[1]?arguments[1]:0,r=arguments.length>2&&void 0!==arguments[2]?arguments[2]:0,s=arguments.length>3&&void 0!==arguments[3]?arguments[3]:0,h=arguments.length>4&&void 0!==arguments[4]?arguments[4]:0;e(this,"madhab",i.Shafi),e(this,"highLatitudeRule",a.MiddleOfTheNight),e(this,"adjustments",{fajr:0,sunrise:0,dhuhr:0,asr:0,maghrib:0,isha:0}),e(this,"methodAdjustments",{fajr:0,sunrise:0,dhuhr:0,asr:0,maghrib:0,isha:0}),e(this,"polarCircleResolution",S.Unresolved),e(this,"rounding",o.Nearest),e(this,"shafaq",w.General),this.method=t,this.fajrAngle=n,this.ishaAngle=r,this.ishaInterval=s,this.maghribAngle=h,null===this.method&&(this.method="Other")}nightPortions(){switch(this.highLatitudeRule){case a.MiddleOfTheNight:return{fajr:.5,isha:.5};case a.SeventhOfTheNight:return{fajr:1/7,isha:1/7};case a.TwilightAngle:return{fajr:this.fajrAngle/60,isha:this.ishaAngle/60};default:throw"Invalid high latitude rule found when attempting to compute night portions: ".concat(this.highLatitudeRule)}}}const N={MuslimWorldLeague(){const t=new O("MuslimWorldLeague",18,17);return t.methodAdjustments.dhuhr=1,t},Egyptian(){const t=new O("Egyptian",19.5,17.5);return t.methodAdjustments.dhuhr=1,t},Karachi(){const t=new O("Karachi",18,18);return t.methodAdjustments.dhuhr=1,t},UmmAlQura:()=>new O("UmmAlQura",18.5,0,90),Dubai(){const t=new O("Dubai",18.2,18.2);return t.methodAdjustments=r(r({},t.methodAdjustments),{},{sunrise:-3,dhuhr:3,asr:3,maghrib:3}),t},MoonsightingCommittee(){const t=new O("MoonsightingCommittee",18,18);return t.methodAdjustments=r(r({},t.methodAdjustments),{},{dhuhr:5,maghrib:3}),t},NorthAmerica(){const t=new O("NorthAmerica",15,15);return t.methodAdjustments.dhuhr=1,t},Kuwait:()=>new O("Kuwait",18,17.5),Qatar:()=>new O("Qatar",18,0,90),Singapore(){const t=new O("Singapore",20,18);return t.methodAdjustments.dhuhr=1,t.rounding=o.Up,t},Tehran:()=>new O("Tehran",17.7,14,0,4.5),Turkey(){const t=new O("Turkey",18,17);return t.methodAdjustments=r(r({},t.methodAdjustments),{},{sunrise:-7,dhuhr:5,asr:4,maghrib:7}),t},Other:()=>new O("Other",0,0)},P={Fajr:"fajr",Sunrise:"sunrise",Dhuhr:"dhuhr",Asr:"asr",Maghrib:"maghrib",Isha:"isha",None:"none"};class C{constructor(t){return this.hours=Math.floor(t),this.minutes=Math.floor(60*(t-this.hours)),this.seconds=Math.floor(60*(t-(this.hours+this.minutes/60))*60),this}utcDate(t,e,n){return new Date(Date.UTC(t,e,n,this.hours,this.minutes,this.seconds))}}class L{constructor(t,e,n){this.coordinates=t,this.date=e,this.calculationParameters=n;let r,a,s,o,d,f,M,p,b=new T(e,t);s=new C(b.transit).utcDate(e.getFullYear(),e.getMonth(),e.getDate()),a=new C(b.sunrise).utcDate(e.getFullYear(),e.getMonth(),e.getDate()),d=new C(b.sunset).utcDate(e.getFullYear(),e.getMonth(),e.getDate());const w=h(e,1);let j=new T(w,t);const v=n.polarCircleResolution;if((!m(a)||!m(d)||isNaN(j.sunrise))&&v!==S.Unresolved){const n=((t,e,n)=>{const r={date:e,tomorrow:h(e,1),coordinates:n,solarTime:new T(e,n),tomorrowSolarTime:new T(h(e,1),n)};switch(t){case S.AqrabYaum:return y(n,e)||r;case S.AqrabBalad:{const t=n.latitude;return D(n,e,t-.5*Math.sign(t))||r}default:return r}})(v,e,t);b=n.solarTime,j=n.tomorrowSolarTime;const r=[e.getFullYear(),e.getMonth(),e.getDate()];s=new C(b.transit).utcDate(...r),a=new C(b.sunrise).utcDate(...r),d=new C(b.sunset).utcDate(...r)}o=new C(b.afternoon(function(t){switch(t){case i.Shafi:return 1;case i.Hanafi:return 2;default:throw"Invalid Madhab"}}(n.madhab))).utcDate(e.getFullYear(),e.getMonth(),e.getDate());const O=new C(j.sunrise).utcDate(w.getFullYear(),w.getMonth(),w.getDate()),N=(Number(O)-Number(d))/1e3;r=new C(b.hourAngle(-1*n.fajrAngle,!1)).utcDate(e.getFullYear(),e.getMonth(),e.getDate()),"MoonsightingCommittee"===n.method&&t.latitude>=55&&(p=N/7,r=l(a,-p));const P=function(){if("MoonsightingCommittee"===n.method)return A.seasonAdjustedMorningTwilight(t.latitude,g(e),e.getFullYear(),a);{const t=n.nightPortions().fajr;return p=t*N,l(a,-p)}}();if((isNaN(r.getTime())||P>r)&&(r=P),n.ishaInterval>0)M=u(d,n.ishaInterval);else{M=new C(b.hourAngle(-1*n.ishaAngle,!0)).utcDate(e.getFullYear(),e.getMonth(),e.getDate()),"MoonsightingCommittee"===n.method&&t.latitude>=55&&(p=N/7,M=l(d,p));const r=function(){if("MoonsightingCommittee"===n.method)return A.seasonAdjustedEveningTwilight(t.latitude,g(e),e.getFullYear(),d,n.shafaq);{const t=n.nightPortions().isha;return p=t*N,l(d,p)}}();(isNaN(M.getTime())||r<M)&&(M=r)}if(f=d,n.maghribAngle){const t=new C(b.hourAngle(-1*n.maghribAngle,!0)).utcDate(e.getFullYear(),e.getMonth(),e.getDate());d<t&&M>t&&(f=t)}const L=(n.adjustments.fajr||0)+(n.methodAdjustments.fajr||0),F=(n.adjustments.sunrise||0)+(n.methodAdjustments.sunrise||0),q=(n.adjustments.dhuhr||0)+(n.methodAdjustments.dhuhr||0),Y=(n.adjustments.asr||0)+(n.methodAdjustments.asr||0),x=(n.adjustments.maghrib||0)+(n.methodAdjustments.maghrib||0),I=(n.adjustments.isha||0)+(n.methodAdjustments.isha||0);this.fajr=c(u(r,L),n.rounding),this.sunrise=c(u(a,F),n.rounding),this.dhuhr=c(u(s,q),n.rounding),this.asr=c(u(o,Y),n.rounding),this.sunset=c(d,n.rounding),this.maghrib=c(u(f,x),n.rounding),this.isha=c(u(M,I),n.rounding)}timeForPrayer(t){return t===P.Fajr?this.fajr:t===P.Sunrise?this.sunrise:t===P.Dhuhr?this.dhuhr:t===P.Asr?this.asr:t===P.Maghrib?this.maghrib:t===P.Isha?this.isha:null}currentPrayer(){let t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:new Date;return t>=this.isha?P.Isha:t>=this.maghrib?P.Maghrib:t>=this.asr?P.Asr:t>=this.dhuhr?P.Dhuhr:t>=this.sunrise?P.Sunrise:t>=this.fajr?P.Fajr:P.None}nextPrayer(){let t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:new Date;return t>=this.isha?P.None:t>=this.maghrib?P.Isha:t>=this.asr?P.Maghrib:t>=this.dhuhr?P.Asr:t>=this.sunrise?P.Dhuhr:t>=this.fajr?P.Sunrise:P.Fajr}}t.CalculationMethod=N,t.CalculationParameters=O,t.Coordinates=s,t.HighLatitudeRule=a,t.Madhab=i,t.PolarCircleResolution=S,t.Prayer=P,t.PrayerTimes=L,t.Qibla=function(t){const e=new s(21.4225241,39.8261818),n=Math.sin(f(e.longitude)-f(t.longitude)),r=Math.cos(f(t.latitude))*Math.tan(f(e.latitude)),i=Math.sin(f(t.latitude))*Math.cos(f(e.longitude)-f(t.longitude));return b(M(Math.atan2(n,r-i)))},t.Rounding=o,t.Shafaq=w,t.SunnahTimes=class{constructor(t){const e=h(t.date,1),n=(new L(t.coordinates,e,t.calculationParameters).fajr.getTime()-t.maghrib.getTime())/1e3;this.middleOfTheNight=c(l(t.maghrib,n/2)),this.lastThirdOfTheNight=c(l(t.maghrib,n*(2/3)))}}});
+//# sourceMappingURL=adhan.umd.min.js.map
+
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F172A; --navy-soft:#16213A; --navy-card:#1B2B4B;
+    --gold:#D4AF37; --gold-bright:#F1D375; --ink:#F8FAFC; --ink-dim:#AEB9CE; --emerald:#12A883;
+    --text-scale: 1rem;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy);color:var(--ink);font-family:'Poppins',sans-serif;font-size:var(--text-scale);overflow-x:hidden;margin:0;padding:0;}
+
+  /* Script-based font routing */
+  html[lang="ur"] body, html[lang="pa"] body{font-family:'Noto Nastaliq Urdu','Poppins',sans-serif;}
+  html[lang="ar"] body, html[lang="fa"] body, html[lang="ps"] body, html[lang="sd"] body{font-family:'Noto Naskh Arabic','Poppins',sans-serif;}
+  html[lang="bn"] body{font-family:'Noto Sans Bengali','Poppins',sans-serif;}
+  html[lang="hi"] body{font-family:'Noto Sans Devanagari','Poppins',sans-serif;}
+  html[lang="ta"] body{font-family:'Noto Sans Tamil','Poppins',sans-serif;}
+  html[lang="ml"] body{font-family:'Noto Sans Malayalam','Poppins',sans-serif;}
+  html[lang="zh"] body{font-family:'Noto Sans SC','Poppins',sans-serif;}
+
+  .scalable-text{font-size:inherit;}
+  .brand-watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:60vw;max-width:480px;height:60vw;max-height:480px;opacity:0.03;pointer-events:none;z-index:0;display:flex;align-items:center;justify-content:center;}
+  .font-display{font-family:'Poppins',sans-serif;}
+  .arabic-text{font-family:'Amiri',serif;}
+  .calligraphy-text{font-family:'Aref Ruqaa','Amiri',serif;}
+  .circuit-bg{background-image:radial-gradient(circle at 15% 20%, rgba(212,175,55,0.06) 0%, transparent 40%),radial-gradient(circle at 85% 75%, rgba(18,168,131,0.06) 0%, transparent 45%);}
+  .gold-text{color:var(--gold);}
+  .gold-grad{background:linear-gradient(120deg,#F1D375 0%, #D4AF37 45%, #9C7A22 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .devotional-strip{background:linear-gradient(90deg,#0A0F1D,#16213A,#0A0F1D);border-bottom:2px solid rgba(212,175,55,0.4);padding:10px 15px;width:100%;}
+  .islamic-card-box{background:rgba(15,23,42,0.85);border:1px solid rgba(212,175,55,0.4);box-shadow:inset 0 0 8px rgba(212,175,55,0.15),0 0 10px rgba(0,0,0,0.5);border-radius:8px;padding:6px 14px;font-family:'Amiri',serif;}
+  .circuit-bar-container{background:radial-gradient(circle at center, rgba(15,23,42,0.95), rgba(10,15,29,0.99));}
+  .center-clock-ring{width:clamp(84px,24vw,125px);height:clamp(84px,24vw,125px);border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--gold) 0%, var(--emerald) 50%, var(--gold) 100%);box-shadow:0 0 25px rgba(212,175,55,0.5);z-index:10;}
+  .clock-inner-face{width:100%;height:100%;border-radius:50%;background:#0A0F1D;border:3px solid var(--navy-card);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .circuit-track{background:linear-gradient(90deg, rgba(10,15,29,0.92), rgba(22,33,58,0.95));border:2px solid rgba(212,175,55,0.6);box-shadow:inset 0 0 15px rgba(0,0,0,0.8), 0 0 10px rgba(212,175,55,0.2);}
+  .circuit-wire-bridge{height:6px;background:linear-gradient(90deg,var(--gold),var(--emerald),var(--gold));box-shadow:0 0 8px var(--gold-bright);z-index:5;}
+  .header-nav-pill{background:rgba(15,23,42,0.95);border:2px solid rgba(212,175,55,0.5);box-shadow:0 0 15px rgba(212,175,55,0.2), inset 0 0 10px rgba(0,0,0,0.5);border-radius:50px;padding:6px 20px;}
+  .header-logo-container{width:52px;height:52px;border-radius:50%;padding:2px;background:linear-gradient(135deg,var(--gold) 0%, var(--emerald) 50%, var(--gold) 100%);box-shadow:0 0 12px rgba(212,175,55,0.5);display:flex;align-items:center;justify-content:center;}
+  .logo-inner-ring{width:100%;height:100%;border-radius:50%;background:var(--navy-card);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .lang-pill{background:var(--navy-soft);border:1px solid rgba(212,175,55,0.35);color:var(--ink);}
+  select.lang-pill option{background:var(--navy-card);color:var(--ink);}
+  .card-box{background:linear-gradient(160deg, var(--navy-card) 0%, #14213B 100%);border:1px solid rgba(212,175,55,0.25);border-radius:14px;transition:all .3s ease;}
+  .card-box:hover{transform:translateY(-4px);border-color:rgba(212,175,55,0.6);box-shadow:0 8px 20px rgba(0,0,0,0.4);}
+  .coming-soon-badge{background:linear-gradient(90deg,#D4AF37,#F1D375);color:#0F172A;font-weight:800;font-size:10px;padding:2px 8px;border-radius:12px;}
+  .madhab-tag{background:rgba(18,168,131,0.15);border:1px solid rgba(18,168,131,0.4);color:var(--emerald);font-size:10px;padding:2px 6px;border-radius:4px;}
+  .animated-hero-logo{position:relative;width:230px;height:230px;margin:0 auto;display:flex;align-items:center;justify-content:center;}
+  .animated-hero-logo .outer-ring{position:absolute;width:100%;height:100%;border-radius:50%;border:3px dashed var(--gold);animation:spin 20s linear infinite;}
+  .animated-hero-logo .inner-ring{position:absolute;width:82%;height:82%;border-radius:50%;border:2px solid var(--emerald);animation:spin-reverse 15s linear infinite;}
+  .animated-hero-logo .logo-center{width:68%;height:68%;border-radius:50%;background:var(--navy-card);border:2px solid var(--gold-bright);box-shadow:0 0 30px rgba(212,175,55,0.4);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px;}
+  .animated-hero-logo .logo-center img{width:100%;height:100%;object-fit:contain;border-radius:50%;}
+  @keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+  @keyframes spin-reverse{0%{transform:rotate(360deg);}100%{transform:rotate(0deg);}}
+  .fade-up{opacity:0;transform:translateY(20px);transition:opacity .7s ease, transform .7s ease;}
+  .fade-up.show{opacity:1;transform:translateY(0);}
+  select.lang-pill{appearance:none;-webkit-appearance:none;padding-right:1.6rem;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M0 0L5 6L10 0Z' fill='%23D4AF37'/></svg>");background-repeat:no-repeat;background-position:right .6rem center;}
+  html[dir="rtl"] select.lang-pill{padding-right:0.75rem;padding-left:1.6rem;background-position:left .6rem center;text-align:right;}
+
+  /* Floating sticky audio widget */
+  .floating-audio{ position:fixed; bottom:22px; right:22px; z-index:200; display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+  html[dir="rtl"] .floating-audio{ right:auto; left:22px; align-items:flex-start; }
+  .floating-audio-fab{
+    width:52px; height:52px; border-radius:50%;
+    background:linear-gradient(135deg, var(--gold) 0%, var(--emerald) 100%);
+    color:#0F172A; font-size:18px; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 20px rgba(212,175,55,0.4); border:2px solid rgba(255,255,255,0.15);
+    transition:transform .2s ease;
+  }
+  .floating-audio-fab:hover{ transform:scale(1.08); }
+  .floating-audio-fab.playing{ animation:pulse-ring 1.6s ease-in-out infinite; }
+  @keyframes pulse-ring{
+    0%{ box-shadow:0 6px 20px rgba(212,175,55,0.4), 0 0 0 0 rgba(18,168,131,0.5); }
+    70%{ box-shadow:0 6px 20px rgba(212,175,55,0.4), 0 0 0 12px rgba(18,168,131,0); }
+    100%{ box-shadow:0 6px 20px rgba(212,175,55,0.4), 0 0 0 0 rgba(18,168,131,0); }
+  }
+  .floating-audio-panel{
+    background:rgba(15,23,42,0.97); border:1px solid rgba(212,175,55,0.4);
+    border-radius:14px; padding:10px 12px; box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    opacity:0; transform:translateY(8px) scale(0.95); pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .floating-audio-panel.open{ opacity:1; transform:translateY(0) scale(1); pointer-events:auto; }
+
+  .recording-active{ animation:recording-pulse 1s ease-in-out infinite; background:#dc2626 !important; }
+  @keyframes recording-pulse{ 0%{ box-shadow:0 0 0 0 rgba(220,38,38,0.4); } 100%{ box-shadow:0 0 0 15px rgba(220,38,38,0); } }
+  .recording-list-item{ background:rgba(10,15,29,0.6); border-left:3px solid var(--gold); padding:4px 8px; border-radius:4px; margin-bottom:4px; display:flex; justify-content:space-between; align-items:center; }
+  .ayah-display-box{ background:rgba(10,15,29,0.8); border:1px solid var(--gold); border-radius:8px; padding:10px; min-height:44px; display:flex; align-items:center; justify-content:center; text-align:center; }
+  .ayah-text-arabic{ line-height:1.9; color:var(--gold-bright); }
+
+  .search-highlight{ animation: search-flash 1.8s ease; }
+  @keyframes search-flash{
+    0%{ box-shadow:0 0 0 0 rgba(212,175,55,0); border-color:rgba(212,175,55,0.25); }
+    15%{ box-shadow:0 0 0 6px rgba(212,175,55,0.35); border-color:var(--gold); }
+    100%{ box-shadow:0 0 0 0 rgba(212,175,55,0); border-color:rgba(212,175,55,0.25); }
+  }
+</style>
+</head>
+<body class="circuit-bg">
+
+<div class="brand-watermark">
+  <div class="w-full h-full rounded-full border-2 border-[var(--gold)]/20 p-2 flex items-center justify-center">
+    <img src="logo.png" alt="Qasmi Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23D4AF37\'><circle cx=\'50\' cy=\'50\' r=\'45\' fill=\'none\' stroke=\'%23D4AF37\' stroke-width=\'4\'/><text x=\'50%\' y=\'55%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-size=\'22\' font-weight=\'bold\'>QASMI</text></svg>';">
+  </div>
+</div>
+
+<!-- DEVOTIONAL STRIP (Arabic — invariant across languages) -->
+<div class="devotional-strip relative z-20">
+  <div class="max-w-6xl mx-auto flex items-center justify-center flex-wrap gap-2 sm:gap-4 text-center">
+    <div class="islamic-card-box flex-1 min-w-[220px]"><p class="gold-grad text-base sm:text-xl font-bold m-0">أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ</p></div>
+    <div class="islamic-card-box flex-1 min-w-[220px]"><p class="gold-grad text-base sm:text-xl font-bold m-0">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p></div>
+    <div class="islamic-card-box flex-1 min-w-[260px]"><p class="gold-grad text-base sm:text-xl font-bold m-0">اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ</p></div>
+  </div>
+</div>
+
+<!-- CLOCK & HIJRI BAR -->
+<div class="circuit-bar-container relative z-20 w-full px-2 sm:px-6 py-4 border-b border-[var(--gold)]/30">
+  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between relative gap-3 sm:gap-0">
+    <div class="order-2 sm:order-1 w-full sm:flex-1 circuit-track flex flex-row items-center justify-evenly h-12 sm:h-14 rounded-full px-2 sm:px-3 text-center border-r-4 border-r-[var(--gold)] gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-sm font-bold text-[var(--gold-bright)] min-w-0"><span>🌙</span><span id="valHijri" class="truncate">7 Safar 1448 AH</span></div>
+      <div class="h-6 w-[1px] bg-[var(--gold)]/30 shrink-0"></div>
+      <div class="text-[10px] sm:text-sm text-[var(--ink)] font-semibold truncate" id="rightTrackGregorian">--</div>
+    </div>
+    <div class="order-1 sm:order-2 circuit-wire-bridge hidden sm:block w-4 sm:w-10 shrink-0"></div>
+    <div class="order-1 sm:order-2 center-clock-ring shrink-0 relative flex items-center justify-center sm:my-[-10px]">
+      <div class="clock-inner-face text-center">
+        <div id="liveClockDisplay" class="font-mono font-extrabold text-sm sm:text-lg text-[var(--gold-bright)] tracking-wider">00:00:00</div>
+        <div id="liveTimeZoneDisplay" class="text-[8px] sm:text-[10px] text-[var(--emerald)] font-bold tracking-widest mt-0.5 uppercase">UTC+04</div>
+      </div>
+    </div>
+    <div class="order-2 sm:order-2 circuit-wire-bridge hidden sm:block w-4 sm:w-10 shrink-0"></div>
+    <div class="order-3 w-full sm:flex-1 circuit-track flex flex-row items-center justify-evenly h-12 sm:h-14 rounded-full px-2 sm:px-3 text-center border-l-4 border-l-[var(--emerald)] gap-1.5 sm:gap-2">
+      <div class="text-[10px] sm:text-sm font-bold text-[var(--emerald)] flex items-center gap-1 sm:gap-1.5 min-w-0"><i class="fa-solid fa-sun text-[var(--gold)] text-xs"></i><span data-i18n="iftar">Iftar</span>: <span class="text-white font-mono" id="valIftar">--:--</span></div>
+      <div class="h-6 w-[1px] bg-[var(--emerald)]/30 shrink-0"></div>
+      <div class="text-[10px] sm:text-sm text-[var(--ink-dim)] flex items-center gap-1 sm:gap-1.5 min-w-0"><i class="fa-solid fa-moon text-xs text-indigo-300"></i><span data-i18n="suhoor">Suhoor</span>: <span class="text-white font-mono" id="valSuhoor">--:--</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<header class="sticky top-0 z-40 py-3 px-4 backdrop-blur-md">
+  <div class="max-w-6xl mx-auto header-nav-pill flex items-center justify-between gap-3 flex-wrap">
+    <div class="flex items-center gap-3 shrink-0">
+      <div class="header-logo-container"><div class="logo-inner-ring">
+        <img src="logo.png" alt="Qasmi Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23D4AF37\'><circle cx=\'50\' cy=\'50\' r=\'42\' fill=\'none\' stroke=\'%23D4AF37\' stroke-width=\'5\'/><path d=\'M30 65 L50 25 L70 65 L50 50 Z\' fill=\'%23D4AF37\'/></svg>';">
+      </div></div>
+      <div class="flex flex-col">
+        <span class="font-display font-extrabold text-sm sm:text-base tracking-wide gold-text">QASMI ECOSYSTEM 360</span>
+        <span class="text-[10px] sm:text-xs text-[var(--emerald)] font-bold tracking-wider" data-i18n="brand_sub">&amp; ISLAMIC HUB</span>
+      </div>
+    </div>
+    <nav class="hidden md:flex items-center gap-4 text-xs lg:text-sm text-[var(--ink-dim)]">
+      <a href="#prayer-section" class="hover:text-[var(--gold)] transition" data-i18n="nav_prayer">Prayer Times</a>
+      <a href="#audio-hub" class="hover:text-[var(--gold)] text-amber-300 font-bold transition" data-i18n="nav_audio">Audio Hub</a>
+      <a href="#modules" class="hover:text-[var(--gold)] text-[var(--gold)] font-bold transition" data-i18n="nav_modules">Islamic Sciences</a>
+      <a href="#calculators" class="hover:text-[var(--gold)] text-amber-300 font-bold transition" data-i18n="nav_calc">Shariah Calculators</a>
+      <a href="#ai-assistant" class="hover:text-[var(--gold)] text-emerald-400 font-bold transition" data-i18n="nav_ai">AI Assistant</a>
+      <a href="#founder-section" class="hover:text-[var(--gold)] transition" data-i18n="nav_founder">Founder</a>
+      <a href="supporter-portal.html" class="hover:text-[var(--gold)] text-[var(--gold)] font-bold transition"><i class="fa-solid fa-heart"></i> سپورٹر</a>
+    </nav>
+    <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center lang-pill rounded-full px-2 py-1">
+        <button onclick="resizeFont(1)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)]">A+</button>
+        <button onclick="resizeFont(0)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)] border-x border-white/10 px-1">A</button>
+        <button onclick="resizeFont(-1)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)]">A-</button>
+      </div>
+      <select id="langSelect" onchange="setLanguage(this.value)" class="lang-pill text-xs rounded-full py-1.5 px-2 outline-none cursor-pointer font-bold max-w-[140px]">
+        <optgroup label="Core">
+          <option value="en">EN · English</option>
+          <option value="ur">اردو · Urdu</option>
+          <option value="ar">عربي · Arabic</option>
+          <option value="bn">বাংলা · Bengali</option>
+          <option value="hi">हिंदी · Hindi</option>
+          <option value="pa">پنجابی · Punjabi</option>
+          <option value="ps">پښتو · Pashto</option>
+          <option value="fa">فارسی · Persian</option>
+          <option value="tr">Türkçe · Turkish</option>
+          <option value="id">Indonesia</option>
+        </optgroup>
+        <optgroup label="More">
+          <option value="ms">Melayu · Malay</option>
+          <option value="fr">Français</option>
+          <option value="sw">Kiswahili</option>
+          <option value="ha">Hausa</option>
+          <option value="so">Soomaali</option>
+          <option value="sd">سنڌي · Sindhi</option>
+          <option value="ml">മലയാളം · Malayalam</option>
+          <option value="ta">தமிழ் · Tamil</option>
+          <option value="zh">中文 · Chinese</option>
+          <option value="bs">Bosanski</option>
+        </optgroup>
+      </select>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="max-w-7xl mx-auto px-5 pt-8 pb-10 grid lg:grid-cols-12 gap-8 items-center relative z-10">
+  <div class="lg:col-span-7 fade-up">
+    <div class="mb-3">
+      <h3 class="calligraphy-text text-3xl sm:text-4xl gold-grad leading-normal tracking-wide" data-i18n="hero_titlesub">Qasmi Ecosystem 360 &amp; Islamic Hub</h3>
+      <div class="w-32 h-0.5 bg-gradient-to-r from-[var(--gold)] to-transparent mt-1"></div>
+    </div>
+    <h1 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl gold-text mb-3">QASMI ECOSYSTEM 360</h1>
+    <p class="text-sm sm:text-base text-[var(--emerald)] mb-4 font-bold" data-i18n="hero_tagline">Central digital portal, Islamic sciences, Shariah calculators &amp; AI assistant</p>
+    <p class="text-[var(--ink-dim)] text-xs sm:text-sm mb-6 leading-relaxed" data-i18n="hero_desc">This portal is a central hub for authentic rulings of the Four Schools of Fiqh, dedicated topic portals, smart Zakat/Inheritance calculators, and future security apps.</p>
+  </div>
+  <div class="lg:col-span-5 fade-up flex flex-col items-center justify-center">
+    <div class="animated-hero-logo mb-4">
+      <div class="outer-ring"></div><div class="inner-ring"></div>
+      <div class="logo-center"><img src="logo.png" alt="Qasmi Official Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23D4AF37\'><circle cx=\'50\' cy=\'50\' r=\'42\' fill=\'none\' stroke=\'%23D4AF37\' stroke-width=\'5\'/><path d=\'M30 65 L50 25 L70 65 L50 50 Z\' fill=\'%23D4AF37\'/></svg>';"></div>
+    </div>
+    <div class="card-box p-4 w-full text-center border-t-2 border-t-[var(--gold)]">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[10px] font-bold text-[var(--gold)] uppercase tracking-wider" data-i18n="daily_title"><i class="fa-solid fa-book-quran"></i> Daily Wisdom</span>
+        <button onclick="loadNewWisdom()" class="text-[10px] bg-[var(--gold)]/10 text-[var(--gold)] border border-[var(--gold)]/30 px-2 py-0.5 rounded hover:bg-[var(--gold)] hover:text-[#0F172A]" data-i18n="btn_refresh">Refresh</button>
+      </div>
+      <p class="arabic-text text-base gold-text mb-1" id="wisdomArabic">"فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ"</p>
+      <p class="text-xs text-[var(--ink-dim)]" id="wisdomTranslation">Which of the favors of your Lord will you deny? (Surah Ar-Rahman)</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRAYER TIMES -->
+<section id="prayer-section" class="max-w-7xl mx-auto px-5 py-8 relative z-10 border-t border-white/10">
+  <div class="card-box p-6 sm:p-8 fade-up">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8 border-b border-white/10 pb-5">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold gold-text mb-1" data-i18n="prayer_heading">Official Prayer Times &amp; Schedule</h2>
+        <p class="text-xs text-[var(--ink-dim)]" data-i18n="prayer_sub">Select your city to view accurate prayer timings</p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap justify-center">
+        <button onclick="useMyLocation()" id="btnUseLocation" class="lang-pill text-xs rounded-lg py-2 px-3 font-bold hover:border-[var(--gold)] flex items-center gap-1.5"><i class="fa-solid fa-location-crosshairs text-[var(--gold)]"></i> <span data-i18n="use_my_location">Use My Location</span></button>
+        <label class="text-xs text-[var(--gold)] font-bold" data-i18n="select_city">Select City:</label>
+        <select id="citySelect" onchange="onCityChange()" class="lang-pill text-xs rounded-lg py-2 px-3 outline-none cursor-pointer font-bold">
+          <optgroup label="UAE">
+            <option value="dubai">Dubai</option>
+            <option value="abudhabi" selected>Abu Dhabi</option>
+            <option value="sharjah">Sharjah</option>
+            <option value="alain">Al Ain</option>
+            <option value="ajman">Ajman</option>
+            <option value="rasalkhaimah">Ras Al Khaimah</option>
+            <option value="fujairah">Fujairah</option>
+            <option value="kalba">Kalba</option>
+            <option value="ummalquwain">Umm Al Quwain</option>
+            <option value="khorfakkan">Khor Fakkan</option>
+            <option value="madinatzayed">Madinat Zayed</option>
+          </optgroup>
+          <optgroup label="Saudi Arabia">
+            <option value="makkah">Makkah</option>
+            <option value="madinah">Madinah</option>
+          </optgroup>
+          <optgroup label="Pakistan">
+            <option value="karachi">Karachi</option>
+            <option value="lahore">Lahore</option>
+            <option value="islamabad">Islamabad</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4 text-center">
+      <div class="bg-[var(--navy-soft)] border border-[var(--gold)]/20 rounded-xl p-3"><p class="text-xs text-[var(--ink-dim)] mb-1" data-i18n="fajr">Fajr</p><p class="text-base font-mono font-bold text-white" id="timeFajr">--:--</p></div>
+      <div class="bg-[var(--navy-soft)] border border-[var(--gold)]/20 rounded-xl p-3"><p class="text-xs text-[var(--ink-dim)] mb-1" data-i18n="ishraq">Ishraq</p><p class="text-base font-mono font-bold text-white" id="timeIshraq">--:--</p></div>
+      <div class="bg-[var(--navy-soft)] border border-[var(--gold)]/20 rounded-xl p-3"><p class="text-xs text-[var(--ink-dim)] mb-1" data-i18n="zuhur">Dhuhr</p><p class="text-base font-mono font-bold text-white" id="timeZuhur">--:--</p></div>
+      <div class="bg-[var(--navy-soft)] border border-[var(--gold)]/20 rounded-xl p-3"><p class="text-xs text-[var(--ink-dim)] mb-1" data-i18n="asr">Asr</p><p class="text-base font-mono font-bold text-white" id="timeAsr">--:--</p></div>
+      <div class="bg-[var(--navy-soft)] border border-[var(--gold)]/20 rounded-xl p-3"><p class="text-xs text-[var(--ink-dim)] mb-1" data-i18n="maghrib">Maghrib</p><p class="text-base font-mono font-bold text-white" id="timeMaghrib">--:--</p></div>
+      <div class="bg-[var(--navy-soft)] border border-[var(--gold)]/20 rounded-xl p-3"><p class="text-xs text-[var(--ink-dim)] mb-1" data-i18n="isha">Isha</p><p class="text-base font-mono font-bold text-white" id="timeIsha">--:--</p></div>
+      <div class="bg-[var(--navy-soft)] border border-[var(--emerald)]/40 rounded-xl p-3 col-span-2 sm:col-span-1"><p class="text-xs text-[var(--emerald)] mb-1 font-bold" data-i18n="jummah">Jummah</p><p class="text-base font-mono font-bold text-white" id="timeJummah">--:--</p></div>
+    </div>
+    <p class="text-[10px] text-[var(--ink-dim)] mt-4 text-center opacity-70" id="calcMethodNote">Calculated astronomically (Adhan.js) — method auto-selected per region.</p>
+  </div>
+</section>
+
+<!-- AUDIO HUB (real streaming — compact size) -->
+<audio id="quranAudio" preload="metadata"></audio>
+<section id="audio-hub" class="max-w-7xl mx-auto px-5 py-5 relative z-10 border-t border-white/10">
+  <div class="card-box p-3 sm:p-4 fade-up border-2 border-[var(--gold)]/40">
+    <div class="flex items-center justify-between mb-3 border-b border-white/10 pb-2 flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <div class="text-[var(--gold)] text-xl"><i class="fa-solid fa-headphones-simple"></i></div>
+        <div>
+          <h2 class="text-sm sm:text-base font-bold gold-text leading-tight" data-i18n="audio_title">Audio &amp; Voice Hub</h2>
+          <p class="text-[10px] text-[var(--ink-dim)] leading-tight" data-i18n="audio_sub">Recitation by renowned reciters and a personal voice recording tool</p>
+        </div>
+      </div>
+      <span class="bg-[var(--emerald)]/20 text-[var(--emerald)] text-[9px] px-2 py-0.5 rounded-full border border-[var(--emerald)]/50">FULL QURAN · LIVE STREAM</span>
+    </div>
+
+    <div class="grid md:grid-cols-4 gap-3">
+      <!-- Recitation Player (primary feature) -->
+      <div class="md:col-span-2 bg-[var(--navy-soft)] p-2.5 rounded-lg border border-white/10 flex flex-col gap-2">
+        <h3 class="text-xs font-bold text-[var(--gold-bright)]"><i class="fa-solid fa-circle-play"></i> <span data-i18n="streaming_reciter">Streaming Reciter</span></h3>
+        <div class="flex flex-col sm:flex-row gap-1.5">
+          <select id="surahSelect" class="flex-1 min-w-0 lang-pill text-xs rounded-lg py-1.5 px-2 outline-none font-bold"></select>
+          <select id="reciterSelect" class="flex-1 min-w-0 lang-pill text-xs rounded-lg py-1.5 px-2 outline-none font-bold">
+            <option value="alafasy">مشاری راشد العفاسی</option>
+            <option value="sudais">عبدالرحمن السدیس</option>
+            <option value="husary">محمود خلیل الحصری</option>
+            <option value="minshawy">محمد صدیق المنشاوی</option>
+            <option value="abdulbasit">عبدالباسط عبدالصمد</option>
+            <option value="hudhaify">علی الحذیفی</option>
+            <option value="mahermuaiqly">ماہر المعیقلی</option>
+            <option value="shuraim">سعود الشریم</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="handlePlayButton()" class="flex-1 bg-[var(--gold)] text-[#0F172A] font-bold text-xs py-1.5 rounded hover:opacity-90 transition"><i class="fa-solid fa-play"></i> <span data-i18n="play_btn">Play</span></button>
+          <button onclick="pauseRecitation()" class="bg-yellow-500/20 text-yellow-300 border border-yellow-500/40 px-2.5 py-1.5 rounded text-xs"><i class="fa-solid fa-pause"></i></button>
+          <button onclick="stopRecitation()" class="bg-red-500/20 text-red-300 border border-red-500/40 px-2.5 py-1.5 rounded text-xs"><i class="fa-solid fa-stop"></i></button>
+        </div>
+        <div id="recitationStatus" class="text-[10px] text-[var(--ink-dim)] text-center" data-i18n="select_hint">Select Surah &amp; Reciter · Press Play</div>
+      </div>
+
+      <!-- Hadith & Naat Multimedia Player (audio + video, universal link-based) -->
+      <div class="bg-[var(--navy-soft)] p-2 rounded-lg border border-white/10 flex flex-col gap-1.5">
+        <h3 class="text-[11px] font-bold text-[var(--gold-bright)]"><i class="fa-solid fa-photo-film"></i> حدیث و نعت پلیئر</h3>
+        <div id="mediaPlayerEmbed" class="w-full aspect-video bg-black/40 rounded flex items-center justify-center text-[9px] text-[var(--ink-dim)] text-center px-2">
+          یوٹیوب یا آڈیو/ویڈیو لنک پیسٹ کریں
+        </div>
+        <input type="text" id="mediaUrlInput" placeholder="YouTube یا mp3/mp4 لنک" class="w-full bg-[var(--navy-card)] text-[10px] text-white p-1.5 rounded border border-white/20 outline-none">
+        <button onclick="loadMediaLink()" class="w-full bg-[var(--gold)] text-[#0F172A] font-bold text-[10px] py-1 rounded hover:opacity-90 transition">لوڈ کریں</button>
+      </div>
+
+      <!-- Voice Recorder (secondary tool) -->
+      <div class="bg-[var(--navy-soft)] p-2 rounded-lg border border-white/10 flex flex-col gap-1.5">
+        <h3 class="text-[11px] font-bold text-[var(--emerald)]"><i class="fa-solid fa-microphone-lines"></i> <span data-i18n="voice_recorder">Voice Recorder</span></h3>
+        <div class="flex items-center gap-1">
+          <button id="recordBtn" onclick="startRecording()" class="flex-1 bg-[var(--emerald)] text-white font-bold text-[10px] py-1 rounded hover:opacity-90 transition"><i class="fa-solid fa-circle-dot text-red-400"></i> <span data-i18n="record_btn">Record</span></button>
+          <button id="stopRecordBtn" onclick="stopRecording()" disabled class="bg-gray-600 text-white px-2 py-1 rounded text-[10px] opacity-50 cursor-not-allowed"><i class="fa-solid fa-square"></i></button>
+        </div>
+        <div id="recordingStatus" class="text-[9px] text-[var(--ink-dim)] text-center leading-tight" data-i18n="press_start_record">Browser-only recording</div>
+        <div id="recordingsListContainer" class="max-h-14 overflow-y-auto space-y-1">
+          <p class="text-[9px] text-[var(--ink-dim)] italic" data-i18n="no_recordings">No recordings yet.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-3 ayah-display-box">
+      <div id="ayahDisplayContainer">
+        <p id="ayahArabicText" class="ayah-text-arabic text-sm sm:text-lg">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+        <p id="ayahNumberDisplay" class="text-[10px] text-[var(--ink-dim)] mt-1">—</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ISLAMIC SCIENCES MODULES -->
+<section id="modules" class="max-w-7xl mx-auto px-5 py-10 relative z-10 border-t border-white/10">
+  <div class="text-center mb-10 fade-up">
+    <h2 class="text-2xl sm:text-3xl font-bold gold-text mb-2" data-i18n="modules_heading">Islamic Sciences &amp; Authentic Portals</h2>
+    <p class="text-xs sm:text-sm text-[var(--ink-dim)]" data-i18n="modules_sub">Detailed portals according to Hanafi, Shafi, Maliki, and Hanbali Fiqh</p>
+  </div>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="card-box p-5 fade-up"><div class="flex items-center justify-between mb-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-book-open"></i></div><span class="madhab-tag">Quran</span></div><a href="quran-tafseer.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m1_title">Quran &amp; Tafseer Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m1_desc">Authentic Tafseer, Tajweed rules, translations, and contextual exegesis.</p><a href="quran-tafseer.html" class="text-xs text-[var(--gold)] font-bold hover:underline">صفحہ کھولیں <i class="fa-solid fa-arrow-left"></i></a></div>
+    <div class="card-box p-5 fade-up"><div class="flex items-center justify-between mb-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-scroll"></i></div><span class="madhab-tag">Hadith</span></div><a href="hadith-portal.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m2_title">Hadith Sciences Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m2_desc">Complete collection of Sahih Al-Sittah, authentication, and chain research.</p><a href="hadith-portal.html" class="text-xs text-[var(--gold)] font-bold hover:underline">صفحہ کھولیں <i class="fa-solid fa-arrow-left"></i></a></div>
+    <div class="card-box p-5 fade-up border-emerald-500/30"><div class="flex items-center justify-between mb-3"><div class="text-[var(--emerald)] text-3xl"><i class="fa-solid fa-hands-praying"></i></div><span class="madhab-tag">4 Imams</span></div><a href="salah-purification.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m3_title">Salah &amp; Purification Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m3_desc">Wudu, Ghusl, timings, sunnah methods, and complete rulings per the 4 Imams.</p><a href="salah-purification.html" class="text-xs text-[var(--gold)] font-bold hover:underline">صفحہ کھولیں <i class="fa-solid fa-arrow-left"></i></a></div>
+    <div class="card-box p-5 fade-up border-emerald-500/30"><div class="flex items-center justify-between mb-3"><div class="text-[var(--emerald)] text-3xl"><i class="fa-solid fa-moon"></i></div><span class="madhab-tag">4 Imams</span></div><a href="fasting-itikaf.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m4_title">Fasting &amp; Itikaf Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m4_desc">Fidya, Qada, Kaffarah, Suhoor/Iftar rules, and a complete Itikaf guide.</p><a href="fasting-itikaf.html" class="text-xs text-[var(--gold)] font-bold hover:underline">صفحہ کھولیں <i class="fa-solid fa-arrow-left"></i></a></div>
+    <div class="card-box p-5 fade-up"><div class="flex items-center justify-between mb-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-kaaba"></i></div><span class="madhab-tag">Manasik</span></div><a href="hajj-umrah.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m5_title">Hajj &amp; Umrah Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m5_desc">Ihram, Tawaf, Wuqoof-e-Arafat, Ziyarah, and a full step-by-step guide.</p><a href="hajj-umrah.html" class="text-xs text-[var(--gold)] font-bold hover:underline">صفحہ کھولیں <i class="fa-solid fa-arrow-left"></i></a></div>
+    <div class="card-box p-5 fade-up"><div class="flex items-center justify-between mb-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-graduation-cap"></i></div><span class="madhab-tag">Academic</span></div><a href="dars-nizami.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m6_title">Dars-e-Nizami Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m6_desc">Grammar, Logic, Rhetoric, Usul al-Fiqh, and the traditional syllabus.</p><a href="dars-nizami.html" class="text-xs text-[var(--gold)] font-bold hover:underline">صفحہ کھولیں <i class="fa-solid fa-arrow-left"></i></a></div>
+  </div>
+</section>
+
+<!-- CALCULATORS -->
+<section id="calculators" class="max-w-7xl mx-auto px-5 py-10 relative z-10 border-t border-white/10">
+  <div class="text-center mb-10 fade-up">
+    <span class="coming-soon-badge mb-2 inline-block">MODULE 3 — LIVE LOGIC</span>
+    <h2 class="text-2xl sm:text-3xl font-bold gold-text mb-2" data-i18n="calc_heading">Shariah Calculators &amp; Automated Tools</h2>
+    <p class="text-xs sm:text-sm text-[var(--ink-dim)]" data-i18n="calc_sub">Accurate, simple calculation system for Zakat and Inheritance</p>
+  </div>
+  <div class="grid md:grid-cols-2 gap-8">
+
+    <!-- ZAKAT CALCULATOR (real Nisab-based logic) -->
+    <div class="card-box p-6 fade-up border-2 border-[var(--gold)]/40 relative">
+      <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
+        <div class="flex items-center gap-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-calculator"></i></div>
+          <div><h3 class="font-bold text-lg text-white" data-i18n="zakat_title">Zakat &amp; Nisab Calculator</h3><p class="text-[10px] text-[var(--emerald)]" data-i18n="zakat_sub">Nisab per the 4 Schools of Fiqh</p></div>
+        </div>
+      </div>
+      <p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-4" data-i18n="zakat_desc">Calculate Zakat on Gold, Silver, Cash, and Business Assets.</p>
+
+      <div class="bg-[var(--navy-soft)] p-4 rounded-xl border border-white/10 space-y-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="z_cash">Cash &amp; Bank Balance</label>
+            <input type="number" id="zCash" placeholder="0" class="w-full bg-[var(--navy-card)] text-xs text-white p-2 rounded border border-white/20 outline-none focus:border-[var(--gold)]"></div>
+          <div><label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="z_business">Business Assets</label>
+            <input type="number" id="zBusiness" placeholder="0" class="w-full bg-[var(--navy-card)] text-xs text-white p-2 rounded border border-white/20 outline-none focus:border-[var(--gold)]"></div>
+          <div><label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="z_gold_g">Gold (grams)</label>
+            <input type="number" id="zGoldGrams" placeholder="0" class="w-full bg-[var(--navy-card)] text-xs text-white p-2 rounded border border-white/20 outline-none focus:border-[var(--gold)]"></div>
+          <div><label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="z_gold_price">Gold Price / gram</label>
+            <input type="number" id="zGoldPrice" placeholder="0" class="w-full bg-[var(--navy-card)] text-xs text-white p-2 rounded border border-white/20 outline-none focus:border-[var(--gold)]"></div>
+          <div><label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="z_silver_g">Silver (grams)</label>
+            <input type="number" id="zSilverGrams" placeholder="0" class="w-full bg-[var(--navy-card)] text-xs text-white p-2 rounded border border-white/20 outline-none focus:border-[var(--gold)]"></div>
+          <div><label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="z_silver_price">Silver Price / gram</label>
+            <input type="number" id="zSilverPrice" placeholder="0" class="w-full bg-[var(--navy-card)] text-xs text-white p-2 rounded border border-white/20 outline-none focus:border-[var(--gold)]"></div>
+        </div>
+        <div><label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="z_debts">Debts Owed (deductible)</label>
+          <input type="number" id="zDebts" placeholder="0" class="w-full bg-[var(--navy-card)] text-xs text-white p-2 rounded border border-white/20 outline-none focus:border-[var(--gold)]"></div>
+        <button onclick="calculateZakat()" class="w-full bg-gradient-to-r from-[var(--gold)] to-[#b89328] text-[#0F172A] font-bold text-xs py-2.5 rounded hover:opacity-90 transition" data-i18n="zakat_btn">Calculate Zakat (2.5%)</button>
+        <div id="zakatResult" class="hidden text-center p-2.5 bg-[var(--navy-card)] border border-[var(--emerald)] rounded text-xs font-bold text-[var(--emerald)] leading-relaxed"></div>
+        <p class="text-[9px] text-[var(--ink-dim)] opacity-70 leading-relaxed" data-i18n="z_note">Nisab is calculated using the silver standard (612.36g) — the more precautionary threshold used in common Hanafi practice. Enter today's local gold/silver price per gram for an accurate result.</p>
+      </div>
+    </div>
+
+    <!-- MIRATH / INHERITANCE CALCULATOR (comprehensive Fara'idh engine — validated against 8 classical test cases) -->
+    <div class="card-box p-6 fade-up border-2 border-[var(--gold)]/40 relative sm:col-span-2">
+      <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
+        <div class="flex items-center gap-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-scale-balanced"></i></div>
+          <div><h3 class="font-bold text-lg text-white">میراث و شرعی حصص کیلکولیٹر</h3><p class="text-[10px] text-[var(--emerald)]">فقہ حنفی — ذوی الفروض، عصبات، حجب، عوْل اور رّد کے مکمل ضوابط کے مطابق</p></div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--navy-soft)] p-4 rounded-xl border border-white/10 space-y-4">
+        <div><label class="block text-[10px] text-[var(--gold)] mb-1">خالص ترکہ کی مالیت (تجہیز و تکفین، قرض اور وصیت کے بعد)</label>
+          <input type="number" id="mrEstate" placeholder="0" class="w-full bg-[var(--navy-card)] text-xs text-white p-2.5 rounded border border-white/20 outline-none focus:border-[var(--gold)]"></div>
+
+        <div id="mrHeirGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
+
+        <button onclick="calculateMirathAdvanced()" class="w-full bg-gradient-to-r from-[var(--gold)] to-[#b89328] text-[#0F172A] font-bold text-xs py-2.5 rounded hover:opacity-90 transition">
+          <i class="fa-solid fa-diagram-project"></i> نتیجہ نکالیں
+        </button>
+        <div id="mrResult" class="hidden text-xs text-[var(--emerald)] bg-[var(--navy-card)] border border-[var(--emerald)] rounded p-3 leading-loose"></div>
+        <p class="text-[9px] text-[var(--ink-dim)] opacity-70 leading-relaxed">یہ کیلکولیٹر ذوی الفروض، عصبات (بشمول عصبہ مع الغیر)، حجبِ حرمان، عوْل اور رّد (زوجین کے استثناء کے ساتھ) کے مکمل قواعد پر مبنی ہے۔ عصباتِ بعیدہ (چچا، ان کی اولاد) فی الحال شامل نہیں — ایسی صورت میں مستند عالم سے رجوع کریں۔</p>
+      </div>
+    </div>
+
+      <!-- LIVE CURRENCY CONVERTER -->
+      <div class="card-box p-6 fade-up border-2 border-[var(--gold)]/40 relative sm:col-span-2">
+        <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
+          <div class="flex items-center gap-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-money-bill-transfer"></i></div>
+            <div><h3 class="font-bold text-lg text-white">لائیو کرنسی کنورٹر</h3><p class="text-[10px] text-[var(--emerald)]">روزانہ اپڈیٹ شدہ شرح تبادلہ</p></div>
+          </div>
+        </div>
+        <div class="bg-[var(--navy-soft)] p-4 rounded-xl border border-white/10">
+          <div class="grid sm:grid-cols-5 gap-2 items-end">
+            <div class="sm:col-span-2">
+              <label class="block text-[10px] text-[var(--gold)] mb-1">رقم</label>
+              <input type="number" id="curAmount" value="1" oninput="convertCurrency()" class="w-full bg-[var(--navy-card)] text-xs text-white p-2.5 rounded border border-white/20 outline-none focus:border-[var(--gold)]">
+            </div>
+            <div>
+              <label class="block text-[10px] text-[var(--gold)] mb-1">از</label>
+              <select id="curFrom" onchange="convertCurrency()" class="w-full lang-pill text-xs rounded-lg py-2.5 px-2 outline-none font-bold"></select>
+            </div>
+            <div class="text-center pb-2.5">
+              <button onclick="swapCurrency()" class="w-8 h-8 rounded-full lang-pill hover:border-[var(--gold)]"><i class="fa-solid fa-arrows-left-right text-xs"></i></button>
+            </div>
+            <div>
+              <label class="block text-[10px] text-[var(--gold)] mb-1">تک</label>
+              <select id="curTo" onchange="convertCurrency()" class="w-full lang-pill text-xs rounded-lg py-2.5 px-2 outline-none font-bold"></select>
+            </div>
+          </div>
+          <div id="curResult" class="mt-4 text-center p-3 bg-[var(--navy-card)] border border-[var(--gold)]/40 rounded-lg">
+            <span class="text-lg font-bold gold-text" id="curResultText">—</span>
+          </div>
+          <p class="text-[9px] text-[var(--ink-dim)] opacity-70 mt-2 text-center" id="curUpdatedNote">شرحیں لوڈ ہو رہی ہیں...</p>
+        </div>
+      </div>
+    </div>
+
+</section>
+<!-- AI ASSISTANT & SEARCH -->
+<section id="ai-assistant" class="max-w-7xl mx-auto px-5 py-10 relative z-10 border-t border-white/10">
+  <div class="card-box p-6 sm:p-8 fade-up relative overflow-hidden border-2 border-[var(--emerald)]/40">
+    <div class="grid lg:grid-cols-2 gap-8 items-center">
+      <div>
+        <span class="coming-soon-badge mb-2 inline-block">BYOK — NOW ENCRYPTED</span>
+        <h2 class="text-2xl sm:text-3xl font-bold gold-text mb-2" data-i18n="ai_title">Qasmi AI Assistant (User API Settings)</h2>
+        <p class="text-xs sm:text-sm text-[var(--ink-dim)] leading-relaxed mb-4" data-i18n="ai_desc">Enter your personal API key — it is encrypted before being stored in your browser.</p>
+        <div class="bg-[var(--navy-soft)] p-3 rounded-lg border border-white/10 space-y-2">
+          <label class="block text-[11px] text-[var(--gold)] font-bold" data-i18n="api_key_label">Save your API key (encrypted, browser-only):</label>
+          <div class="flex gap-2">
+            <input type="password" id="userApiKey" data-i18n-placeholder="api_key_placeholder" placeholder="sk-..." class="w-full bg-[var(--navy-card)] text-xs text-white p-2 rounded border border-white/20 outline-none">
+            <button onclick="saveUserApiKey()" class="bg-[var(--emerald)] text-white text-xs px-3 rounded font-bold shrink-0" data-i18n="api_key_save">Save</button>
+          </div>
+          <p class="text-[10px] text-[var(--ink-dim)] opacity-80">🔒 AES-GCM encrypted via Web Crypto API before being written to localStorage — never sent to any server.</p>
+        </div>
+      </div>
+      <div>
+        <span class="coming-soon-badge mb-2 inline-block bg-[var(--gold)] text-[#0F172A]" data-i18n="search_badge">PLACEHOLDER — MODULE 3</span>
+        <h2 class="text-2xl sm:text-3xl font-bold gold-text mb-2" data-i18n="search_title">Faster QA &amp; Universal Search</h2>
+        <p class="text-xs sm:text-sm text-[var(--ink-dim)] leading-relaxed mb-4" data-i18n="search_desc">Search any word, verse, or hadith across this site instantly.</p>
+        <div class="bg-[var(--navy-soft)] border border-[var(--gold)]/40 rounded-xl p-4 shadow-inner">
+          <label class="block text-xs font-bold text-[var(--gold-bright)] mb-2" data-i18n="search_label"><i class="fa-solid fa-magnifying-glass"></i> Faster QA Search:</label>
+          <div class="flex gap-2">
+            <input type="text" id="fasterSearchInput" oninput="performFasterSearch()" data-i18n-placeholder="search_placeholder" placeholder="Search a word, verse or hadith..." class="w-full bg-[var(--navy-card)] text-xs text-white p-3 rounded-lg border border-white/10 outline-none focus:border-[var(--gold)]">
+            <button onclick="performFasterSearch()" class="bg-gradient-to-r from-[var(--gold)] to-[#b89328] text-[#0F172A] font-bold text-xs px-5 rounded-lg shrink-0 hover:opacity-90" data-i18n="search_btn">Search</button>
+          </div>
+          <div id="searchQuickResult" class="hidden mt-2 space-y-1"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- REAL AI Q&A (Module 4) -->
+    <div class="mt-6 pt-6 border-t border-white/10">
+      <h3 class="text-sm font-bold text-[var(--gold-bright)] mb-2" data-i18n="ai_ask_heading"><i class="fa-solid fa-comments"></i> Ask the AI Assistant</h3>
+      <div id="aiChatHistory" class="max-h-56 overflow-y-auto space-y-2 mb-3 pr-1"></div>
+      <div class="flex gap-2">
+        <input type="text" id="aiQuestionInput" data-i18n-placeholder="ai_ask_placeholder" placeholder="Type your question..." class="w-full bg-[var(--navy-card)] text-xs text-white p-3 rounded-lg border border-white/10 outline-none focus:border-[var(--gold)]" onkeydown="if(event.key==='Enter') askAI();">
+        <button onclick="askAI()" id="aiAskBtn" class="bg-gradient-to-r from-[var(--emerald)] to-[#0d8a6c] text-white font-bold text-xs px-5 rounded-lg shrink-0 hover:opacity-90" data-i18n="ai_ask_btn">Ask</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder-section" class="max-w-7xl mx-auto px-5 py-10 relative z-10 border-t border-white/10">
+  <div class="card-box p-6 sm:p-8 fade-up border-emerald-500/30">
+    <div class="flex flex-col md:flex-row items-center gap-6">
+      <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-full border-2 border-[var(--gold)] p-1 shrink-0 bg-[var(--navy-soft)] flex items-center justify-center">
+        <div class="w-full h-full rounded-full bg-[var(--navy-card)] flex items-center justify-center text-[var(--gold)] text-4xl"><i class="fa-solid fa-user-tie"></i></div>
+      </div>
+      <div class="text-center md:text-right flex-1">
+        <span class="text-xs font-bold text-[var(--emerald)] tracking-widest uppercase" data-i18n="founder_badge">Founder &amp; Patron-in-Chief</span>
+        <h3 class="text-xl sm:text-2xl font-bold gold-text mt-1 mb-2" data-i18n="founder_name">محمد مصلح الدین القاسمی</h3>
+        <p class="text-xs sm:text-sm text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="founder_desc">جدید ٹیکنالوجی اور اسلامی اقدار کے حسین امتزاج سے بننے والے اس فکری پلیٹ فارم کے بانی محمد مصلح الدین القاسمی ہیں۔ آپ مادرِ علمی دارالعلوم دیوبند سے علومِ اسلامی کے ایک ادنیٰ طالب علم کی حیثیت سے خوشہ چینی کے بعد زندگی کے مختلف تجربات سے گزر کر اس مقام تک پہنچے۔ موجودہ دور میں متحدہ عرب امارات میں امامت کے فرائض انجام دیتے ہوئے، آپ نے امتِ مسلمہ کی ڈیجیٹل ضرورتوں کو پورا کرنے کا بیڑا اٹھایا ہے — "Privacy-First" اصول پر مبنی، روایتی علومِ اسلامیہ کو جدید ٹیکنالوجی سے ہم آہنگ کرنے والا محفوظ ڈیجیٹل پلیٹ فارم۔ بحیثیت انسان خطا کا امکان ہمیشہ موجود ہے؛ آپ کی مؤدبانہ التماس ہے کہ اصلاحی مشورے ہی اس پراجیکٹ کا اصل سرمایہ ہیں۔</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-white/10 bg-[#0A0F1D] py-8 text-center text-xs text-[var(--ink-dim)] relative z-10">
+  <p data-i18n="footer_rights">© 2026 QASMI ECOSYSTEM 360 &amp; ISLAMIC HUB — All Rights Reserved</p>
+</footer>
+
+<script>
+/* ================= I18N ENGINE ================= */
+const RTL_LANGS = ['ur','ar','ps','pa','fa','sd'];
+
+// Core languages: full coverage (labels + long-form text)
+const I18N = {
+en:{z_cash:"Cash & Bank Balance",z_business:"Business Assets",z_gold_g:"Gold (grams)",z_gold_price:"Gold Price / gram",z_silver_g:"Silver (grams)",z_silver_price:"Silver Price / gram",z_debts:"Debts Owed (deductible)",z_note:"Nisab is calculated using the silver standard (612.36g) — the more precautionary threshold used in common Hanafi practice. Enter today's local gold/silver price per gram for an accurate result.",m_estate:"Net Estate Value (after funeral costs, debts & wasiyyah)",m_spouse:"Surviving Spouse",m_sp_none:"None",m_sp_husband:"Husband",m_sp_wife1:"Wife (1)",m_sp_wife2:"Wives (2+)",m_sons:"Number of Sons",m_daughters:"Number of Daughters",m_father:"Father alive",m_mother:"Mother alive",m_note:"This covers the common case (spouse, parents, children). If siblings, grandparents, or other relatives are also heirs, the calculation changes — please consult a qualified Mufti for a binding estate division.",brand_sub:"& ISLAMIC HUB",nav_prayer:"Prayer Times",nav_audio:"Audio Hub",nav_modules:"Islamic Sciences",nav_calc:"Shariah Calculators",nav_ai:"AI Assistant",nav_founder:"Founder Portal",iftar:"Iftar",suhoor:"Suhoor",hero_titlesub:"Qasmi Ecosystem 360 & Islamic Hub",hero_tagline:"Central digital portal, Islamic sciences, Shariah calculators & AI assistant",hero_desc:"This portal is a central hub for authentic rulings of the Four Schools of Fiqh, dedicated topic portals, smart Zakat/Inheritance calculators, and future security apps.",daily_title:"Daily Wisdom",btn_refresh:"Refresh",prayer_heading:"Official Prayer Times & Schedule",prayer_sub:"Select your city to view accurate prayer timings",select_city:"Select City:",use_my_location:"Use My Location",fajr:"Fajr",ishraq:"Ishraq",zuhur:"Dhuhr",asr:"Asr",maghrib:"Maghrib",isha:"Isha",jummah:"Jummah",audio_title:"Audio & Voice Hub",audio_sub:"Recitation by renowned reciters and a personal voice recording tool",modules_heading:"Islamic Sciences & Authentic Portals",modules_sub:"Detailed portals according to Hanafi, Shafi, Maliki, and Hanbali Fiqh",m1_title:"Quran & Tafseer Portal",m1_desc:"Authentic Tafseer, Tajweed rules, translations, and contextual exegesis.",m2_title:"Hadith Sciences Portal",m2_desc:"Complete collection of Sahih Al-Sittah, authentication, and chain research.",m3_title:"Salah & Purification Portal",m3_desc:"Wudu, Ghusl, timings, sunnah methods, and complete rulings per the 4 Imams.",m4_title:"Fasting & Itikaf Portal",m4_desc:"Fidya, Qada, Kaffarah, Suhoor/Iftar rules, and a complete Itikaf guide.",m5_title:"Hajj & Umrah Portal",m5_desc:"Ihram, Tawaf, Wuqoof-e-Arafat, Ziyarah, and a full step-by-step guide.",m6_title:"Dars-e-Nizami Portal",m6_desc:"Grammar, Logic, Rhetoric, Usul al-Fiqh, and the traditional syllabus.",calc_heading:"Shariah Calculators & Automated Tools",calc_sub:"Accurate, simple calculation system for Zakat and Inheritance",zakat_title:"Zakat & Nisab Calculator",zakat_sub:"Nisab per the 4 Schools of Fiqh",zakat_desc:"Calculate Zakat on Gold, Silver, Cash, and Business Assets.",zakat_input_label:"Total Zakat-eligible Wealth (PKR/AED/SAR):",zakat_btn:"Calculate Zakat (2.5%)",mirath_title:"Inheritance & Shares Calculator",mirath_sub:"Estate distribution per Islamic Fiqh",mirath_desc:"Distribution of an estate among heirs, Asaba, and Dhawil Arham.",mirath_box:"Full software for the legal shares of widows, sons, daughters, and relatives.",mirath_btn:"Open Inheritance Portal",ai_title:"Qasmi AI Assistant (User API Settings)",ai_desc:"Enter your personal API key — it is encrypted before being stored in your browser.",api_key_label:"Save your API key (encrypted, browser-only):",api_key_placeholder:"sk-...",api_key_save:"Save",search_badge:"PLACEHOLDER — MODULE 3",search_title:"Faster QA & Universal Search",search_desc:"Search any word, verse, or hadith across this site instantly.",search_label:"Faster QA Search:",search_placeholder:"Search a word, verse or hadith...",search_btn:"Search",founder_badge:"Founder & Patron-in-Chief",founder_name:"Founder & Director (QASMI ECOSYSTEM 360)",founder_desc:"[Founder's short introduction, vision, and message will be placed here.]",footer_rights:"© 2026 QASMI ECOSYSTEM 360 & ISLAMIC HUB — All Rights Reserved",streaming_reciter:"Streaming Reciter",play_btn:"Play",select_hint:"Select Surah & Reciter · Press Play",voice_recorder:"Voice Recorder",record_btn:"Record",press_start_record:"Browser-only recording",no_recordings:"No recordings yet.",resumed_status:"Resumed",paused_status:"Paused",stopped_status:"Stopped",completed_continuing:"Completed — continuing to next Surah...",completed_only:"Completed",skipping_ayah:"Skipping (file unavailable for this reciter)",surah_not_found:"Surah not found.",mic_denied:"Microphone access denied or not supported.",recording_saved:"Recording saved",recording_live:"Recording...",zakat_enter_valid:"Please enter a valid amount.",zakat_wealth_zero:"Total zakatable wealth is zero or negative after debts — no Zakat is due.",zakat_enter_silver:"Enter today's silver price/gram to check the Nisab threshold.",zakat_due_label:"Zakat is due.",zakat_not_due:"Zakat is not obligatory — your wealth is below the Nisab threshold.",mirath_enter_valid:"Please enter a valid net estate value.",mirath_no_heirs:"No heirs selected — please choose at least a spouse, parent, or child, or consult a Mufti for other relatives.",search_no_matches:"No matches for",search_type_hint:"Please type something to search.",tap_open_audio:"Ayahs — tap to open in Audio Hub",ai_ask_heading:"Ask the AI Assistant",ai_ask_placeholder:"Type your question...",ai_ask_btn:"Ask",ai_no_key:"Please save your API key above first.",ai_thinking:"Thinking...",ai_error_key:"Invalid API key — please check and save it again.",ai_error_network:"Network error — please check your connection and try again.",ai_error_generic:"Something went wrong. Please try again.",ai_system_prompt:"You are a helpful assistant on an Islamic ecosystem website called Qasmi Ecosystem 360. Answer clearly, respectfully, and concisely. For fiqh (Islamic legal) questions, give general well-known information but remind the user to confirm personal religious rulings with a qualified local scholar."},
+
+ur:{z_cash:"نقدی اور بینک بیلنس",z_business:"مالِ تجارت",z_gold_g:"سونا (گرام)",z_gold_price:"سونے کی قیمت فی گرام",z_silver_g:"چاندی (گرام)",z_silver_price:"چاندی کی قیمت فی گرام",z_debts:"واجب الادا قرض (منہا)",z_note:"نصاب چاندی کے معیار (612.36 گرام) سے کیا جا رہا ہے — یہ زیادہ محتاط حد ہے جو عام حنفی معمول میں رائج ہے۔ درست نتیجے کے لیے آج کی مقامی سونے/چاندی کی قیمت فی گرام درج کریں۔",m_estate:"خالص ترکہ (تجہیز و تکفین، قرض اور وصیت کے بعد)",m_spouse:"زندہ شریکِ حیات",m_sp_none:"کوئی نہیں",m_sp_husband:"شوہر",m_sp_wife1:"بیوی (ایک)",m_sp_wife2:"بیویاں (دو یا زائد)",m_sons:"بیٹوں کی تعداد",m_daughters:"بیٹیوں کی تعداد",m_father:"والد حیات ہیں",m_mother:"والدہ حیات ہیں",m_note:"یہ عام ترین صورت (شریکِ حیات، والدین، اولاد) کا احاطہ کرتا ہے۔ اگر بھائی بہن، دادا/دادی یا دیگر رشتہ دار بھی وارث ہوں تو حساب بدل جاتا ہے — براہ کرم حتمی تقسیم کے لیے مستند عالم دین سے رجوع کریں۔",brand_sub:"اینڈ اسلامک ہب",nav_prayer:"اوقات نماز",nav_audio:"صوتی و سمعی پلیئر",nav_modules:"علومِ اسلامیہ",nav_calc:"شرعی کیلکولیٹرز",nav_ai:"AI اسسٹنٹ",nav_founder:"بانی پورٹل",iftar:"إفطار",suhoor:"سحور",hero_titlesub:"قاسمی ایکو سسٹم 360 اینڈ اسلامک ہب",hero_tagline:"مرکزی ڈیجیٹل پورٹل، علومِ اسلامیہ، شرعی کیلکولیٹرز اور AI اسسٹنٹ",hero_desc:"یہ پورٹل ائمہ اربعہ کے مستند شرعی احکام، موضوعاتی پورٹلز، زکوٰۃ و میراث کے سمارٹ کیلکولیٹرز اور مستقبل کی سیکیورٹی ایپس کا مرکز ہے۔",daily_title:"روزانہ کا پیغام",btn_refresh:"تبدیل کریں",prayer_heading:"آفیشل اوقاتِ نماز اور ٹائم ٹیبل",prayer_sub:"اپنا شہر منتخب کریں اور درست اوقاتِ نماز دیکھیں",select_city:"شہر منتخب کریں:",use_my_location:"میری لوکیشن استعمال کریں",fajr:"فجر",ishraq:"اشراق",zuhur:"ظہر",asr:"عصر",maghrib:"مغرب",isha:"عشاء",jummah:"جمعتہ المبارک",audio_title:"صوتی و سمعی پلیئر",audio_sub:"مشہور قراء کرام کی تلاوت اور ذاتی وائس ریکارڈنگ کا ٹول",modules_heading:"علومِ اسلامیہ و مستند دینی پورٹلز",modules_sub:"ائمہ اربعہ کے احکام کی روشنی میں تفصیلی پورٹلز",m1_title:"قرآن و تفسیر پورٹل",m1_desc:"مستند تفاسیر، تجوید کے قواعد، تراجم اور آیات کا فقہی پس منظر۔",m2_title:"کتبِ احادیث پورٹل",m2_desc:"صحاحِ ستہ اور جوامع احادیث کا مکمل ذخیرہ، تخریج اور اسناد کی تحقیق۔",m3_title:"نماز و طہارت پورٹل",m3_desc:"وضو، غسل، اوقات، مسنون طریقہ، اور ائمہ اربعہ کی روشنی میں مکمل مسائل۔",m4_title:"روزہ و اعتکاف پورٹل",m4_desc:"فدیہ، قضاء و کفارہ، سحری و افطاری کے مسائل، اور اعتکاف کا مکمل گائیڈ۔",m5_title:"حج و عمرہ پورٹل",m5_desc:"احرام، طواف، وقوفِ عرفات، زیارات، اور مناسکِ حج کی مفصل معلومات۔",m6_title:"درسِ نظامی پورٹل",m6_desc:"نحو، صرف، منطق، بلاغت، اصولِ فقہ اور روایتی درسی نصاب۔",calc_heading:"شرعی کیلکولیٹرز و خودکار مسودات",calc_sub:"زکوٰۃ اور میراث کے مسائل کی درست اور آسان حساب کتاب",zakat_title:"زکوٰۃ و نصاب کیلکولیٹر",zakat_sub:"ائمہ اربعہ کی روشنی میں نصاب",zakat_desc:"سونا، چاندی، نقد رقم، اور مالِ تجارت کی زکوٰۃ خودکار معلوم کریں۔",zakat_input_label:"کل قابلِ زکوٰۃ رقم (PKR/AED/SAR):",zakat_btn:"زکوٰۃ کا حساب کریں (2.5%)",mirath_title:"میراث و شرعی حصص کیلکولیٹر",mirath_sub:"تقسیمِ ترکہ مطابق فقہ اسلام",mirath_desc:"وراثت کے شرعی حصص کی تقسیم، عصبہ اور ذوی الارحام کا حساب۔",mirath_box:"بیوہ، بیٹوں اور بیٹیوں کے شرعی حصص کا مکمل سافٹ ویئر۔",mirath_btn:"میراث کیلکولیٹر پورٹل کھولیں",ai_title:"قاسمی AI اسسٹنٹ (یوزر API سیٹنگ)",ai_desc:"اپنی API Key درج کریں — یہ محفوظ کرنے سے پہلے خفیہ (Encrypt) کر دی جاتی ہے۔",api_key_label:"اپنی API Key محفوظ کریں (خفیہ، صرف براؤزر میں):",api_key_placeholder:"sk-...",api_key_save:"محفوظ کریں",search_badge:"عارضی — ماڈیول 3",search_title:"فاسٹر QA و سمارٹ سرچ انجن",search_desc:"سائٹ پر کسی بھی لفظ، آیت، یا حدیث کو فوری تلاش کریں۔",search_label:"فاسٹر QA سرچ:",search_placeholder:"ورڈ، آیت یا حدیث تلاش کریں...",search_btn:"تلاش کریں",founder_badge:"بانی و سرپرستِ اعلیٰ",founder_name:"بانی و ڈائریکٹر (QASMI ECOSYSTEM 360)",founder_desc:"[یہاں بانی کا مختصر تعارف، وژن اور پیغام شامل کیا جائے گا۔]",footer_rights:"© 2026 QASMI ECOSYSTEM 360 اینڈ اسلامک ہب — تمام حقوق محفوظ ہیں",streaming_reciter:"سٹریمنگ قاری",play_btn:"چلائیں",select_hint:"سورت اور قاری منتخب کریں · پلے دبائیں",voice_recorder:"وائس ریکارڈر",record_btn:"ریکارڈ",press_start_record:"صرف براؤزر میں ریکارڈنگ",no_recordings:"ابھی کوئی ریکارڈنگ نہیں۔",resumed_status:"دوبارہ جاری",paused_status:"رکا ہوا",stopped_status:"بند",completed_continuing:"مکمل — اگلی سورت کی طرف بڑھ رہے ہیں...",completed_only:"مکمل",skipping_ayah:"آگے بڑھ رہے ہیں (اس قاری کے لیے فائل دستیاب نہیں)",surah_not_found:"سورت نہیں ملی۔",mic_denied:"مائیکروفون کی اجازت نہیں ملی یا سپورٹ نہیں۔",recording_saved:"ریکارڈنگ محفوظ ہو گئی",recording_live:"ریکارڈنگ جاری ہے...",zakat_enter_valid:"براہِ کرم درست رقم درج کریں۔",zakat_wealth_zero:"قرض منہا کرنے کے بعد قابلِ زکوٰۃ رقم صفر یا منفی ہے — زکوٰۃ واجب نہیں۔",zakat_enter_silver:"نصاب چیک کرنے کے لیے اوپر آج کی چاندی کی قیمت فی گرام درج کریں۔",zakat_due_label:"زکوٰۃ واجب ہے۔",zakat_not_due:"زکوٰۃ واجب نہیں — آپ کی رقم نصاب سے کم ہے۔",mirath_enter_valid:"براہِ کرم درست خالص ترکہ درج کریں۔",mirath_no_heirs:"کوئی وارث منتخب نہیں — براہِ کرم کم از کم شریکِ حیات، والدین یا اولاد منتخب کریں، یا دیگر رشتہ داروں کے لیے مفتی سے رجوع کریں۔",search_no_matches:"کے لیے کوئی نتیجہ نہیں",search_type_hint:"براہِ کرم تلاش کے لیے کچھ لکھیں۔",tap_open_audio:"آیات — آڈیو ہب میں کھولنے کے لیے تھپتھپائیں",ai_ask_heading:"AI اسسٹنٹ سے پوچھیں",ai_ask_placeholder:"اپنا سوال لکھیں...",ai_ask_btn:"پوچھیں",ai_no_key:"براہِ کرم پہلے اوپر اپنی API Key محفوظ کریں۔",ai_thinking:"سوچ رہا ہے...",ai_error_key:"API Key درست نہیں — براہِ کرم دوبارہ چیک کر کے محفوظ کریں۔",ai_error_network:"نیٹ ورک میں خرابی — براہِ کرم انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",ai_error_generic:"کچھ گڑبڑ ہو گئی۔ براہِ کرم دوبارہ کوشش کریں۔",ai_system_prompt:"آپ قاسمی ایکو سسٹم 360 نامی اسلامی ویب سائٹ کے ایک مددگار اسسٹنٹ ہیں۔ واضح، مختصر اور مؤدبانہ انداز میں جواب دیں۔ فقہی سوالات پر عمومی معروف معلومات دیں، لیکن صارف کو یاد دلائیں کہ ذاتی شرعی مسائل میں مقامی مستند عالم سے رجوع کریں۔"},
+
+ar:{z_cash:"النقد ورصيد البنك",z_business:"أصول تجارية",z_gold_g:"الذهب (جرام)",z_gold_price:"سعر الذهب للجرام",z_silver_g:"الفضة (جرام)",z_silver_price:"سعر الفضة للجرام",z_debts:"الديون المستحقة (تُخصم)",z_note:"يُحسب النصاب وفق معيار الفضة (612.36 جرام) — وهو الحد الأكثر احتياطًا في الممارسة الحنفية الشائعة. أدخل سعر الذهب/الفضة المحلي الحالي للجرام للحصول على نتيجة دقيقة.",m_estate:"صافي التركة (بعد تكاليف الجنازة والديون والوصية)",m_spouse:"الزوج/الزوجة الباقي",m_sp_none:"لا يوجد",m_sp_husband:"زوج",m_sp_wife1:"زوجة (واحدة)",m_sp_wife2:"زوجات (اثنتان فأكثر)",m_sons:"عدد الأبناء",m_daughters:"عدد البنات",m_father:"الأب على قيد الحياة",m_mother:"الأم على قيد الحياة",m_note:"يغطي هذا الحاسبة الحالة الشائعة (زوج، والدين، أبناء). إذا كان هناك إخوة أو أجداد أو أقارب آخرون من الورثة، يتغير الحساب — يرجى استشارة مفتٍ مؤهل للحصول على تقسيم ملزم.",brand_sub:"والمركز الإسلامي",nav_prayer:"أوقات الصلاة",nav_audio:"مركز الصوتيات",nav_modules:"العلوم الإسلامية",nav_calc:"الحاسبات الشرعية",nav_ai:"مساعد الذكاء الاصطناعي",nav_founder:"بوابة المؤسس",iftar:"الإفطار",suhoor:"السحور",hero_titlesub:"منظومة قاسمي 360 والمركز الإسلامي",hero_tagline:"البوابة الرقمية المركزية، العلوم الإسلامية، الحاسبات الشرعية ومساعد AI",hero_desc:"هذه البوابة مركز رئيسي للأحكام المعتمدة على الأئمة الأربعة، وحاسبات الزكاة والمواريث، وتطبيقات الأمان المستقبلية.",daily_title:"رسالة اليوم",btn_refresh:"تغيير",prayer_heading:"أوقات الصلاة الرسمية",prayer_sub:"اختر مدينتك لعرض أوقات الصلاة الدقيقة",select_city:"اختر المدينة:",use_my_location:"استخدم موقعي",fajr:"الفجر",ishraq:"الإشراق",zuhur:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء",jummah:"الجمعة",audio_title:"مركز الصوتيات والتسجيل",audio_sub:"تلاوات لأشهر القراء وأداة تسجيل صوتي شخصية",modules_heading:"العلوم الإسلامية والبوابات المعتمدة",modules_sub:"بوابات مفصلة وفق الفقه الحنفي، الشافعي، المالكي، والحنبلي",m1_title:"بوابة القرآن والتفسير",m1_desc:"تفاسير معتمدة، أحكام التجويد، الترجمات، والخلفيات الفقهية.",m2_title:"بوابة كتب الحديث",m2_desc:"مجموعة كاملة من الكتب الستة، والتخريج، ودراسات الأسانيد.",m3_title:"بوابة الصلاة والطهارة",m3_desc:"الوضوء، الغسل، الأوقات، والصفة المسنونة وفق الأئمة الأربعة.",m4_title:"بوابة الصوم والاعتكاف",m4_desc:"الفدية، القضاء، الكفارة، ومسائل السحور والإفطار والاعتكاف.",m5_title:"بوابة الحج والعمرة",m5_desc:"دليل شامل للإحرام، الطواف، وقوف عرفة، والزيارات.",m6_title:"بوابة الدرس النظامي",m6_desc:"النحو، الصرف، المنطق، البلاغة، أصول الفقه، والمناهج التقليدية.",calc_heading:"الحاسبات الشرعية والأدوات الذكية",calc_sub:"نظام دقيق وسهل لمسائل الزكاة والمواريث",zakat_title:"حاسبة الزكاة والنصاب",zakat_sub:"النصاب وفق الأئمة الأربعة",zakat_desc:"احسب الزكاة على الذهب، الفضة، السيولة، وعروض التجارة.",zakat_input_label:"إجمالي الأموال الخاضعة للزكاة:",zakat_btn:"احسب الزكاة (2.5%)",mirath_title:"حاسبة المواريث والأنصبة",mirath_sub:"تقسيم التركة وفق الفقه الإسلامي",mirath_desc:"حساب أنصبة الورثة، العصبات، وذوي الأرحام تلقائياً.",mirath_box:"برنامج كامل لأنصبة الزوجات، الأبناء، البنات، والأقارب.",mirath_btn:"افتح بوابة المواريث",ai_title:"مساعد قاسمي AI (إعدادات API)",ai_desc:"أدخل مفتاح API الخاص بك — يتم تشفيره قبل الحفظ في متصفحك.",api_key_label:"احفظ مفتاح API (مشفّر، في المتصفح فقط):",api_key_placeholder:"sk-...",api_key_save:"حفظ",search_badge:"مؤقت — الوحدة 3",search_title:"بحث QA السريع والشامل",search_desc:"ابحث عن أي كلمة أو آية أو حديث في هذا الموقع فوراً.",search_label:"بحث QA السريع:",search_placeholder:"ابحث عن كلمة، آية أو حديث...",search_btn:"بحث",founder_badge:"المؤسس والمشرف العام",founder_name:"المؤسس والمدير (QASMI ECOSYSTEM 360)",founder_desc:"[سيتم إدراج كلمة المؤسس والرؤية هنا لاحقاً.]",footer_rights:"© 2026 QASMI ECOSYSTEM 360 والمركز الإسلامي — جميع الحقوق محفوظة",streaming_reciter:"القارئ المباشر",play_btn:"تشغيل",select_hint:"اختر السورة والقارئ · اضغط تشغيل",voice_recorder:"مسجل الصوت",record_btn:"تسجيل",press_start_record:"تسجيل داخل المتصفح فقط",no_recordings:"لا توجد تسجيلات بعد.",resumed_status:"استؤنف",paused_status:"متوقف مؤقتاً",stopped_status:"متوقف",completed_continuing:"اكتملت — الانتقال إلى السورة التالية...",completed_only:"اكتملت",skipping_ayah:"تخطي (الملف غير متوفر لهذا القارئ)",surah_not_found:"السورة غير موجودة.",mic_denied:"تم رفض إذن الميكروفون أو غير مدعوم.",recording_saved:"تم حفظ التسجيل",recording_live:"جارٍ التسجيل...",zakat_enter_valid:"يرجى إدخال مبلغ صحيح.",zakat_wealth_zero:"إجمالي المال الخاضع للزكاة صفر أو سالب بعد خصم الديون — لا زكاة واجبة.",zakat_enter_silver:"أدخل سعر الفضة الحالي للجرام أعلاه للتحقق من النصاب.",zakat_due_label:"الزكاة واجبة.",zakat_not_due:"الزكاة غير واجبة — مالك أقل من النصاب.",mirath_enter_valid:"يرجى إدخال قيمة صافية صحيحة للتركة.",mirath_no_heirs:"لم يتم اختيار ورثة — يرجى اختيار زوج أو والد أو ابن على الأقل، أو استشارة مفتٍ للأقارب الآخرين.",search_no_matches:"لا نتائج لـ",search_type_hint:"يرجى كتابة شيء للبحث.",tap_open_audio:"آية — اضغط لفتحها في مركز الصوتيات",ai_ask_heading:"اسأل مساعد الذكاء الاصطناعي",ai_ask_placeholder:"اكتب سؤالك...",ai_ask_btn:"اسأل",ai_no_key:"يرجى حفظ مفتاح API أعلاه أولاً.",ai_thinking:"جارٍ التفكير...",ai_error_key:"مفتاح API غير صحيح — يرجى التحقق وحفظه مرة أخرى.",ai_error_network:"خطأ في الشبكة — يرجى التحقق من الاتصال والمحاولة مرة أخرى.",ai_error_generic:"حدث خطأ ما. يرجى المحاولة مرة أخرى.",ai_system_prompt:"أنت مساعد مفيد على موقع إسلامي يسمى Qasmi Ecosystem 360. أجب بوضوح واحترام وإيجاز. بالنسبة للأسئلة الفقهية، قدم معلومات عامة معروفة لكن ذكّر المستخدم بضرورة استشارة عالم مؤهل محلي للمسائل الشرعية الشخصية."},
+
+bn:{brand_sub:"অ্যান্ড ইসলামিক হাব",nav_prayer:"নামাজের সময়",nav_audio:"অডিও হাব",nav_modules:"ইসলামিক জ্ঞান",nav_calc:"শরিয়াহ ক্যালকুলেটর",nav_ai:"এআই সহায়ক",nav_founder:"প্রতিষ্ঠাতা",iftar:"ইফতার",suhoor:"সেহরি",hero_titlesub:"কাসেমী ইকোসিস্টেম ৩৬০ অ্যান্ড ইসলামিক হাব",hero_tagline:"কেন্দ্রীয় ডিজিটাল পোর্টাল, ইসলামিক জ্ঞান, শরিয়াহ ক্যালকুলেটর ও এআই সহায়ক",hero_desc:"এই পোর্টাল চার মাযহাবের প্রামাণিক বিধান, বিষয়ভিত্তিক পোর্টাল, স্মার্ট যাকাত/মিরাস ক্যালকুলেটর এবং ভবিষ্যৎ নিরাপত্তা অ্যাপের কেন্দ্রবিন্দু।",daily_title:"দৈনিক বাণী",btn_refresh:"পরিবর্তন",prayer_heading:"অফিসিয়াল নামাজের সময়সূচি",prayer_sub:"সঠিক নামাজের সময় দেখতে আপনার শহর নির্বাচন করুন",select_city:"শহর নির্বাচন:",use_my_location:"আমার অবস্থান ব্যবহার করুন",fajr:"ফজর",ishraq:"ইশরাক",zuhur:"যোহর",asr:"আসর",maghrib:"মাগরিব",isha:"এশা",jummah:"জুমুআ",audio_title:"অডিও ও ভয়েস হাব",audio_sub:"বিখ্যাত ক্বারীদের তিলাওয়াত ও ব্যক্তিগত ভয়েস রেকর্ডিং টুল",modules_heading:"ইসলামিক জ্ঞান ও প্রামাণিক পোর্টাল",modules_sub:"হানাফি, শাফেয়ী, মালেকী ও হাম্বলী ফিকহ অনুযায়ী পোর্টাল",m1_title:"কোরআন ও তাফসীর পোর্টাল",m1_desc:"প্রামাণিক তাফসীর, তাজবীদের নিয়ম, অনুবাদ ও ব্যাখ্যা।",m2_title:"হাদিস বিজ্ঞান পোর্টাল",m2_desc:"সিহাহ সিত্তাহর সম্পূর্ণ সংকলন, তাখরিজ ও সনদ গবেষণা।",m3_title:"নামাজ ও পবিত্রতা পোর্টাল",m3_desc:"অজু, গোসল, সময়, সুন্নত পদ্ধতি ও চার ইমামের বিধান।",m4_title:"রোজা ও ইতিকাফ পোর্টাল",m4_desc:"ফিদিয়া, কাজা, কাফফারা, সেহরি/ইফতার ও ইতিকাফের গাইড।",m5_title:"হজ ও উমরাহ পোর্টাল",m5_desc:"ইহরাম, তাওয়াফ, আরাফাতে অবস্থান, জিয়ারত ও সম্পূর্ণ গাইড।",m6_title:"দরসে নিজামী পোর্টাল",m6_desc:"ব্যাকরণ, যুক্তিবিদ্যা, বালাগাত, উসূলুল ফিকহ ও ঐতিহ্যবাহী পাঠ্যক্রম।",calc_heading:"শরিয়াহ ক্যালকুলেটর ও স্বয়ংক্রিয় টুল",calc_sub:"যাকাত ও মিরাসের নির্ভুল হিসাব ব্যবস্থা",zakat_title:"যাকাত ও নিসাব ক্যালকুলেটর",zakat_sub:"চার মাযহাব অনুযায়ী নিসাব",zakat_desc:"সোনা, রূপা, নগদ ও ব্যবসায়িক সম্পদের যাকাত হিসাব করুন।",zakat_input_label:"মোট যাকাতযোগ্য সম্পদ (PKR/AED/SAR):",zakat_btn:"যাকাত হিসাব করুন (২.৫%)",mirath_title:"মিরাস ও উত্তরাধিকার ক্যালকুলেটর",mirath_sub:"ইসলামি ফিকহ অনুযায়ী সম্পদ বণ্টন",mirath_desc:"উত্তরাধিকারী, আসাবা ও যাবিল আরহামের হিসাব।",mirath_box:"বিধবা, পুত্র, কন্যা ও আত্মীয়দের শরিয়াহ হিস্যার সম্পূর্ণ সফটওয়্যার।",mirath_btn:"মিরাস পোর্টাল খুলুন",ai_title:"কাসেমী এআই সহায়ক (ইউজার API সেটিং)",ai_desc:"আপনার API কী দিন — ব্রাউজারে সংরক্ষণের আগে এটি এনক্রিপ্ট করা হয়।",api_key_label:"আপনার API কী সংরক্ষণ করুন (এনক্রিপ্টেড, শুধু ব্রাউজারে):",api_key_placeholder:"sk-...",api_key_save:"সংরক্ষণ",search_badge:"প্লেসহোল্ডার — মডিউল ৩",search_title:"ফাস্টার QA ও ইউনিভার্সাল সার্চ",search_desc:"এই সাইটের যেকোনো শব্দ, আয়াত বা হাদিস তাৎক্ষণিক খুঁজুন।",search_label:"ফাস্টার QA সার্চ:",search_placeholder:"শব্দ, আয়াত বা হাদিস খুঁজুন...",search_btn:"অনুসন্ধান",founder_badge:"প্রতিষ্ঠাতা ও পৃষ্ঠপোষক",founder_name:"প্রতিষ্ঠাতা ও পরিচালক (QASMI ECOSYSTEM 360)",founder_desc:"[প্রতিষ্ঠাতার সংক্ষিপ্ত পরিচিতি, দৃষ্টিভঙ্গি ও বার্তা এখানে যুক্ত হবে।]",footer_rights:"© ২০২৬ কাসেমী ইকোসিস্টেম ৩৬০ অ্যান্ড ইসলামিক হাব — সর্বস্বত্ব সংরক্ষিত",streaming_reciter:"স্ট্রিমিং ক্বারী",play_btn:"চালান",select_hint:"সূরা ও ক্বারী নির্বাচন করুন · প্লে চাপুন",voice_recorder:"ভয়েস রেকর্ডার",record_btn:"রেকর্ড",press_start_record:"শুধু ব্রাউজারে রেকর্ডিং",no_recordings:"এখনো কোনো রেকর্ডিং নেই।",resumed_status:"পুনরায় শুরু",paused_status:"বিরতি দেওয়া হয়েছে",stopped_status:"বন্ধ",completed_continuing:"সম্পন্ন — পরবর্তী সূরায় যাচ্ছে...",completed_only:"সম্পন্ন",skipping_ayah:"এড়িয়ে যাচ্ছে (এই ক্বারীর জন্য ফাইল নেই)",surah_not_found:"সূরা পাওয়া যায়নি।",mic_denied:"মাইক্রোফোন অনুমতি অস্বীকৃত বা সমর্থিত নয়।",recording_saved:"রেকর্ডিং সংরক্ষিত হয়েছে",recording_live:"রেকর্ডিং চলছে...",zakat_enter_valid:"সঠিক পরিমাণ লিখুন।",zakat_wealth_zero:"ঋণ বাদ দেওয়ার পর যাকাতযোগ্য সম্পদ শূন্য বা ঋণাত্মক — যাকাত ওয়াজিব নয়।",zakat_enter_silver:"নিসাব যাচাই করতে উপরে আজকের রূপার দাম/গ্রাম লিখুন।",zakat_due_label:"যাকাত ওয়াজিব।",zakat_not_due:"যাকাত ওয়াজিব নয় — আপনার সম্পদ নিসাবের নিচে।",mirath_enter_valid:"সঠিক নিট সম্পত্তির মূল্য লিখুন।",mirath_no_heirs:"কোনো ওয়ারিস নির্বাচিত হয়নি — অন্তত একজন স্ত্রী/স্বামী, পিতামাতা বা সন্তান নির্বাচন করুন, অথবা অন্য আত্মীয়দের জন্য মুফতির পরামর্শ নিন।",search_no_matches:"এর জন্য কোনো ফলাফল নেই",search_type_hint:"অনুসন্ধানের জন্য কিছু লিখুন।",tap_open_audio:"আয়াত — অডিও হাবে খুলতে চাপুন",ai_ask_heading:"এআই সহায়ককে জিজ্ঞাসা করুন",ai_ask_placeholder:"আপনার প্রশ্ন লিখুন...",ai_ask_btn:"জিজ্ঞাসা করুন",ai_no_key:"প্রথমে উপরে আপনার API কী সংরক্ষণ করুন।",ai_thinking:"চিন্তা করছে...",ai_error_key:"API কী সঠিক নয় — যাচাই করে আবার সংরক্ষণ করুন।",ai_error_network:"নেটওয়ার্ক ত্রুটি — সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",ai_error_generic:"কিছু ভুল হয়েছে। আবার চেষ্টা করুন।",ai_system_prompt:"আপনি কাসেমী ইকোসিস্টেম ৩৬০ নামক একটি ইসলামিক ওয়েবসাইটের সহায়ক। স্পষ্ট, সংক্ষিপ্ত ও নম্রভাবে উত্তর দিন। ফিকহি প্রশ্নে সাধারণ পরিচিত তথ্য দিন, তবে ব্যক্তিগত শরয়ি বিষয়ে স্থানীয় প্রামাণিক আলেমের সাথে পরামর্শের কথা স্মরণ করিয়ে দিন।",z_cash:"নগদ ও ব্যাংক ব্যালেন্স",z_business:"ব্যবসায়িক সম্পদ",z_gold_g:"সোনা (গ্রাম)",z_gold_price:"সোনার দাম/গ্রাম",z_silver_g:"রূপা (গ্রাম)",z_silver_price:"রূপার দাম/গ্রাম",z_debts:"বকেয়া ঋণ (বাদযোগ্য)",z_note:"নিসাব রূপার মান (৬১২.৩৬ গ্রাম) দিয়ে হিসাব করা হয় — এটি সাধারণ হানাফি চর্চায় ব্যবহৃত অধিক সতর্ক সীমা। সঠিক ফলাফলের জন্য আজকের স্থানীয় সোনা/রূপার দাম প্রতি গ্রাম লিখুন।",m_estate:"নিট সম্পত্তির মূল্য (দাফন খরচ, ঋণ ও অসিয়ত পরে)",m_spouse:"জীবিত স্বামী/স্ত্রী",m_sp_none:"কেউ না",m_sp_husband:"স্বামী",m_sp_wife1:"স্ত্রী (১)",m_sp_wife2:"স্ত্রীগণ (২+)",m_sons:"পুত্র সংখ্যা",m_daughters:"কন্যা সংখ্যা",m_father:"পিতা জীবিত",m_mother:"মাতা জীবিত",m_note:"এটি সাধারণ ক্ষেত্র (স্বামী/স্ত্রী, পিতামাতা, সন্তান) কভার করে। ভাইবোন, দাদা-দাদি বা অন্য আত্মীয় ওয়ারিস হলে হিসাব পরিবর্তিত হয় — চূড়ান্ত বণ্টনের জন্য একজন যোগ্য মুফতির পরামর্শ নিন।"},
+
+hi:{brand_sub:"एंड इस्लामिक हब",nav_prayer:"नमाज़ के समय",nav_audio:"ऑडियो हब",nav_modules:"इस्लामी ज्ञान",nav_calc:"शरई कैलकुलेटर",nav_ai:"एआई सहायक",nav_founder:"संस्थापक पोर्टल",iftar:"इफ़्तार",suhoor:"सहरी",hero_titlesub:"क़ासमी इकोसिस्टम 360 एंड इस्लामिक हब",hero_tagline:"केंद्रीय डिजिटल पोर्टल, इस्लामी ज्ञान, शरई कैलकुलेटर व एआई सहायक",hero_desc:"यह पोर्टल चार मज़हबों के प्रामाणिक फ़तवों, विषयगत पोर्टल्स, स्मार्ट ज़कात/मीरास कैलकुलेटर और भविष्य के सुरक्षा ऐप्स का केंद्र है।",daily_title:"आज का संदेश",btn_refresh:"बदलें",prayer_heading:"आधिकारिक नमाज़ समय-सारणी",prayer_sub:"सही नमाज़ समय देखने के लिए अपना शहर चुनें",select_city:"शहर चुनें:",use_my_location:"मेरी लोकेशन उपयोग करें",fajr:"फ़ज्र",ishraq:"इशराक़",zuhur:"ज़ुहर",asr:"अस्र",maghrib:"मग़रिब",isha:"इशा",jummah:"जुमा",audio_title:"ऑडियो व वॉइस हब",audio_sub:"प्रसिद्ध क़ारियों की तिलावत व निजी वॉइस रिकॉर्डिंग टूल",modules_heading:"इस्लामी ज्ञान व प्रामाणिक पोर्टल",modules_sub:"हनफ़ी, शाफ़ई, मालिकी व हंबली फ़िक़्ह अनुसार पोर्टल",m1_title:"क़ुरआन व तफ़सीर पोर्टल",m1_desc:"प्रामाणिक तफ़सीर, तजवीद के नियम, अनुवाद व व्याख्या।",m2_title:"हदीस विज्ञान पोर्टल",m2_desc:"सिहाह सित्ता का पूर्ण संग्रह, तख़रीज व सनद शोध।",m3_title:"नमाज़ व पवित्रता पोर्टल",m3_desc:"वुज़ू, ग़ुस्ल, समय, सुन्नत तरीक़ा व चार इमामों के अनुसार नियम।",m4_title:"रोज़ा व एतिकाफ़ पोर्टल",m4_desc:"फ़िदया, क़ज़ा, कफ़्फ़ारा, सहरी/इफ़्तार व एतिकाफ़ की गाइड।",m5_title:"हज व उमराह पोर्टल",m5_desc:"एहराम, तवाफ़, वुक़ूफ़-ए-अरफ़ात, ज़ियारत व पूर्ण गाइड।",m6_title:"दर्स-ए-निज़ामी पोर्टल",m6_desc:"व्याकरण, तर्कशास्त्र, बलाग़त, उसूल-उल-फ़िक़्ह व पारंपरिक पाठ्यक्रम।",calc_heading:"शरई कैलकुलेटर व स्वचालित उपकरण",calc_sub:"ज़कात व मीरास की सटीक गणना प्रणाली",zakat_title:"ज़कात व निसाब कैलकुलेटर",zakat_sub:"चार मज़हबों के अनुसार निसाब",zakat_desc:"सोना, चांदी, नक़द व व्यापारिक संपत्ति की ज़कात निकालें।",zakat_input_label:"कुल ज़कात योग्य संपत्ति (PKR/AED/SAR):",zakat_btn:"ज़कात निकालें (2.5%)",mirath_title:"मीरास व उत्तराधिकार कैलकुलेटर",mirath_sub:"इस्लामी फ़िक़्ह अनुसार संपत्ति बंटवारा",mirath_desc:"वारिसों, असबा व ज़वील अरहाम का हिसाब।",mirath_box:"विधवा, बेटों व बेटियों के शरई हिस्सों का पूर्ण सॉफ़्टवेयर।",mirath_btn:"मीरास पोर्टल खोलें",ai_title:"क़ासमी एआई सहायक (यूज़र API सेटिंग)",ai_desc:"अपनी API की डालें — ब्राउज़र में सुरक्षित करने से पहले यह एन्क्रिप्ट होती है।",api_key_label:"अपनी API की सुरक्षित करें (एन्क्रिप्टेड, केवल ब्राउज़र में):",api_key_placeholder:"sk-...",api_key_save:"सुरक्षित करें",search_badge:"प्लेसहोल्डर — मॉड्यूल 3",search_title:"फ़ास्टर QA व यूनिवर्सल सर्च",search_desc:"इस साइट पर कोई भी शब्द, आयत या हदीस तुरंत खोजें।",search_label:"फ़ास्टर QA सर्च:",search_placeholder:"शब्द, आयत या हदीस खोजें...",search_btn:"खोजें",founder_badge:"संस्थापक व मुख्य संरक्षक",founder_name:"संस्थापक व निदेशक (QASMI ECOSYSTEM 360)",founder_desc:"[संस्थापक का संक्षिप्त परिचय, दृष्टिकोण व संदेश यहां जोड़ा जाएगा।]",footer_rights:"© 2026 क़ासमी इकोसिस्टम 360 एंड इस्लामिक हब — सर्वाधिकार सुरक्षित",streaming_reciter:"स्ट्रीमिंग क़ारी",play_btn:"चलाएँ",select_hint:"सूरह व क़ारी चुनें · Play दबाएँ",voice_recorder:"वॉइस रिकॉर्डर",record_btn:"रिकॉर्ड",press_start_record:"केवल ब्राउज़र में रिकॉर्डिंग",no_recordings:"अभी तक कोई रिकॉर्डिंग नहीं।",resumed_status:"फिर से शुरू",paused_status:"रोका गया",stopped_status:"बंद",completed_continuing:"पूर्ण — अगली सूरह पर जा रहे हैं...",completed_only:"पूर्ण",skipping_ayah:"छोड़ रहे हैं (इस क़ारी के लिए फ़ाइल उपलब्ध नहीं)",surah_not_found:"सूरह नहीं मिली।",mic_denied:"माइक्रोफ़ोन की अनुमति नहीं मिली या समर्थित नहीं।",recording_saved:"रिकॉर्डिंग सुरक्षित हो गई",recording_live:"रिकॉर्डिंग जारी है...",zakat_enter_valid:"कृपया सही राशि दर्ज करें।",zakat_wealth_zero:"क़र्ज़ घटाने के बाद ज़कात योग्य संपत्ति शून्य या ऋणात्मक है — ज़कात वाजिब नहीं।",zakat_enter_silver:"निसाब जांचने के लिए ऊपर आज की चांदी की कीमत/ग्राम दर्ज करें।",zakat_due_label:"ज़कात वाजिब है।",zakat_not_due:"ज़कात वाजिब नहीं — आपकी संपत्ति निसाब से कम है।",mirath_enter_valid:"कृपया सही निवल संपत्ति मूल्य दर्ज करें।",mirath_no_heirs:"कोई वारिस नहीं चुना गया — कृपया कम से कम पति/पत्नी, माता-पिता या संतान चुनें, या अन्य रिश्तेदारों के लिए मुफ़्ती से सलाह लें।",search_no_matches:"के लिए कोई परिणाम नहीं",search_type_hint:"खोजने के लिए कुछ लिखें।",tap_open_audio:"आयतें — ऑडियो हब में खोलने हेतु टैप करें",ai_ask_heading:"एआई सहायक से पूछें",ai_ask_placeholder:"अपना प्रश्न लिखें...",ai_ask_btn:"पूछें",ai_no_key:"कृपया पहले ऊपर अपनी API की सुरक्षित करें।",ai_thinking:"सोच रहा है...",ai_error_key:"API की गलत है — कृपया जांचकर दोबारा सुरक्षित करें।",ai_error_network:"नेटवर्क त्रुटि — कृपया कनेक्शन जांचकर दोबारा प्रयास करें।",ai_error_generic:"कुछ गड़बड़ हो गई। कृपया दोबारा प्रयास करें।",ai_system_prompt:"आप क़ासमी इकोसिस्टम 360 नामक इस्लामी वेबसाइट के सहायक हैं। स्पष्ट, संक्षिप्त व विनम्र उत्तर दें। फ़िक़्ही सवालों पर सामान्य जानकारी दें, पर व्यक्तिगत शरई मामलों में स्थानीय प्रामाणिक विद्वान से सलाह लेने की याद दिलाएं।",z_cash:"नकद व बैंक बैलेंस",z_business:"व्यावसायिक संपत्ति",z_gold_g:"सोना (ग्राम)",z_gold_price:"सोने की कीमत/ग्राम",z_silver_g:"चांदी (ग्राम)",z_silver_price:"चांदी की कीमत/ग्राम",z_debts:"बकाया क़र्ज़ (कटौती योग्य)",z_note:"निसाब चांदी के मानक (612.36 ग्राम) से निकाला जाता है — यह आम हनफ़ी व्यवहार में अपनाई जाने वाली अधिक सतर्क सीमा है। सटीक परिणाम के लिए आज की स्थानीय सोना/चांदी कीमत प्रति ग्राम दर्ज करें।",m_estate:"निवल संपत्ति मूल्य (अंतिम संस्कार खर्च, क़र्ज़ व वसीयत के बाद)",m_spouse:"जीवित पति/पत्नी",m_sp_none:"कोई नहीं",m_sp_husband:"पति",m_sp_wife1:"पत्नी (1)",m_sp_wife2:"पत्नियाँ (2+)",m_sons:"बेटों की संख्या",m_daughters:"बेटियों की संख्या",m_father:"पिता जीवित",m_mother:"माता जीवित",m_note:"यह सामान्य स्थिति (पति/पत्नी, माता-पिता, संतान) को कवर करता है। यदि भाई-बहन, दादा-दादी या अन्य रिश्तेदार भी वारिस हों तो गणना बदल जाती है — अंतिम बंटवारे के लिए किसी योग्य मुफ़्ती से सलाह लें।"},
+
+pa:{brand_sub:"اینڈ اسلامک حب",nav_prayer:"نماز دے ویلے",nav_audio:"آڈیو حب",nav_modules:"علومِ اسلامیہ",nav_calc:"شرعی کیلکولیٹرز",nav_ai:"اے آئی مددگار",nav_founder:"بانی پورٹل",iftar:"افطار",suhoor:"سحری",hero_titlesub:"قاسمی ایکو سسٹم 360 اینڈ اسلامک حب",hero_tagline:"مرکزی ڈیجیٹل پورٹل، علومِ اسلامیہ، شرعی کیلکولیٹرز تے اے آئی مددگار",hero_desc:"ایہ پورٹل چار مسلکاں دے مستند فتوے، موضوعاتی پورٹلز، سمارٹ زکوٰۃ/میراث کیلکولیٹرز تے مستقبل دیاں سیکیورٹی ایپس دا مرکز اے۔",daily_title:"اج دا پیغام",btn_refresh:"بدلو",prayer_heading:"سرکاری نماز ٹائم ٹیبل",prayer_sub:"صحیح نماز ویلے ویکھن لئی اپنا شہر چُنو",select_city:"شہر چُنو:",use_my_location:"میری لوکیشن ورتو",fajr:"فجر",ishraq:"اشراق",zuhur:"ظہر",asr:"عصر",maghrib:"مغرب",isha:"عشاء",jummah:"جمعہ",audio_title:"آڈیو تے وائس حب",audio_sub:"مشہور قاریاں دی تلاوت تے ذاتی وائس ریکارڈنگ ٹول",modules_heading:"علومِ اسلامیہ تے مستند پورٹلز",modules_sub:"حنفی، شافعی، مالکی تے حنبلی فقہ مطابق پورٹلز",m1_title:"قرآن تے تفسیر پورٹل",m1_desc:"مستند تفاسیر، تجوید دے قاعدے، ترجمے تے تشریح۔",m2_title:"حدیث سائنس پورٹل",m2_desc:"صحاحِ ستہ دا مکمل ذخیرہ، تخریج تے سند تحقیق۔",m3_title:"نماز تے طہارت پورٹل",m3_desc:"وضو، غسل، ویلے، سنت طریقہ تے چار اماماں دے مطابق مسائل۔",m4_title:"روزہ تے اعتکاف پورٹل",m4_desc:"فدیہ، قضاء، کفارہ، سحری/افطاری تے اعتکاف دی گائیڈ۔",m5_title:"حج تے عمرہ پورٹل",m5_desc:"احرام، طواف، وقوفِ عرفات، زیارت تے مکمل گائیڈ۔",m6_title:"درسِ نظامی پورٹل",m6_desc:"نحو، منطق، بلاغت، اصولِ فقہ تے روایتی نصاب۔",calc_heading:"شرعی کیلکولیٹرز تے خودکار اوزار",calc_sub:"زکوٰۃ تے میراث دا درست حساب کتاب سسٹم",zakat_title:"زکوٰۃ تے نصاب کیلکولیٹر",zakat_sub:"چار مسلکاں مطابق نصاب",zakat_desc:"سونا، چاندی، نقدی تے تجارتی مال دی زکوٰۃ کڈھو۔",zakat_input_label:"کل قابلِ زکوٰۃ مال (PKR/AED/SAR):",zakat_btn:"زکوٰۃ دا حساب کرو (2.5%)",mirath_title:"میراث تے شرعی حصص کیلکولیٹر",mirath_sub:"ترکے دی تقسیم فقہ اسلام مطابق",mirath_desc:"ورثاء، عصبہ تے ذوی الارحام دا حساب۔",mirath_box:"بیوہ، پُتراں تے دھیاں دے شرعی حصص دا مکمل سافٹ ویئر۔",mirath_btn:"میراث پورٹل کھولو",ai_title:"قاسمی اے آئی مددگار (یوزر API سیٹنگ)",ai_desc:"اپنی API کلید پاؤ — براؤزر وچ سٹور توں پہلے ایہ خفیہ کیتی جاندی اے۔",api_key_label:"اپنی API کلید محفوظ کرو (خفیہ، صرف براؤزر وچ):",api_key_placeholder:"sk-...",api_key_save:"محفوظ کرو",search_badge:"عارضی — ماڈیول 3",search_title:"فاسٹر QA تے یونیورسل سرچ",search_desc:"سائٹ تے کوئی وی لفظ، آیت جاں حدیث فوراً لبھو۔",search_label:"فاسٹر QA سرچ:",search_placeholder:"لفظ، آیت جاں حدیث لبھو...",search_btn:"لبھو",founder_badge:"بانی تے سرپرست",founder_name:"بانی تے ڈائریکٹر (QASMI ECOSYSTEM 360)",founder_desc:"[بانی دا مختصر تعارف، وژن تے پیغام ایتھے شامل کیتا جائے گا۔]",footer_rights:"© 2026 قاسمی ایکو سسٹم 360 اینڈ اسلامک حب — سارے حق محفوظ نیں",streaming_reciter:"سٹریمنگ قاری",play_btn:"چلاؤ",select_hint:"سورت تے قاری چُنو · Play دباؤ",voice_recorder:"وائس ریکارڈر",record_btn:"ریکارڈ",press_start_record:"صرف براؤزر وچ ریکارڈنگ",no_recordings:"ہجے تک کوئی ریکارڈنگ نئیں۔",resumed_status:"دوبارہ شروع",paused_status:"رُکیا ہویا",stopped_status:"بند",completed_continuing:"مکمل — اگلی سورت ول جا رہے آں...",completed_only:"مکمل",skipping_ayah:"اگے ودھ رہے آں (ایس قاری لئی فائل موجود نئیں)",surah_not_found:"سورت نئیں لبھی۔",mic_denied:"مائیکروفون دی اجازت نئیں ملی جاں سپورٹ نئیں۔",recording_saved:"ریکارڈنگ محفوظ ہو گئی",recording_live:"ریکارڈنگ جاری اے...",zakat_enter_valid:"براہ کرم درست رقم لکھو۔",zakat_wealth_zero:"قرض منہا کرن توں بعد قابلِ زکوٰۃ رقم صفر جاں گھٹ اے — زکوٰۃ واجب نئیں۔",zakat_enter_silver:"نصاب چیک کرن لئی اوپر اج دی چاندی دی قیمت فی گرام لکھو۔",zakat_due_label:"زکوٰۃ واجب اے۔",zakat_not_due:"زکوٰۃ واجب نئیں — تہاڈی رقم نصاب توں گھٹ اے۔",mirath_enter_valid:"براہ کرم درست خالص ترکہ لکھو۔",mirath_no_heirs:"کوئی وارث نئیں چُنیا گیا — گھٹ گھٹ شریکِ حیات، والدین جاں اولاد چُنو، جاں دوجے رشتہ داراں لئی مفتی نال رابطہ کرو۔",search_no_matches:"لئی کوئی نتیجہ نئیں",search_type_hint:"براہ کرم تلاش لئی کجھ لکھو۔",tap_open_audio:"آیتاں — آڈیو حب وچ کھولن لئی تھپتھپاؤ",ai_ask_heading:"اے آئی مددگار توں پُچھو",ai_ask_placeholder:"اپنا سوال لکھو...",ai_ask_btn:"پُچھو",ai_no_key:"پہلاں اوپر اپنی API کلید محفوظ کرو۔",ai_thinking:"سوچ رہیا اے...",ai_error_key:"API کلید غلط اے — چیک کر کے دوبارہ محفوظ کرو۔",ai_error_network:"نیٹ ورک وچ خرابی — کنیکشن چیک کر کے دوبارہ کوشش کرو۔",ai_error_generic:"کجھ گڑبڑ ہو گئی۔ دوبارہ کوشش کرو۔",ai_system_prompt:"تسی قاسمی ایکو سسٹم 360 نامی اسلامی ویب سائٹ دے مددگار او۔ واضح، مختصر تے ادب نال جواب دو۔ فقہی سوالاں تے عمومی معلومات دو، پر صارف نوں یاد کراؤ کہ ذاتی شرعی مسئلیاں لئی مقامی مستند عالم نال رابطہ کرن۔",z_cash:"نقدی تے بینک بیلنس",z_business:"کاروباری اثاثے",z_gold_g:"سونا (گرام)",z_gold_price:"سونے دی قیمت/گرام",z_silver_g:"چاندی (گرام)",z_silver_price:"چاندی دی قیمت/گرام",z_debts:"واجب الادا قرض (منہا)",z_note:"نصاب چاندی دے معیار (612.36 گرام) توں کڈھیا جاندا اے — ایہ عام حنفی طریقے وچ ورتی جان والی زیادہ محتاط حد اے۔ درست نتیجے لئی اج دی مقامی سونے/چاندی دی قیمت فی گرام لکھو۔",m_estate:"خالص ترکہ دی مالیت (تجہیز و تکفین، قرض تے وصیت توں بعد)",m_spouse:"زندہ جیون ساتھی",m_sp_none:"کوئی نئیں",m_sp_husband:"شوہر",m_sp_wife1:"بیوی (1)",m_sp_wife2:"بیویاں (2+)",m_sons:"پُتراں دی گنتی",m_daughters:"دھیاں دی گنتی",m_father:"والد حیات نیں",m_mother:"والدہ حیات نیں",m_note:"ایہ عام صورت (جیون ساتھی، والدین، اولاد) دا احاطہ کردا اے۔ جے بھرا بہن، دادا/دادی جاں دوجے رشتہ دار وی وارث ہون تاں حساب بدل جاندا اے — حتمی تقسیم لئی کسے مستند مفتی نال رابطہ کرو۔"},
+
+ps:{brand_sub:"او اسلامي مرکز",nav_prayer:"د لمانځه وختونه",nav_audio:"آډیو مرکز",nav_modules:"اسلامي علوم",nav_calc:"شرعي محاسبې",nav_ai:"د AI مرستیال",nav_founder:"د بنسټ ایښودونکي پاڼه",iftar:"افطار",suhoor:"سحري",hero_titlesub:"قاسمي ایکوسیسټم 360 او اسلامي مرکز",hero_tagline:"مرکزي ډیجیټل پورټل، اسلامي علوم، شرعي محاسبې او د AI مرستیال",hero_desc:"دا پورټل د څلورو مذهبونو د اصلي فتوو، موضوعي پورټلونو، هوښیار زکات/میراث محاسبو، او راتلونکو امنیتي اپلیکیشنونو مرکز دی.",daily_title:"د ورځې پیغام",btn_refresh:"بدلون",prayer_heading:"رسمي د لمانځه وخت جدول",prayer_sub:"دقیق وختونه لیدلو لپاره خپل ښار وټاکئ",select_city:"ښار وټاکئ:",use_my_location:"زما موقعیت وکاروئ",fajr:"فجر",ishraq:"اشراق",zuhur:"ماپښین",asr:"مازدیګر",maghrib:"ماښام",isha:"ماخستن",jummah:"جمعه",audio_title:"آډیو او غږ مرکز",audio_sub:"د مشهورو قاریانو تلاوت او شخصي غږ ثبتولو وسیله",modules_heading:"اسلامي علوم او اصلي پورټلونه",modules_sub:"د حنفي، شافعي، مالکي او حنبلي فقهې له مخې پورټلونه",m1_title:"قرآن او تفسیر پورټل",m1_desc:"اصلي تفسیرونه، د تجوید قواعد، ژباړې او تشریحات.",m2_title:"د حدیث علومو پورټل",m2_desc:"د صحاح ستې بشپړ ټولګه، تخریج او د سندونو څیړنه.",m3_title:"لمونځ او طهارت پورټل",m3_desc:"وضو، غسل، وختونه، سنتي طریقه او د څلورو امامانو احکام.",m4_title:"روژه او اعتکاف پورټل",m4_desc:"فدیه، قضا، کفاره، د سحري/افطار مسایل او د اعتکاف لارښود.",m5_title:"حج او عمره پورټل",m5_desc:"احرام، طواف، د عرفات درېدل، زیارت او بشپړ لارښود.",m6_title:"درس نظامي پورټل",m6_desc:"نحو، صرف، منطق، بلاغت، اصول فقه او دودیز نصاب.",calc_heading:"شرعي محاسبې او اتوماتیک وسایل",calc_sub:"د زکات او میراث لپاره دقیق او ساده سیسټم",zakat_title:"د زکات او نصاب محاسبه کوونکی",zakat_sub:"د څلورو مذهبونو له مخې نصاب",zakat_desc:"د سرو زرو، سپینو زرو، نغدو پیسو او سوداګریزو شتمنیو زکات محاسبه کړئ.",zakat_input_label:"ټول د زکات وړ شتمني (PKR/AED/SAR):",zakat_btn:"زکات محاسبه کړئ (2.5٪)",mirath_title:"د میراث او شرعي برخو محاسبه کوونکی",mirath_sub:"د اسلامي فقهې له مخې د مال ویش",mirath_desc:"د وارثانو، عصبې او ذوي الارحام محاسبه.",mirath_box:"د میرمنو، زامنو، لوڼو او خپلوانو د قانوني برخو بشپړ سافټویر.",mirath_btn:"د میراث پورټل خلاص کړئ",ai_title:"قاسمي AI مرستیال (د کارونکي API تنظیمات)",ai_desc:"خپل API کیلي دننه کړئ — دا مخکې له خوندي کیدو نه کوډ کیږي.",api_key_label:"خپل API کیلي خوندي کړئ (کوډ شوی، یوازې براوزر کې):",api_key_placeholder:"sk-...",api_key_save:"خوندي کول",search_badge:"لنډمهاله — پروژه 3",search_title:"چټک QA او عمومي لټون",search_desc:"په دې سایټ کې هره کلمه، آیت یا حدیث سمدلاسه ولټوئ.",search_label:"چټک QA لټون:",search_placeholder:"کلمه، آیت یا حدیث ولټوئ...",search_btn:"لټون",founder_badge:"بنسټ ایښودونکی او سرپرست",founder_name:"بنسټ ایښودونکی او مدیر (QASMI ECOSYSTEM 360)",founder_desc:"[د بنسټ ایښودونکي لنډ پېژندنه، لید او پیغام به دلته ورگډ شي.]",footer_rights:"© 2026 قاسمي ایکوسیسټم 360 او اسلامي مرکز — ټول حقوق خوندي دي",streaming_reciter:"د سټريمنګ قاري",play_btn:"غږول",select_hint:"سورت او قاري وټاکئ · Play فشار ورکړئ",voice_recorder:"د غږ ثبتوونکی",record_btn:"ثبت",press_start_record:"يوازې په براوزر کې ثبتول",no_recordings:"تر اوسه هیڅ ثبت شوی نشته.",resumed_status:"بیا پیل شو",paused_status:"ودرول شوی",stopped_status:"ودرول شو",completed_continuing:"بشپړ شو — راتلونکي سورت ته روان دی...",completed_only:"بشپړ شو",skipping_ayah:"پریږدو (د دې قاري لپاره فایل شتون نلري)",surah_not_found:"سورت ونه موندل شو.",mic_denied:"د مایکروفون اجازه رد شوه یا ملاتړ نلري.",recording_saved:"ثبت خوندي شو",recording_live:"ثبتول روان دي...",zakat_enter_valid:"مهرباني وکړئ سم اندازه ورکړئ.",zakat_wealth_zero:"د پورونو له کمولو وروسته د زکات وړ شتمني صفر یا منفي ده — زکات نشته.",zakat_enter_silver:"د نصاب لپاره پورته د نن ورځې د سپینو زرو نرخ ورکړئ.",zakat_due_label:"زکات واجب دی.",zakat_not_due:"زکات واجب نه دی — ستاسو شتمني د نصاب نه ټیټه ده.",mirath_enter_valid:"مهرباني وکړئ سمه خالصه شتمني ورکړئ.",mirath_no_heirs:"هیڅ وارث نه دی ټاکل شوی — لطفاً میرمن/میړه، والدین یا ماشومان وټاکئ، یا د نورو خپلوانو لپاره له مفتي سره مشوره وکړئ.",search_no_matches:"لپاره هیڅ پایله نشته",search_type_hint:"مهرباني وکړئ د لټون لپاره یو څه ولیکئ.",tap_open_audio:"آیتونه — د غږ مرکز کې د خلاصولو لپاره کلیک وکړئ",ai_ask_heading:"د AI مرستیال نه پوښتنه وکړئ",ai_ask_placeholder:"خپله پوښتنه ولیکئ...",ai_ask_btn:"پوښتنه",ai_no_key:"مهرباني وکړئ لومړی پورته خپل API کیلي خوندي کړئ.",ai_thinking:"په فکر کولو کې دی...",ai_error_key:"API کیلي سمه نه ده — مهرباني وکړئ وګورئ او بیا یې خوندي کړئ.",ai_error_network:"د شبکې ستونزه — مهرباني وکړئ اړیکه وګورئ او بیا هڅه وکړئ.",ai_error_generic:"یو څه غلط شول. مهرباني وکړئ بیا هڅه وکړئ.",ai_system_prompt:"تاسو د قاسمي ایکوسیسټم 360 په نوم د اسلامي ویب پاڼې مرستیال یاست. په روښانه، لنډ او درنښت سره ځواب ورکړئ. د فقهي پوښتنو لپاره عمومي پیژندل شوي معلومات ورکړئ، خو کارونکي ته یاد ورکړئ چې د شخصي شرعي مسایلو لپاره له سیمه‌ییز واکمن عالم سره مشوره وکړي.",z_cash:"نغدي او بانک بیلانس",z_business:"سوداګریزې شتمنۍ",z_gold_g:"سره زر (ګرامه)",z_gold_price:"د سرو زرو نرخ/ګرام",z_silver_g:"سپین زر (ګرامه)",z_silver_price:"د سپینو زرو نرخ/ګرام",z_debts:"پاتې پورونه (کموونکي)",z_note:"نصاب د سپینو زرو معیار (612.36 ګرامه) پر بنسټ محاسبه کیږي — دا په عامه حنفي عمل کې کارول شوی زیات احتیاطي حد دی. د دقیق پایلې لپاره د نن ورځې محلي سره/سپین زر نرخ هر ګرام ته ورکړئ.",m_estate:"خالص شتمني ارزښت (د جنازې لګښتونو، پورونو او وصیت وروسته)",m_spouse:"ژوندی میړه/میرمن",m_sp_none:"هیڅ یو",m_sp_husband:"میړه",m_sp_wife1:"میرمن (1)",m_sp_wife2:"میرمنې (2+)",m_sons:"د زامنو شمیر",m_daughters:"د لوڼو شمیر",m_father:"پلار ژوندی دی",m_mother:"مور ژوندۍ ده",m_note:"دا عمومي حالت (میړه/میرمن، والدین، ماشومان) پوښي. که وروڼه، نیکه/نیا یا نور خپلوان هم وارثان وي نو محاسبه بدلیږي — د وروستي وېش لپاره له وړ مفتي سره مشوره وکړئ."},
+
+fa:{brand_sub:"و مرکز اسلامی",nav_prayer:"اوقات نماز",nav_audio:"مرکز صوتی",nav_modules:"علوم اسلامی",nav_calc:"محاسبه‌گرهای شرعی",nav_ai:"دستیار هوش مصنوعی",nav_founder:"درگاه بنیان‌گذار",iftar:"افطار",suhoor:"سحری",hero_titlesub:"اکوسیستم قاسمی 360 و مرکز اسلامی",hero_tagline:"درگاه دیجیتال مرکزی، علوم اسلامی، محاسبه‌گرهای شرعی و دستیار هوش مصنوعی",hero_desc:"این درگاه مرکزی برای احکام معتبر چهار مذهب، درگاه‌های موضوعی، محاسبه‌گرهای هوشمند زکات/ارث، و برنامه‌های امنیتی آینده است.",daily_title:"پیام روز",btn_refresh:"تغییر",prayer_heading:"جدول رسمی اوقات نماز",prayer_sub:"شهر خود را برای دیدن اوقات دقیق نماز انتخاب کنید",select_city:"انتخاب شهر:",use_my_location:"استفاده از موقعیت من",fajr:"فجر",ishraq:"اشراق",zuhur:"ظهر",asr:"عصر",maghrib:"مغرب",isha:"عشاء",jummah:"جمعه",audio_title:"مرکز صوت و صدا",audio_sub:"تلاوت قاریان مشهور و ابزار ضبط صدای شخصی",modules_heading:"علوم اسلامی و درگاه‌های معتبر",modules_sub:"درگاه‌های تفصیلی طبق فقه حنفی، شافعی، مالکی و حنبلی",m1_title:"درگاه قرآن و تفسیر",m1_desc:"تفاسیر معتبر، قواعد تجوید، ترجمه‌ها و تفسیر آیات.",m2_title:"درگاه علوم حدیث",m2_desc:"مجموعه کامل صحاح ستّه، تخریج و پژوهش اسناد.",m3_title:"درگاه نماز و طهارت",m3_desc:"وضو، غسل، اوقات، روش سنت و احکام چهار امام.",m4_title:"درگاه روزه و اعتکاف",m4_desc:"فدیه، قضا، کفاره، احکام سحری/افطار و راهنمای اعتکاف.",m5_title:"درگاه حج و عمره",m5_desc:"احرام، طواف، وقوف عرفات، زیارت و راهنمای کامل.",m6_title:"درگاه درس نظامی",m6_desc:"صرف و نحو، منطق، بلاغت، اصول فقه و نصاب سنتی.",calc_heading:"محاسبه‌گرهای شرعی و ابزار خودکار",calc_sub:"سیستم دقیق و ساده محاسبه زکات و ارث",zakat_title:"محاسبه‌گر زکات و نصاب",zakat_sub:"نصاب طبق چهار مذهب",zakat_desc:"زکات طلا، نقره، نقدینگی و اموال تجاری را محاسبه کنید.",zakat_input_label:"کل دارایی مشمول زکات (PKR/AED/SAR):",zakat_btn:"محاسبه زکات (۲.۵٪)",mirath_title:"محاسبه‌گر ارث و سهام شرعی",mirath_sub:"تقسیم ترکه طبق فقه اسلامی",mirath_desc:"محاسبه سهم وارثان، عصبه و ذوی‌الارحام.",mirath_box:"نرم‌افزار کامل برای سهم بیوه، پسران، دختران و بستگان.",mirath_btn:"باز کردن درگاه ارث",ai_title:"دستیار هوش مصنوعی قاسمی (تنظیمات API)",ai_desc:"کلید API خود را وارد کنید — پیش از ذخیره در مرورگر رمزگذاری می‌شود.",api_key_label:"ذخیره کلید API (رمزگذاری‌شده، فقط در مرورگر):",api_key_placeholder:"sk-...",api_key_save:"ذخیره",search_badge:"موقت — ماژول ۳",search_title:"جستجوی سریع و همه‌جانبه",search_desc:"هر کلمه، آیه یا حدیث را در این سایت فوراً جستجو کنید.",search_label:"جستجوی سریع:",search_placeholder:"کلمه، آیه یا حدیث را جستجو کنید...",search_btn:"جستجو",founder_badge:"بنیان‌گذار و حامی اصلی",founder_name:"بنیان‌گذار و مدیر (QASMI ECOSYSTEM 360)",founder_desc:"[معرفی کوتاه، چشم‌انداز و پیام بنیان‌گذار در اینجا قرار می‌گیرد.]",footer_rights:"© 2026 اکوسیستم قاسمی 360 و مرکز اسلامی — تمام حقوق محفوظ است",streaming_reciter:"قاری پخش زنده",play_btn:"پخش",select_hint:"سوره و قاری را انتخاب کنید · پخش را بزنید",voice_recorder:"ضبط صدا",record_btn:"ضبط",press_start_record:"ضبط فقط در مرورگر",no_recordings:"هنوز ضبطی وجود ندارد.",resumed_status:"ازسرگیری شد",paused_status:"متوقف شد",stopped_status:"توقف",completed_continuing:"تکمیل شد — ادامه به سوره بعدی...",completed_only:"تکمیل شد",skipping_ayah:"رد شدن (فایل برای این قاری موجود نیست)",surah_not_found:"سوره یافت نشد.",mic_denied:"دسترسی به میکروفون رد شد یا پشتیبانی نمی‌شود.",recording_saved:"ضبط ذخیره شد",recording_live:"در حال ضبط...",zakat_enter_valid:"لطفاً مبلغ معتبر وارد کنید.",zakat_wealth_zero:"دارایی مشمول زکات پس از کسر بدهی صفر یا منفی است — زکاتی واجب نیست.",zakat_enter_silver:"برای بررسی نصاب، قیمت امروز نقره در هر گرم را وارد کنید.",zakat_due_label:"زکات واجب است.",zakat_not_due:"زکات واجب نیست — دارایی شما کمتر از نصاب است.",mirath_enter_valid:"لطفاً ارزش خالص ترکه را وارد کنید.",mirath_no_heirs:"هیچ وارثی انتخاب نشده — لطفاً همسر، والدین یا فرزند را انتخاب کنید، یا برای سایر بستگان با مفتی مشورت کنید.",search_no_matches:"نتیجه‌ای برای یافت نشد",search_type_hint:"لطفاً چیزی برای جستجو تایپ کنید.",tap_open_audio:"آیات — برای باز کردن در مرکز صوت ضربه بزنید",ai_ask_heading:"از دستیار هوش مصنوعی بپرسید",ai_ask_placeholder:"سؤال خود را بنویسید...",ai_ask_btn:"بپرس",ai_no_key:"لطفاً ابتدا کلید API خود را در بالا ذخیره کنید.",ai_thinking:"در حال فکر کردن...",ai_error_key:"کلید API نامعتبر است — لطفاً بررسی و دوباره ذخیره کنید.",ai_error_network:"خطای شبکه — لطفاً اتصال را بررسی و دوباره تلاش کنید.",ai_error_generic:"مشکلی پیش آمد. لطفاً دوباره تلاش کنید.",ai_system_prompt:"شما دستیار مفیدی در وب‌سایت اسلامی به نام اکوسیستم قاسمی 360 هستید. واضح، مختصر و محترمانه پاسخ دهید. برای سؤالات فقهی، اطلاعات عمومی شناخته‌شده ارائه دهید اما به کاربر یادآوری کنید که برای مسائل شرعی شخصی با یک عالم محلی معتبر مشورت کند.",z_cash:"نقد و موجودی بانکی",z_business:"دارایی‌های تجاری",z_gold_g:"طلا (گرم)",z_gold_price:"قیمت طلا/گرم",z_silver_g:"نقره (گرم)",z_silver_price:"قیمت نقره/گرم",z_debts:"بدهی‌های معوق (قابل کسر)",z_note:"نصاب بر اساس معیار نقره (612.36 گرم) محاسبه می‌شود — این آستانه محتاطانه‌تر در رویه رایج حنفی است. برای نتیجه دقیق، قیمت امروز طلا/نقره محلی را در هر گرم وارد کنید.",m_estate:"ارزش خالص ترکه (پس از هزینه‌های کفن و دفن، بدهی و وصیت)",m_spouse:"همسر باقی‌مانده",m_sp_none:"هیچ‌کدام",m_sp_husband:"شوهر",m_sp_wife1:"همسر (۱)",m_sp_wife2:"همسران (۲+)",m_sons:"تعداد پسران",m_daughters:"تعداد دختران",m_father:"پدر زنده است",m_mother:"مادر زنده است",m_note:"این محاسبه‌گر حالت رایج (همسر، والدین، فرزندان) را پوشش می‌دهد. اگر خواهر/برادر، پدربزرگ/مادربزرگ یا سایر بستگان نیز وارث باشند، محاسبه تغییر می‌کند — برای تقسیم نهایی با یک مفتی واجد شرایط مشورت کنید."},
+
+tr:{brand_sub:"& İslami Merkez",nav_prayer:"Namaz Vakitleri",nav_audio:"Ses Merkezi",nav_modules:"İslami İlimler",nav_calc:"Şer'i Hesaplayıcılar",nav_ai:"Yapay Zeka Asistanı",nav_founder:"Kurucu Portalı",iftar:"İftar",suhoor:"Sahur",hero_titlesub:"Qasmi Ekosistem 360 & İslami Merkez",hero_tagline:"Merkezi dijital portal, İslami ilimler, şer'i hesaplayıcılar ve yapay zeka asistanı",hero_desc:"Bu portal, Dört Mezhebin güvenilir hükümleri, konu bazlı portallar, akıllı Zekat/Miras hesaplayıcıları ve gelecekteki güvenlik uygulamaları için merkezi bir merkezdir.",daily_title:"Günün Mesajı",btn_refresh:"Yenile",prayer_heading:"Resmi Namaz Vakitleri Çizelgesi",prayer_sub:"Doğru namaz vakitlerini görmek için şehrinizi seçin",select_city:"Şehir Seçin:",use_my_location:"Konumumu Kullan",fajr:"Sabah",ishraq:"İşrak",zuhur:"Öğle",asr:"İkindi",maghrib:"Akşam",isha:"Yatsı",jummah:"Cuma",audio_title:"Ses ve Sesli Kayıt Merkezi",audio_sub:"Ünlü hafızların tilaveti ve kişisel ses kayıt aracı",modules_heading:"İslami İlimler ve Güvenilir Portallar",modules_sub:"Hanefi, Şafii, Maliki ve Hanbeli fıkhına göre detaylı portallar",m1_title:"Kuran ve Tefsir Portalı",m1_desc:"Güvenilir tefsirler, tecvid kuralları, çeviriler ve bağlamsal açıklamalar.",m2_title:"Hadis İlimleri Portalı",m2_desc:"Kütüb-i Sitte'nin tam koleksiyonu, tahriç ve senet araştırması.",m3_title:"Namaz ve Taharet Portalı",m3_desc:"Abdest, gusül, vakitler, sünnet usulü ve dört imama göre hükümler.",m4_title:"Oruç ve İtikaf Portalı",m4_desc:"Fidye, kaza, kefaret, sahur/iftar kuralları ve itikaf rehberi.",m5_title:"Hac ve Umre Portalı",m5_desc:"İhram, tavaf, Arafat vakfesi, ziyaret ve adım adım rehber.",m6_title:"Dars-ı Nizami Portalı",m6_desc:"Gramer, mantık, belagat, usul-i fıkıh ve geleneksel müfredat.",calc_heading:"Şer'i Hesaplayıcılar ve Otomatik Araçlar",calc_sub:"Zekat ve Miras için doğru, basit hesaplama sistemi",zakat_title:"Zekat ve Nisap Hesaplayıcısı",zakat_sub:"Dört mezhebe göre nisap",zakat_desc:"Altın, gümüş, nakit ve ticari varlıklar üzerinden zekatı hesaplayın.",zakat_input_label:"Toplam zekata tabi servet (PKR/AED/SAR):",zakat_btn:"Zekatı Hesapla (%2.5)",mirath_title:"Miras ve Hisse Hesaplayıcısı",mirath_sub:"İslam fıkhına göre miras dağılımı",mirath_desc:"Varisler, asabe ve zevi'l-erham için hisse hesaplaması.",mirath_box:"Dul eşler, oğullar, kızlar ve akrabalar için tam yazılım.",mirath_btn:"Miras Portalını Aç",ai_title:"Qasmi Yapay Zeka Asistanı (Kullanıcı API Ayarları)",ai_desc:"Kişisel API anahtarınızı girin — tarayıcınıza kaydedilmeden önce şifrelenir.",api_key_label:"API anahtarınızı kaydedin (şifreli, yalnızca tarayıcıda):",api_key_placeholder:"sk-...",api_key_save:"Kaydet",search_badge:"YER TUTUCU — MODÜL 3",search_title:"Hızlı QA ve Evrensel Arama",search_desc:"Bu sitedeki herhangi bir kelimeyi, ayeti veya hadisi anında arayın.",search_label:"Hızlı QA Arama:",search_placeholder:"Kelime, ayet veya hadis ara...",search_btn:"Ara",founder_badge:"Kurucu ve Baş Hami",founder_name:"Kurucu ve Direktör (QASMI ECOSYSTEM 360)",founder_desc:"[Kurucunun kısa tanıtımı, vizyonu ve mesajı buraya eklenecek.]",footer_rights:"© 2026 QASMI ECOSYSTEM 360 & İslami Merkez — Tüm Hakları Saklıdır",streaming_reciter:"Canlı Yayın Hafızı",play_btn:"Oynat",select_hint:"Sure ve Hafız Seçin · Oynat'a basın",voice_recorder:"Ses Kaydedici",record_btn:"Kaydet",press_start_record:"Yalnızca tarayıcıda kayıt",no_recordings:"Henüz kayıt yok.",resumed_status:"Devam ediliyor",paused_status:"Duraklatıldı",stopped_status:"Durduruldu",completed_continuing:"Tamamlandı — sonraki Sure'ye geçiliyor...",completed_only:"Tamamlandı",skipping_ayah:"Atlanıyor (bu hafız için dosya yok)",surah_not_found:"Sure bulunamadı.",mic_denied:"Mikrofon izni reddedildi veya desteklenmiyor.",recording_saved:"Kayıt kaydedildi",recording_live:"Kaydediliyor...",zakat_enter_valid:"Lütfen geçerli bir miktar girin.",zakat_wealth_zero:"Borçlar düşüldükten sonra zekat verilecek servet sıfır veya negatif — zekat gerekmiyor.",zakat_enter_silver:"Nisabı kontrol etmek için yukarıya bugünün gümüş fiyatını/gram girin.",zakat_due_label:"Zekat gereklidir.",zakat_not_due:"Zekat gerekmiyor — servetiniz nisabın altında.",mirath_enter_valid:"Lütfen geçerli bir net miras değeri girin.",mirath_no_heirs:"Hiçbir mirasçı seçilmedi — lütfen en az bir eş, ebeveyn veya çocuk seçin, ya da diğer akrabalar için bir müftüye danışın.",search_no_matches:"için sonuç bulunamadı",search_type_hint:"Aramak için bir şeyler yazın.",tap_open_audio:"Ayet — Ses Merkezi'nde açmak için dokunun",ai_ask_heading:"Yapay Zeka Asistanına Sorun",ai_ask_placeholder:"Sorunuzu yazın...",ai_ask_btn:"Sor",ai_no_key:"Lütfen önce yukarıdaki API anahtarınızı kaydedin.",ai_thinking:"Düşünüyor...",ai_error_key:"Geçersiz API anahtarı — lütfen kontrol edip tekrar kaydedin.",ai_error_network:"Ağ hatası — lütfen bağlantınızı kontrol edip tekrar deneyin.",ai_error_generic:"Bir şeyler ters gitti. Lütfen tekrar deneyin.",ai_system_prompt:"Qasmi Ecosystem 360 adlı İslami web sitesinde yardımcı bir asistansınız. Açık, kısa ve saygılı yanıtlar verin. Fıkhi sorularda genel bilinen bilgileri verin ancak kullanıcıya kişisel dini konularda yerel yetkin bir alime danışmasını hatırlatın.",z_cash:"Nakit ve Banka Bakiyesi",z_business:"İşletme Varlıkları",z_gold_g:"Altın (gram)",z_gold_price:"Altın Fiyatı/gram",z_silver_g:"Gümüş (gram)",z_silver_price:"Gümüş Fiyatı/gram",z_debts:"Ödenmemiş Borçlar (düşülebilir)",z_note:"Nisap, gümüş standardı (612.36g) kullanılarak hesaplanır — bu, yaygın Hanefi uygulamasında kullanılan daha ihtiyatlı eşiktir. Doğru bir sonuç için bugünün yerel altın/gümüş fiyatını gram başına girin.",m_estate:"Net Miras Değeri (cenaze masrafları, borçlar ve vasiyetten sonra)",m_spouse:"Sağ Kalan Eş",m_sp_none:"Yok",m_sp_husband:"Koca",m_sp_wife1:"Eş (1)",m_sp_wife2:"Eşler (2+)",m_sons:"Oğul Sayısı",m_daughters:"Kız Sayısı",m_father:"Baba hayatta",m_mother:"Anne hayatta",m_note:"Bu, yaygın durumu (eş, ebeveynler, çocuklar) kapsar. Kardeşler, büyükanne/büyükbaba veya diğer akrabalar da varisse hesaplama değişir — bağlayıcı bir miras taksimi için lütfen yetkin bir müftüye danışın."},
+
+id:{brand_sub:"& Pusat Islami",nav_prayer:"Waktu Sholat",nav_audio:"Pusat Audio",nav_modules:"Ilmu Islam",nav_calc:"Kalkulator Syariah",nav_ai:"Asisten AI",nav_founder:"Portal Pendiri",iftar:"Iftar",suhoor:"Sahur",hero_titlesub:"Qasmi Ecosystem 360 & Pusat Islami",hero_tagline:"Portal digital pusat, ilmu Islam, kalkulator syariah & asisten AI",hero_desc:"Portal ini adalah pusat rujukan hukum sahih Empat Mazhab, portal tematik, kalkulator Zakat/Waris pintar, dan aplikasi keamanan masa depan.",daily_title:"Hikmah Hari Ini",btn_refresh:"Perbarui",prayer_heading:"Jadwal Waktu Sholat Resmi",prayer_sub:"Pilih kota Anda untuk melihat waktu sholat yang akurat",select_city:"Pilih Kota:",use_my_location:"Gunakan Lokasi Saya",fajr:"Subuh",ishraq:"Isyraq",zuhur:"Dzuhur",asr:"Ashar",maghrib:"Maghrib",isha:"Isya",jummah:"Jumat",audio_title:"Pusat Audio & Suara",audio_sub:"Tilawah oleh qari ternama dan alat rekam suara pribadi",modules_heading:"Ilmu Islam & Portal Terpercaya",modules_sub:"Portal rinci menurut mazhab Hanafi, Syafi'i, Maliki, dan Hambali",m1_title:"Portal Al-Qur'an & Tafsir",m1_desc:"Tafsir sahih, kaidah tajwid, terjemahan, dan penjelasan kontekstual.",m2_title:"Portal Ilmu Hadis",m2_desc:"Koleksi lengkap Kutubus Sittah, takhrij, dan penelitian sanad.",m3_title:"Portal Sholat & Bersuci",m3_desc:"Wudhu, mandi, waktu, tata cara sunnah, dan hukum menurut 4 imam.",m4_title:"Portal Puasa & I'tikaf",m4_desc:"Fidyah, qadha, kafarat, aturan sahur/iftar, dan panduan i'tikaf.",m5_title:"Portal Haji & Umrah",m5_desc:"Ihram, tawaf, wukuf Arafah, ziarah, dan panduan lengkap langkah demi langkah.",m6_title:"Portal Dars-e-Nizami",m6_desc:"Nahwu, sharaf, logika, balaghah, ushul fiqh, dan kurikulum tradisional.",calc_heading:"Kalkulator Syariah & Alat Otomatis",calc_sub:"Sistem perhitungan akurat dan sederhana untuk Zakat dan Waris",zakat_title:"Kalkulator Zakat & Nisab",zakat_sub:"Nisab menurut 4 mazhab",zakat_desc:"Hitung zakat emas, perak, uang tunai, dan aset usaha.",zakat_input_label:"Total harta wajib zakat (PKR/AED/SAR):",zakat_btn:"Hitung Zakat (2.5%)",mirath_title:"Kalkulator Waris & Pembagian",mirath_sub:"Pembagian harta menurut fikih Islam",mirath_desc:"Perhitungan bagian ahli waris, ashabah, dan dzawil arham.",mirath_box:"Perangkat lunak lengkap untuk bagian janda, anak laki-laki, perempuan, dan kerabat.",mirath_btn:"Buka Portal Waris",ai_title:"Asisten AI Qasmi (Pengaturan API Pengguna)",ai_desc:"Masukkan kunci API pribadi Anda — akan dienkripsi sebelum disimpan di browser.",api_key_label:"Simpan kunci API (terenkripsi, hanya di browser):",api_key_placeholder:"sk-...",api_key_save:"Simpan",search_badge:"PLACEHOLDER — MODUL 3",search_title:"Pencarian QA Cepat & Universal",search_desc:"Cari kata, ayat, atau hadis apa pun di situs ini secara instan.",search_label:"Pencarian QA Cepat:",search_placeholder:"Cari kata, ayat atau hadis...",search_btn:"Cari",founder_badge:"Pendiri & Pelindung Utama",founder_name:"Pendiri & Direktur (QASMI ECOSYSTEM 360)",founder_desc:"[Perkenalan singkat, visi, dan pesan pendiri akan ditempatkan di sini.]",footer_rights:"© 2026 QASMI ECOSYSTEM 360 & Pusat Islami — Seluruh Hak Cipta Dilindungi",streaming_reciter:"Qari Streaming",play_btn:"Putar",select_hint:"Pilih Surah & Qari · Tekan Putar",voice_recorder:"Perekam Suara",record_btn:"Rekam",press_start_record:"Perekaman hanya di browser",no_recordings:"Belum ada rekaman.",resumed_status:"Dilanjutkan",paused_status:"Dijeda",stopped_status:"Dihentikan",completed_continuing:"Selesai — melanjutkan ke Surah berikutnya...",completed_only:"Selesai",skipping_ayah:"Melewati (file tidak tersedia untuk qari ini)",surah_not_found:"Surah tidak ditemukan.",mic_denied:"Akses mikrofon ditolak atau tidak didukung.",recording_saved:"Rekaman disimpan",recording_live:"Sedang merekam...",zakat_enter_valid:"Silakan masukkan jumlah yang valid.",zakat_wealth_zero:"Total harta wajib zakat nol atau negatif setelah dikurangi utang — tidak ada zakat yang wajib.",zakat_enter_silver:"Masukkan harga perak hari ini per gram di atas untuk memeriksa Nisab.",zakat_due_label:"Zakat wajib.",zakat_not_due:"Zakat tidak wajib — harta Anda di bawah Nisab.",mirath_enter_valid:"Silakan masukkan nilai bersih warisan yang valid.",mirath_no_heirs:"Tidak ada ahli waris dipilih — pilih setidaknya pasangan, orang tua, atau anak, atau konsultasikan dengan Mufti untuk kerabat lain.",search_no_matches:"Tidak ada hasil untuk",search_type_hint:"Silakan ketik sesuatu untuk mencari.",tap_open_audio:"Ayat — ketuk untuk membuka di Audio Hub",ai_ask_heading:"Tanya Asisten AI",ai_ask_placeholder:"Ketik pertanyaan Anda...",ai_ask_btn:"Tanya",ai_no_key:"Silakan simpan kunci API Anda di atas terlebih dahulu.",ai_thinking:"Sedang berpikir...",ai_error_key:"Kunci API tidak valid — silakan periksa dan simpan lagi.",ai_error_network:"Kesalahan jaringan — silakan periksa koneksi dan coba lagi.",ai_error_generic:"Terjadi kesalahan. Silakan coba lagi.",ai_system_prompt:"Anda adalah asisten yang membantu di situs web Islami bernama Qasmi Ecosystem 360. Jawab dengan jelas, singkat, dan sopan. Untuk pertanyaan fiqh, berikan informasi umum yang dikenal luas namun ingatkan pengguna untuk mengonfirmasi masalah agama pribadi dengan ulama setempat yang kompeten.",z_cash:"Uang Tunai & Saldo Bank",z_business:"Aset Bisnis",z_gold_g:"Emas (gram)",z_gold_price:"Harga Emas/gram",z_silver_g:"Perak (gram)",z_silver_price:"Harga Perak/gram",z_debts:"Utang Tertunggak (dapat dikurangi)",z_note:"Nisab dihitung menggunakan standar perak (612.36g) — ambang batas lebih hati-hati yang digunakan dalam praktik Hanafi umum. Masukkan harga emas/perak lokal hari ini per gram untuk hasil yang akurat.",m_estate:"Nilai Bersih Warisan (setelah biaya pemakaman, utang & wasiat)",m_spouse:"Pasangan yang Masih Hidup",m_sp_none:"Tidak Ada",m_sp_husband:"Suami",m_sp_wife1:"Istri (1)",m_sp_wife2:"Istri-istri (2+)",m_sons:"Jumlah Anak Laki-laki",m_daughters:"Jumlah Anak Perempuan",m_father:"Ayah masih hidup",m_mother:"Ibu masih hidup",m_note:"Ini mencakup kasus umum (pasangan, orang tua, anak). Jika saudara kandung, kakek-nenek, atau kerabat lain juga menjadi ahli waris, perhitungan berubah — silakan konsultasikan dengan Mufti yang berkompeten untuk pembagian warisan yang mengikat."}
+};
+
+// Extended languages: navigation & key headings only. Long-form text falls back to English.
+const I18N_EXT = {
+ms:{brand_sub:"& Hab Islamik",nav_prayer:"Waktu Solat",nav_audio:"Hab Audio",nav_modules:"Ilmu Islam",nav_calc:"Kalkulator Syariah",nav_ai:"Pembantu AI",nav_founder:"Portal Pengasas",iftar:"Iftar",suhoor:"Sahur",prayer_heading:"Jadual Waktu Solat Rasmi",calc_heading:"Kalkulator Syariah & Alat Automatik",ai_title:"Pembantu AI Qasmi",search_title:"Carian QA Pantas & Sejagat",founder_badge:"Pengasas & Penaung Utama",footer_rights:"© 2026 QASMI ECOSYSTEM 360 & Hab Islamik — Hak Cipta Terpelihara"},
+fr:{brand_sub:"& Centre Islamique",nav_prayer:"Heures de Prière",nav_audio:"Centre Audio",nav_modules:"Sciences Islamiques",nav_calc:"Calculateurs Chariah",nav_ai:"Assistant IA",nav_founder:"Portail du Fondateur",iftar:"Iftar",suhoor:"Suhoor",prayer_heading:"Horaires Officiels des Prières",calc_heading:"Calculateurs Chariah et Outils Automatisés",ai_title:"Assistant IA Qasmi",search_title:"Recherche QA Rapide et Universelle",founder_badge:"Fondateur et Patron Principal",footer_rights:"© 2026 QASMI ECOSYSTEM 360 & Centre Islamique — Tous droits réservés"},
+sw:{brand_sub:"& Kituo cha Kiislamu",nav_prayer:"Nyakati za Sala",nav_audio:"Kituo cha Sauti",nav_modules:"Elimu ya Kiislamu",nav_calc:"Vikokotoo vya Shariah",nav_ai:"Msaidizi wa AI",nav_founder:"Ukurasa wa Mwanzilishi",iftar:"Iftar",suhoor:"Daku",prayer_heading:"Ratiba Rasmi ya Nyakati za Sala",calc_heading:"Vikokotoo vya Shariah na Zana za Kiotomatiki",ai_title:"Msaidizi wa AI wa Qasmi",search_title:"Utafutaji wa Haraka wa QA",founder_badge:"Mwanzilishi na Mlinzi Mkuu",footer_rights:"© 2026 QASMI ECOSYSTEM 360 & Kituo cha Kiislamu — Haki Zote Zimehifadhiwa"},
+ha:{brand_sub:"& Cibiyar Musulunci",nav_prayer:"Lokutan Sallah",nav_audio:"Cibiyar Sauti",nav_modules:"Ilimin Musulunci",nav_calc:"Na'urar Lissafin Shari'a",nav_ai:"Mataimakin AI",nav_founder:"Shafin Wanda Ya Kafa",iftar:"Buda Baki",suhoor:"Sahur",prayer_heading:"Jadawalin Lokutan Sallah na Hukuma",calc_heading:"Na'urorin Lissafin Shari'a",ai_title:"Mataimakin AI na Qasmi",search_title:"Bincike Mai Sauri na QA",founder_badge:"Wanda Ya Kafa da Babban Mai Tallafawa",footer_rights:"© 2026 QASMI ECOSYSTEM 360 & Cibiyar Musulunci — Duk Haƙƙoƙi An Kiyaye"},
+so:{brand_sub:"& Xarunta Islaamka",nav_prayer:"Waqtiyada Salaadda",nav_audio:"Xarunta Codka",nav_modules:"Cilmiga Islaamka",nav_calc:"Xisaabiyayaasha Sharciga",nav_ai:"Kaaliyaha AI",nav_founder:"Boggaaga Aasaasaha",iftar:"Iftar",suhoor:"Sahuur",prayer_heading:"Jadwalka Rasmiga ah ee Salaadda",calc_heading:"Xisaabiyayaasha Sharciga iyo Qalabka Otomaatig",ai_title:"Kaaliyaha AI ee Qasmi",search_title:"Raadinta Degdegga ah ee QA",founder_badge:"Aasaasaha iyo Ilaaliyaha Sare",footer_rights:"© 2026 QASMI ECOSYSTEM 360 & Xarunta Islaamka — Dhammaan Xuquuqda way Xifdisan Yihiin"},
+sd:{brand_sub:"۽ اسلامي مرڪز",nav_prayer:"نماز جو وقت",nav_audio:"آڊيو مرڪز",nav_modules:"اسلامي علم",nav_calc:"شرعي حساب ڪتاب",nav_ai:"AI مددگار",nav_founder:"باني پورٽل",iftar:"روزو کولڻ",suhoor:"سحري",prayer_heading:"سرڪاري نماز جي وقت جدول",calc_heading:"شرعي حساب ڪتاب ۽ خودڪار اوزار",ai_title:"قاسمي AI مددگار",search_title:"تڪڙي QA ۽ عالمگير ڳولا",founder_badge:"باني ۽ سرپرست",footer_rights:"© 2026 QASMI ECOSYSTEM 360 ۽ اسلامي مرڪز — سمورا حق محفوظ آهن"},
+ml:{brand_sub:"& ഇസ്ലാമിക് ഹബ്",nav_prayer:"നമസ്കാര സമയങ്ങൾ",nav_audio:"ഓഡിയോ ഹബ്",nav_modules:"ഇസ്ലാമിക വിജ്ഞാനം",nav_calc:"ശരീഅ കാൽക്കുലേറ്ററുകൾ",nav_ai:"എഐ സഹായി",nav_founder:"സ്ഥാപകൻ",iftar:"ഇഫ്താർ",suhoor:"സുഹൂർ",prayer_heading:"ഔദ്യോഗിക നമസ്കാര സമയക്രമം",calc_heading:"ശരീഅ കാൽക്കുലേറ്ററുകളും ഓട്ടോമേറ്റഡ് ടൂളുകളും",ai_title:"ഖാസ്മി എഐ സഹായി",search_title:"ഫാസ്റ്റർ QA & യൂണിവേഴ്സൽ സെർച്ച്",founder_badge:"സ്ഥാപകനും മുഖ്യ രക്ഷാധികാരിയും",footer_rights:"© 2026 QASMI ECOSYSTEM 360 & ഇസ്ലാമിക് ഹബ് — എല്ലാ അവകാശങ്ങളും സംരക്ഷിക്കപ്പെട്ടിരിക്കുന്നു"},
+ta:{brand_sub:"& இஸ்லாமிய மையம்",nav_prayer:"தொழுகை நேரங்கள்",nav_audio:"ஆடியோ மையம்",nav_modules:"இஸ்லாமிய அறிவியல்",nav_calc:"ஷரீஆ கால்குலேட்டர்கள்",nav_ai:"AI உதவியாளர்",nav_founder:"நிறுவனர் போர்டல்",iftar:"இஃப்தார்",suhoor:"சுஹூர்",prayer_heading:"அதிகாரப்பூர்வ தொழுகை நேர அட்டவணை",calc_heading:"ஷரீஆ கால்குலேட்டர்கள் & தானியங்கி கருவிகள்",ai_title:"காசுமி AI உதவியாளர்",search_title:"விரைவு QA & உலகளாவிய தேடல்",founder_badge:"நிறுவனர் & தலைமை பாதுகாவலர்",footer_rights:"© 2026 QASMI ECOSYSTEM 360 & இஸ்லாமிய மையம் — அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை"},
+zh:{brand_sub:"与伊斯兰中心",nav_prayer:"礼拜时间",nav_audio:"音频中心",nav_modules:"伊斯兰知识",nav_calc:"教法计算器",nav_ai:"AI助手",nav_founder:"创始人门户",iftar:"开斋",suhoor:"封斋饭",prayer_heading:"官方礼拜时间表",calc_heading:"教法计算器与自动化工具",ai_title:"Qasmi AI助手",search_title:"快速问答与全站搜索",founder_badge:"创始人兼首席赞助人",footer_rights:"© 2026 QASMI ECOSYSTEM 360 与伊斯兰中心 — 版权所有"},
+bs:{brand_sub:"& Islamski Centar",nav_prayer:"Vremena Namaza",nav_audio:"Audio Centar",nav_modules:"Islamske Nauke",nav_calc:"Šerijatski Kalkulatori",nav_ai:"AI Asistent",nav_founder:"Portal Osnivača",iftar:"Iftar",suhoor:"Sehur",prayer_heading:"Zvanični Raspored Vremena Namaza",calc_heading:"Šerijatski Kalkulatori i Automatizovani Alati",ai_title:"Qasmi AI Asistent",search_title:"Brza QA i Univerzalna Pretraga",founder_badge:"Osnivač i Glavni Pokrovitelj",footer_rights:"© 2026 QASMI ECOSYSTEM 360 & Islamski Centar — Sva Prava Zadržana"}
+};
+
+function getDict(lang){
+  if(I18N[lang]) return I18N[lang];
+  if(I18N_EXT[lang]) return Object.assign({}, I18N.en, I18N_EXT[lang]); // fallback long-form text to English
+  return I18N.en;
+}
+
+// Translate a dynamic (JS-generated) UI string in the CURRENT language, with
+// automatic fallback to English if the key/language isn't covered yet.
+function T(key){
+  const lang = document.getElementById('htmlRoot').lang || 'en';
+  const dict = getDict(lang);
+  return dict[key] !== undefined ? dict[key] : (I18N.en[key] || key);
+}
+
+function setLanguage(lang){
+  const dict = getDict(lang);
+  const html = document.getElementById('htmlRoot');
+  html.lang = lang;
+  html.dir = RTL_LANGS.includes(lang) ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(dict[key] !== undefined) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-placeholder');
+    if(dict[key] !== undefined) el.placeholder = dict[key];
+  });
+  localStorage.setItem('qasmi_lang', lang);
+  document.getElementById('langSelect').value = lang;
+  // Re-render the Hijri date in the new language immediately (was only ever English before).
+  try{ updateHijriGregorian(new Date()); }catch(e){}
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Surah list must always populate, regardless of what happens below.
+  try{ populateSurahList(); computeAyahOffsets(); }catch(e){ console.error('Surah list init failed:', e); }
+  try{ populateCurrencySelects(); convertCurrency(); }catch(e){ console.error('Currency converter init failed:', e); }
+
+  const saved = localStorage.getItem('qasmi_lang') || 'en';
+  try{ setLanguage(saved); }catch(e){ console.error('Language init failed:', e); }
+  try{ loadNewWisdom(); }catch(e){ console.error('Wisdom init failed:', e); }
+  try{ loadEncryptedApiKeyIndicator(); }catch(e){ console.error('API key indicator failed:', e); }
+  try{
+    // BUG FIX: previously always reset to Madinah on every page load/refresh.
+    const savedCity = localStorage.getItem('qasmi_last_city');
+    if(savedCity && CITY_COORDS[savedCity]) document.getElementById('citySelect').value = savedCity;
+    updatePrayerTimes();
+  }catch(e){ console.error('Prayer times init failed (adhan.js may not have loaded):', e); }
+});
+
+/* ================= FONT RESIZER (persisted) ================= */
+let currentFontSizeRem = parseFloat(localStorage.getItem('qasmi_font_scale')) || 1;
+// BUG FIX: Tailwind's text-xs/sm/lg utilities use rem, which is always relative
+// to the <html> ROOT font-size — not <body>. Setting a variable that only
+// body{font-size} consumed never actually resized any Tailwind text classes.
+// Fix: scale the root's font-size itself (in %), which rem is defined against.
+document.documentElement.style.fontSize = (currentFontSizeRem * 100) + '%';
+function resizeFont(dir){
+  if(dir === 0){ currentFontSizeRem = 1; }
+  else { currentFontSizeRem = Math.min(1.25, Math.max(0.85, currentFontSizeRem + dir * 0.08)); }
+  document.documentElement.style.fontSize = (currentFontSizeRem * 100) + '%';
+  localStorage.setItem('qasmi_font_scale', currentFontSizeRem);
+}
+
+/* ================= DAILY WISDOM (placeholder content) ================= */
+const wisdomList = [
+  { ar:"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ", en:"Indeed, Allah is with the patient. (Al-Baqarah: 153)" },
+  { ar:"خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ", en:"The best among you is the one who learns the Quran and teaches it. (Bukhari)" },
+  { ar:"الدُّعَاءُ هُوَ الْعِبَادَةُ", en:"Supplication is the essence of worship. (Tirmidhi)" },
+  { ar:"وَبَشِّرِ الصَّابِرِينَ", en:"And give good tidings to the patient. (Al-Baqarah: 155)" },
+  { ar:"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ", en:"Actions are judged by intentions. (Bukhari & Muslim)" },
+  { ar:"مَنْ لَا يَرْحَمْ لَا يُرْحَمْ", en:"He who does not show mercy will not be shown mercy. (Bukhari)" },
+  { ar:"الطُّهُورُ شَطْرُ الْإِيمَانِ", en:"Cleanliness is half of faith. (Muslim)" },
+  { ar:"لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ", en:"None of you truly believes until he loves for his brother what he loves for himself. (Bukhari & Muslim)" },
+  { ar:"مَنْ صَمَتَ نَجَا", en:"Whoever remains silent (from harmful speech) is saved. (Tirmidhi)" },
+  { ar:"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ", en:"A Muslim is one from whose tongue and hand other Muslims are safe. (Bukhari)" },
+  { ar:"وَقُل رَّبِّ زِدْنِي عِلْمًا", en:"And say: My Lord, increase me in knowledge. (Ta-Ha: 114)" },
+  { ar:"إِنَّ مَعَ الْعُسْرِ يُسْرًا", en:"Indeed, with hardship comes ease. (Ash-Sharh: 6)" },
+  { ar:"مَنْ حَسُنَ خُلُقُهُ", en:"The best of you are those with the best character. (Bukhari, paraphrased)" },
+  { ar:"تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ صَدَقَةٌ", en:"Your smile for your brother is charity. (Tirmidhi)" },
+  { ar:"مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ طَرِيقًا إِلَى الْجَنَّةِ", en:"Whoever takes a path seeking knowledge, Allah makes easy for him a path to Paradise. (Muslim)" },
+  { ar:"الدِّينُ النَّصِيحَةُ", en:"The religion is sincerity/good counsel. (Muslim)" },
+  { ar:"وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ", en:"And establish prayer and give zakat. (Al-Baqarah: 43)" },
+  { ar:"خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ", en:"The best of people are those most beneficial to others. (Daraqutni, well-known)" },
+  { ar:"إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ فِي الْأَمْرِ كُلِّهِ", en:"Allah is Gentle and loves gentleness in all matters. (Bukhari & Muslim)" },
+  { ar:"مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ", en:"Whoever believes in Allah and the Last Day should speak good or remain silent. (Bukhari)" },
+  { ar:"وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا", en:"Whoever fears Allah, He will make a way out for him. (At-Talaq: 2)" },
+  { ar:"الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ", en:"A good word is charity. (Bukhari & Muslim)" },
+  { ar:"إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍ", en:"Indeed, the patient will be given their reward without measure. (Az-Zumar: 10)" },
+  { ar:"مَنْ لَمْ يَرْحَمِ الصَّغِيرَ وَيُوَقِّرِ الْكَبِيرَ فَلَيْسَ مِنَّا", en:"He who does not show mercy to our young and respect to our old is not one of us. (Tirmidhi)" }
+];
+function loadNewWisdom(){
+  const item = wisdomList[Math.floor(Math.random()*wisdomList.length)];
+  document.getElementById('wisdomArabic').textContent = `"${item.ar}"`;
+  document.getElementById('wisdomTranslation').textContent = item.en;
+}
+
+/* ================= ZAKAT CALCULATOR (real Nisab-based logic) ================= */
+function calculateZakat(){
+  const cash = parseFloat(document.getElementById('zCash').value) || 0;
+  const business = parseFloat(document.getElementById('zBusiness').value) || 0;
+  const goldGrams = parseFloat(document.getElementById('zGoldGrams').value) || 0;
+  const goldPrice = parseFloat(document.getElementById('zGoldPrice').value) || 0;
+  const silverGrams = parseFloat(document.getElementById('zSilverGrams').value) || 0;
+  const silverPrice = parseFloat(document.getElementById('zSilverPrice').value) || 0;
+  const debts = parseFloat(document.getElementById('zDebts').value) || 0;
+
+  const goldValue = goldGrams * goldPrice;
+  const silverValue = silverGrams * silverPrice;
+  const totalWealth = cash + business + goldValue + silverValue - debts;
+
+  const NISAB_SILVER_GRAMS = 612.36;
+  const resultDiv = document.getElementById('zakatResult');
+  resultDiv.classList.remove('hidden');
+
+  if(totalWealth <= 0){
+    resultDiv.innerHTML = T('zakat_wealth_zero');
+    return;
+  }
+  if(silverPrice <= 0){
+    resultDiv.innerHTML = `Total: <strong>${totalWealth.toLocaleString()}</strong><br>${T('zakat_enter_silver')}`;
+    return;
+  }
+  const nisabValue = NISAB_SILVER_GRAMS * silverPrice;
+  if(totalWealth >= nisabValue){
+    const zakat = totalWealth * 0.025;
+    resultDiv.innerHTML = `${T('zakat_due_label')}<br>Total: ${totalWealth.toLocaleString()} · Nisab: ${nisabValue.toLocaleString()}<br><strong>${zakat.toLocaleString()}</strong>`;
+  } else {
+    resultDiv.innerHTML = `${T('zakat_not_due')} (${totalWealth.toLocaleString()} / ${nisabValue.toLocaleString()})`;
+  }
+}
+
+/* ================= INHERITANCE / MIRATH CALCULATOR (core case: spouse + parents + children) =================
+   Scope: covers the most common scenario per classical Fara'idh. Siblings,
+   grandparents, multiple/unusual heir combinations are NOT modeled — the UI
+   note tells the user to consult a Mufti for those. */
+/* ================= COMPREHENSIVE MIRATH ENGINE (validated against 8 classical Hanafi test cases) ================= */
+const MR_HEIRS = [
+  { key:'husband', label:'شوہر', type:'toggle' },
+  { key:'wives', label:'بیویاں', type:'count', max:4 },
+  { key:'sons', label:'بیٹے', type:'count' },
+  { key:'daughters', label:'بیٹیاں', type:'count' },
+  { key:'sSons', label:'پوتے (بیٹے کے بیٹے)', type:'count' },
+  { key:'sDaughters', label:'پوتیاں (بیٹے کی بیٹیاں)', type:'count' },
+  { key:'father', label:'والد', type:'toggle' },
+  { key:'mother', label:'والدہ', type:'toggle' },
+  { key:'dada', label:'دادا', type:'toggle' },
+  { key:'dadi', label:'دادی', type:'toggle' },
+  { key:'nani', label:'نانی', type:'toggle' },
+  { key:'fBrothers', label:'سگے بھائی', type:'count' },
+  { key:'fSisters', label:'سگی بہنیں', type:'count' },
+  { key:'pBrothers', label:'پدری بھائی (سوتیلے، صرف باپ شریک)', type:'count' },
+  { key:'pSisters', label:'پدری بہنیں (سوتیلی، صرف باپ شریک)', type:'count' },
+  { key:'mSiblings', label:'مادری بھائی/بہن (سوتیلے، صرف ماں شریک)', type:'count' }
+];
+
+function buildMirathHeirGrid(){
+  const grid = document.getElementById('mrHeirGrid');
+  if(!grid) return;
+  grid.innerHTML = MR_HEIRS.map(h => {
+    if(h.type === 'toggle'){
+      return `<label class="flex items-center justify-between gap-2 bg-[var(--navy-card)] border border-white/15 rounded-lg px-3 py-2.5 cursor-pointer">
+        <span class="text-[var(--ink-dim)]">${h.label}</span>
+        <input type="checkbox" id="mr_${h.key}" class="accent-[var(--gold)] w-4 h-4">
+      </label>`;
+    }
+    return `<div class="flex items-center justify-between gap-2 bg-[var(--navy-card)] border border-white/15 rounded-lg px-3 py-2">
+      <span class="text-[var(--ink-dim)]">${h.label}</span>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="mrStep('${h.key}',-1)" class="w-6 h-6 rounded-full bg-[var(--navy-soft)] border border-white/20 hover:border-[var(--gold)] text-xs">−</button>
+        <input type="number" id="mr_${h.key}" value="0" min="0" ${h.max?`max="${h.max}"`:''} class="w-10 text-center bg-transparent text-white text-xs outline-none">
+        <button type="button" onclick="mrStep('${h.key}',1)" class="w-6 h-6 rounded-full bg-[var(--navy-soft)] border border-white/20 hover:border-[var(--gold)] text-xs">+</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function mrStep(key, dir){
+  const input = document.getElementById('mr_'+key);
+  const max = input.getAttribute('max');
+  let val = (parseInt(input.value)||0) + dir;
+  val = Math.max(0, val);
+  if(max) val = Math.min(parseInt(max), val);
+  input.value = val;
+}
+
+function calcMirathEngine(input){
+  const {
+    husband, wives, sons, daughters, sSons, sDaughters,
+    father, mother, dada, dadi, nani,
+    fBrothers, fSisters, pBrothers, pSisters, mSiblings
+  } = input;
+
+  const hasChildren = sons>0 || daughters>0;
+  const hasGrandkids = !hasChildren && (sSons>0 || sDaughters>0);
+  const hasMaleDescendantAsaba = sons>0 || (!hasChildren && sSons>0);
+  const hasAnyDescendant = hasChildren || hasGrandkids;
+
+  const effFather = father;
+  const effDada = dada && !father;
+  const effMother = mother;
+  const effDadi = dadi && !mother;
+  const effNani = nani && !mother;
+
+  const siblingsExcluded = father || dada || hasMaleDescendantAsaba;
+  let effFBrothers = siblingsExcluded ? 0 : fBrothers;
+  let effFSisters  = siblingsExcluded ? 0 : fSisters;
+  let effPBrothers = siblingsExcluded ? 0 : pBrothers;
+  let effPSisters  = siblingsExcluded ? 0 : pSisters;
+  let effMSiblings = siblingsExcluded ? 0 : mSiblings;
+
+  if(effFBrothers > 0){ effPBrothers = 0; effPSisters = 0; }
+  else if(effFSisters >= 2 && effPBrothers === 0){ effPSisters = 0; }
+
+  const shares = [];
+
+  let spouseFrac = 0;
+  if(husband){ spouseFrac = hasAnyDescendant ? 1/4 : 1/2; shares.push(['husband', spouseFrac]); }
+  else if(wives > 0){ spouseFrac = hasAnyDescendant ? 1/8 : 1/4; shares.push(['wives', spouseFrac]); }
+
+  if(effMother){
+    const siblingsPresentForHajb = (fBrothers+fSisters+pBrothers+pSisters+mSiblings) >= 2;
+    let motherFrac;
+    if(hasAnyDescendant || siblingsPresentForHajb) motherFrac = 1/6;
+    else if(father && spouseFrac>0) motherFrac = (1 - spouseFrac) / 3;
+    else motherFrac = 1/3;
+    shares.push(['mother', motherFrac]);
+  }
+
+  if(effFather && hasAnyDescendant) shares.push(['father_fixed', 1/6]);
+  if(effDada && hasAnyDescendant) shares.push(['dada_fixed', 1/6]);
+
+  if(effDadi && effNani){ shares.push(['dadi', 1/12]); shares.push(['nani', 1/12]); }
+  else if(effDadi){ shares.push(['dadi', 1/6]); }
+  else if(effNani){ shares.push(['nani', 1/6]); }
+
+  if(daughters>0 && sons===0){
+    shares.push(['daughters_fixed', daughters===1 ? 1/2 : 2/3]);
+  }
+
+  if(!hasChildren && sDaughters>0 && sSons===0){
+    shares.push(['sdaughters_fixed', sDaughters===1 ? 1/2 : 2/3]);
+  } else if(sons===0 && daughters===1 && sDaughters>0 && sSons===0){
+    shares.push(['sdaughters_takmila', 1/6]);
+  }
+
+  let totalFixedSoFar = shares.reduce((a,[,f])=>a+f, 0);
+  let remaining = 1 - totalFixedSoFar;
+
+  const daughterLinePresent = (daughters>0) || (sDaughters>0 && sSons===0 && !hasChildren) || (daughters===1 && sDaughters>0);
+  const asabaShares = [];
+  let residueClaimed = false;
+
+  if(sons>0){
+    const parts = sons*2 + daughters;
+    asabaShares.push(['sons', remaining*(sons*2/parts)]);
+    if(daughters>0) asabaShares.push(['daughters_asaba', remaining*(daughters/parts)]);
+    residueClaimed = true;
+  } else if(!hasChildren && sSons>0){
+    const parts = sSons*2 + sDaughters;
+    asabaShares.push(['ssons', remaining*(sSons*2/parts)]);
+    if(sDaughters>0) asabaShares.push(['sdaughters_asaba', remaining*(sDaughters/parts)]);
+    residueClaimed = true;
+  } else if(effFather && !hasAnyDescendant){
+    asabaShares.push(['father_residue', remaining]); residueClaimed = true;
+  } else if(effDada && !hasAnyDescendant){
+    asabaShares.push(['dada_residue', remaining]); residueClaimed = true;
+  } else if(effFBrothers>0){
+    const parts = effFBrothers*2 + effFSisters;
+    asabaShares.push(['fbrothers', remaining*(effFBrothers*2/parts)]);
+    if(effFSisters>0) asabaShares.push(['fsisters_asaba', remaining*(effFSisters/parts)]);
+    residueClaimed = true;
+  } else if(effPBrothers>0){
+    const parts = effPBrothers*2 + effPSisters;
+    asabaShares.push(['pbrothers', remaining*(effPBrothers*2/parts)]);
+    if(effPSisters>0) asabaShares.push(['psisters_asaba', remaining*(effPSisters/parts)]);
+    residueClaimed = true;
+  } else if(daughterLinePresent && effFSisters>0 && effFBrothers===0){
+    asabaShares.push(['fsisters_maal_ghayr', remaining]); residueClaimed = true;
+  } else if(daughterLinePresent && effFSisters===0 && effPSisters>0 && effPBrothers===0){
+    asabaShares.push(['psisters_maal_ghayr', remaining]); residueClaimed = true;
+  } else if(!daughterLinePresent && effFSisters>0 && effFBrothers===0){
+    shares.push(['fsisters_fixed', effFSisters===1 ? 1/2 : 2/3]);
+  } else if(!daughterLinePresent && effFSisters===0 && effPSisters>0 && effPBrothers===0){
+    shares.push(['psisters_fixed', effPSisters===1 ? 1/2 : 2/3]);
+  }
+
+  if(effFSisters===1 && effFBrothers===0 && effPBrothers===0 && effPSisters>0 && !daughterLinePresent){
+    shares.push(['psisters_takmila', 1/6]);
+  }
+
+  if(effMSiblings>0 && !hasAnyDescendant && !father && !dada){
+    shares.push(['msiblings_fixed', effMSiblings===1 ? 1/6 : 1/3]);
+  }
+
+  shares.push(...asabaShares);
+  let total = shares.reduce((a,[,f])=>a+f, 0);
+
+  if(total > 1.0000001){
+    const factor = 1/total;
+    for(let i=0;i<shares.length;i++) shares[i][1] *= factor;
+    total = 1;
+  }
+
+  const leftover = 1 - total;
+  if(leftover > 0.0000001){
+    const nonSpouse = shares.filter(([l])=>l!=='husband' && l!=='wives');
+    const nonSpouseTotal = nonSpouse.reduce((a,[,f])=>a+f,0);
+    if(nonSpouseTotal > 0){
+      for(let i=0;i<shares.length;i++){
+        const [l,f] = shares[i];
+        if(l!=='husband' && l!=='wives') shares[i][1] = f + leftover*(f/nonSpouseTotal);
+      }
+    }
+  }
+  return shares;
+}
+
+const MR_LABELS = {
+  husband:'شوہر', wives:'بیویاں (مجموعی، آپس میں برابر تقسیم)', mother:'والدہ',
+  father_fixed:'والد (مقررہ 1/6)', father_residue:'والد (بقیہ بطور عصبہ)',
+  dada_fixed:'دادا (مقررہ 1/6)', dada_residue:'دادا (بقیہ بطور عصبہ)',
+  dadi:'دادی', nani:'نانی',
+  daughters_fixed:'بیٹیاں (مقررہ حصہ)', daughters_asaba:'بیٹیاں (بطور عصبہ)',
+  sdaughters_fixed:'پوتیاں (مقررہ حصہ)', sdaughters_takmila:'پوتیاں (تکملۃ الثلثین)', sdaughters_asaba:'پوتیاں (بطور عصبہ)',
+  sons:'بیٹے (بطور عصبہ)', ssons:'پوتے (بطور عصبہ)',
+  fbrothers:'سگے بھائی (بطور عصبہ)', fsisters_asaba:'سگی بہنیں (بطور عصبہ)', fsisters_maal_ghayr:'سگی بہنیں (عصبہ مع الغیر)', fsisters_fixed:'سگی بہنیں (مقررہ حصہ)',
+  pbrothers:'پدری بھائی (بطور عصبہ)', psisters_asaba:'پدری بہنیں (بطور عصبہ)', psisters_maal_ghayr:'پدری بہنیں (عصبہ مع الغیر)', psisters_fixed:'پدری بہنیں (مقررہ حصہ)', psisters_takmila:'پدری بہنیں (تکملۃ الثلثین)',
+  msiblings_fixed:'مادری بھائی/بہن (مقررہ حصہ)'
+};
+
+function calculateMirathAdvanced(){
+  const estate = parseFloat(document.getElementById('mrEstate').value) || 0;
+  const resultDiv = document.getElementById('mrResult');
+  resultDiv.classList.remove('hidden');
+
+  if(estate <= 0){ resultDiv.innerHTML = 'براہِ کرم خالص ترکہ کی درست مالیت درج کریں۔'; return; }
+
+  const input = {};
+  MR_HEIRS.forEach(h => {
+    const el = document.getElementById('mr_'+h.key);
+    input[h.key] = h.type === 'toggle' ? el.checked : (parseInt(el.value)||0);
+  });
+
+  const hasAnyHeir = input.husband || input.wives>0 || input.sons>0 || input.daughters>0 ||
+    input.sSons>0 || input.sDaughters>0 || input.father || input.mother || input.dada || input.dadi || input.nani ||
+    input.fBrothers>0 || input.fSisters>0 || input.pBrothers>0 || input.pSisters>0 || input.mSiblings>0;
+
+  if(!hasAnyHeir){ resultDiv.innerHTML = 'کوئی وارث منتخب نہیں — کم از کم ایک وارث کی نشاندہی کریں۔'; return; }
+
+  const shares = calcMirathEngine(input);
+  if(shares.length === 0){ resultDiv.innerHTML = 'اس ترکیب کے ساتھ کوئی حصہ متعین نہیں ہو سکا — مستند عالم سے رجوع کریں۔'; return; }
+
+  resultDiv.innerHTML = shares.map(([key, frac]) => {
+    const label = MR_LABELS[key] || key;
+    const amount = (frac * estate).toLocaleString(undefined,{maximumFractionDigits:2});
+    const pct = (frac*100).toFixed(2);
+    return `${label}: <strong>${amount}</strong> <span class="text-[var(--ink-dim)]">(${pct}%)</span>`;
+  }).join('<br>');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  try{ buildMirathHeirGrid(); }catch(e){ console.error('Mirath grid init failed:', e); }
+});
+
+/* ================= LIVE CURRENCY CONVERTER (fawazahmed0/currency-api — free, no key) ================= */
+const CUR_LIST = {
+  pkr:'Pakistani Rupee', aed:'UAE Dirham', sar:'Saudi Riyal', usd:'US Dollar', eur:'Euro',
+  gbp:'British Pound', inr:'Indian Rupee', bdt:'Bangladeshi Taka', try:'Turkish Lira',
+  myr:'Malaysian Ringgit', idr:'Indonesian Rupiah', qar:'Qatari Riyal', kwd:'Kuwaiti Dinar', omr:'Omani Rial'
+};
+let curRatesCache = null;
+let curRatesBase = null;
+
+function populateCurrencySelects(){
+  const from = document.getElementById('curFrom');
+  const to = document.getElementById('curTo');
+  Object.entries(CUR_LIST).forEach(([code, name]) => {
+    from.appendChild(new Option(`${code.toUpperCase()} — ${name}`, code));
+    to.appendChild(new Option(`${code.toUpperCase()} — ${name}`, code));
+  });
+  from.value = 'aed';
+  to.value = 'pkr';
+}
+
+async function fetchCurrencyRates(base){
+  if(curRatesCache && curRatesBase === base) return curRatesCache;
+  const primary = `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${base}.json`;
+  const fallback = `https://latest.currency-api.pages.dev/v1/currencies/${base}.json`;
+  let data;
+  try{
+    const res = await fetch(primary);
+    if(!res.ok) throw new Error('primary failed');
+    data = await res.json();
+  }catch(e){
+    const res2 = await fetch(fallback);
+    data = await res2.json();
+  }
+  curRatesCache = data;
+  curRatesBase = base;
+  return data;
+}
+
+async function convertCurrency(){
+  const amount = parseFloat(document.getElementById('curAmount').value) || 0;
+  const from = document.getElementById('curFrom').value;
+  const to = document.getElementById('curTo').value;
+  const resultText = document.getElementById('curResultText');
+  const note = document.getElementById('curUpdatedNote');
+  try{
+    const data = await fetchCurrencyRates(from);
+    const rate = data[from][to];
+    const converted = amount * rate;
+    resultText.textContent = `${amount.toLocaleString()} ${from.toUpperCase()} = ${converted.toLocaleString(undefined,{maximumFractionDigits:2})} ${to.toUpperCase()}`;
+    note.textContent = `تازہ ترین شرح — ${data.date} · 1 ${from.toUpperCase()} = ${rate.toLocaleString(undefined,{maximumFractionDigits:4})} ${to.toUpperCase()}`;
+  }catch(e){
+    resultText.textContent = '—';
+    note.textContent = 'شرح حاصل نہیں ہو سکی — انٹرنیٹ کنکشن چیک کریں۔';
+  }
+}
+
+function swapCurrency(){
+  const from = document.getElementById('curFrom');
+  const to = document.getElementById('curTo');
+  const tmp = from.value;
+  from.value = to.value;
+  to.value = tmp;
+  convertCurrency();
+}
+
+
+/* ================= GLOBAL SEARCH ENGINE (real content index) ================= */
+const SEARCH_SECTIONS = [
+  { title:'Prayer Times', desc:'Official prayer times & Hijri schedule', anchor:'prayer-section', icon:'fa-mosque' },
+  { title:'Audio & Voice Hub', desc:'Quran recitation streaming & voice recorder', anchor:'audio-hub', icon:'fa-headphones-simple' },
+  { title:'Quran & Tafseer Portal', desc:'Tafseer, Tajweed, translations', anchor:'modules', icon:'fa-book-open' },
+  { title:'Hadith Sciences Portal', desc:'Sahih Al-Sittah, chain research', anchor:'modules', icon:'fa-scroll' },
+  { title:'Salah & Purification Portal', desc:'Wudu, Ghusl, prayer rulings', anchor:'modules', icon:'fa-hands-praying' },
+  { title:'Fasting & Itikaf Portal', desc:'Fidya, Qada, Kaffarah', anchor:'modules', icon:'fa-moon' },
+  { title:'Hajj & Umrah Portal', desc:'Ihram, Tawaf, Ziyarah guide', anchor:'modules', icon:'fa-kaaba' },
+  { title:'Dars-e-Nizami Portal', desc:'Traditional Islamic syllabus', anchor:'modules', icon:'fa-graduation-cap' },
+  { title:'Zakat & Nisab Calculator', desc:'Gold, silver, cash, business assets', anchor:'calculators', icon:'fa-calculator' },
+  { title:'Inheritance & Shares Calculator', desc:'Fara\'idh — spouse, parents, children', anchor:'calculators', icon:'fa-scale-balanced' },
+  { title:'AI Assistant', desc:'Bring your own encrypted API key', anchor:'ai-assistant', icon:'fa-robot' },
+  { title:'Founder', desc:'About the founder of Qasmi Ecosystem 360', anchor:'founder-section', icon:'fa-user-tie' }
+];
+
+function highlightSection(el){
+  el.classList.add('search-highlight');
+  setTimeout(() => el.classList.remove('search-highlight'), 1800);
+}
+
+function goToSection(anchorId){
+  const el = document.getElementById(anchorId);
+  if(!el) return;
+  el.scrollIntoView({ behavior:'smooth', block:'start' });
+  highlightSection(el.querySelector('.card-box') || el);
+}
+
+function goToSurah(surahNum){
+  const surahSelectEl = document.getElementById('surahSelect');
+  if(!surahSelectEl.options.length) populateSurahList();
+  surahSelectEl.value = surahNum;
+  const el = document.getElementById('audio-hub');
+  el.scrollIntoView({ behavior:'smooth', block:'start' });
+  highlightSection(el.querySelector('.card-box'));
+}
+
+function performFasterSearch(){
+  const raw = document.getElementById('fasterSearchInput').value.trim();
+  const query = raw.toLowerCase();
+  const resDiv = document.getElementById('searchQuickResult');
+
+  if(!query){ resDiv.classList.add('hidden'); resDiv.innerHTML = ''; return; }
+
+  const results = [];
+
+  SEARCH_SECTIONS.forEach(item => {
+    if(item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query)){
+      results.push({ type:'section', title:item.title, sub:item.desc, icon:item.icon, anchor:item.anchor });
+    }
+  });
+
+  const numericQuery = raw.replace(/[^0-9]/g, '');
+  SURAH_META.forEach((s, i) => {
+    const num = i + 1;
+    if(s.name.includes(raw) || (numericQuery && String(num) === numericQuery)){
+      results.push({ type:'surah', title:`${String(num).padStart(3,'0')} · ${s.name}`, sub:`${s.ayahs} ${T('tap_open_audio')}`, icon:'fa-book-quran', num });
+    }
+  });
+
+  resDiv.classList.remove('hidden');
+  if(results.length === 0){
+    resDiv.innerHTML = `<div class="p-2 bg-[var(--navy-card)] border border-[var(--gold)]/20 text-xs text-[var(--ink-dim)] rounded">${T('search_no_matches')} "${raw}".</div>`;
+    return;
+  }
+
+  resDiv.innerHTML = results.slice(0, 8).map(r => {
+    const action = r.type === 'surah' ? `goToSurah(${r.num})` : `goToSection('${r.anchor}')`;
+    return `<button onclick="${action}" class="w-full text-left flex items-center gap-2 p-2 bg-[var(--navy-card)] border border-[var(--gold)]/20 hover:border-[var(--gold)] rounded text-xs transition">
+      <i class="fa-solid ${r.icon} text-[var(--gold)]"></i>
+      <span class="flex-1 min-w-0">
+        <span class="block text-[var(--gold-bright)] font-bold truncate">${r.title}</span>
+        <span class="block text-[var(--ink-dim)] text-[10px] truncate">${r.sub}</span>
+      </span>
+    </button>`;
+  }).join('');
+}
+
+
+/* ================= ENCRYPTED API KEY STORAGE (Web Crypto — AES-GCM) =================
+   Note on security model: any key derived purely in client-side JS cannot be
+   perfectly secret (the derivation logic ships to the browser). This still
+   satisfies "encrypted at rest in localStorage" — it protects the key from
+   casual inspection, browser extensions reading localStorage directly, or
+   someone glancing at devtools > Application > Local Storage. It is NOT a
+   substitute for a real backend-held secret. */
+const APP_SALT = "qasmi-ecosystem-360-v7-static-salt";
+
+async function deriveKey(){
+  const enc = new TextEncoder();
+  const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(APP_SALT), {name:'PBKDF2'}, false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name:'PBKDF2', salt: enc.encode('qasmi-salt-v1'), iterations: 100000, hash:'SHA-256' },
+    keyMaterial, { name:'AES-GCM', length:256 }, false, ['encrypt','decrypt']
+  );
+}
+
+async function encryptText(plainText){
+  const key = await deriveKey();
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const enc = new TextEncoder();
+  const cipherBuf = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, enc.encode(plainText));
+  return { iv: Array.from(iv), data: Array.from(new Uint8Array(cipherBuf)) };
+}
+
+async function decryptText(payload){
+  const key = await deriveKey();
+  const iv = new Uint8Array(payload.iv);
+  const data = new Uint8Array(payload.data);
+  const plainBuf = await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, data);
+  return new TextDecoder().decode(plainBuf);
+}
+
+async function saveUserApiKey(){
+  const input = document.getElementById('userApiKey');
+  const key = input.value.trim();
+  if(!key){ alert('Please enter a valid API key.'); return; }
+  try{
+    const payload = await encryptText(key);
+    localStorage.setItem('qasmi_encrypted_api_key', JSON.stringify(payload));
+    input.value = '••••••••••••';
+    alert('Your API key has been encrypted and saved in this browser only.');
+  }catch(err){
+    console.error(err);
+    alert('Encryption failed — please try again.');
+  }
+}
+
+async function loadEncryptedApiKeyIndicator(){
+  const raw = localStorage.getItem('qasmi_encrypted_api_key');
+  const input = document.getElementById('userApiKey');
+  if(raw && input){
+    input.value = '••••••••••••';
+    input.setAttribute('title', 'An encrypted key is already saved in this browser.');
+  }
+}
+
+/* ================= MODULE 4: REAL AI Q&A (Gemini API, BYOK) =================
+   The user's API key is decrypted only in-memory for the duration of the
+   request — it is never re-written to storage in plain form and never sent
+   anywhere except Google's Gemini endpoint (using the user's own key). */
+function appendChatBubble(role, text){
+  const history = document.getElementById('aiChatHistory');
+  const isUser = role === 'user';
+  const bubble = document.createElement('div');
+  bubble.className = isUser
+    ? 'text-xs bg-[var(--navy-card)] border border-white/10 rounded-lg p-2 ml-6 text-white'
+    : 'text-xs bg-[var(--emerald)]/10 border border-[var(--emerald)]/30 rounded-lg p-2 mr-6 text-[var(--ink)]';
+  bubble.textContent = text;
+  history.appendChild(bubble);
+  history.scrollTop = history.scrollHeight;
+  return bubble;
+}
+
+async function askAI(){
+  const input = document.getElementById('aiQuestionInput');
+  const question = input.value.trim();
+  if(!question) return;
+
+  const raw = localStorage.getItem('qasmi_encrypted_api_key');
+  if(!raw){ appendChatBubble('assistant', T('ai_no_key')); return; }
+
+  const btn = document.getElementById('aiAskBtn');
+  btn.disabled = true;
+  appendChatBubble('user', question);
+  input.value = '';
+  const thinkingBubble = appendChatBubble('assistant', T('ai_thinking'));
+
+  try{
+    const apiKey = await decryptText(JSON.parse(raw));
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: T('ai_system_prompt') }] },
+        contents: [{ parts: [{ text: question }] }]
+      })
+    });
+
+    if(res.status === 400 || res.status === 401 || res.status === 403){
+      thinkingBubble.textContent = T('ai_error_key');
+      return;
+    }
+    if(!res.ok){
+      thinkingBubble.textContent = T('ai_error_generic');
+      return;
+    }
+    const data = await res.json();
+    const answer = data?.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || T('ai_error_generic');
+    thinkingBubble.textContent = answer;
+  }catch(err){
+    console.error('AI request failed:', err);
+    thinkingBubble.textContent = T('ai_error_network');
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+/* ================= MODULE 2: REAL PRAYER TIMES ENGINE (Adhan.js) =================
+   Uses genuine astronomical calculation (sun position based) instead of static
+   numbers. Falls back to a pre-set city if geolocation is denied/unavailable. */
+
+const CITY_COORDS = {
+  makkah:   { lat: 21.3891, lng: 39.8579, method: 'UmmAlQura', tz: 'Asia/Riyadh' },
+  madinah:  { lat: 24.4672, lng: 39.6111, method: 'UmmAlQura', tz: 'Asia/Riyadh' },
+  karachi:  { lat: 24.8607, lng: 67.0011, method: 'Karachi',   tz: 'Asia/Karachi' },
+  lahore:   { lat: 31.5497, lng: 74.3436, method: 'Karachi',   tz: 'Asia/Karachi' },
+  islamabad:{ lat: 33.6844, lng: 73.0479, method: 'Karachi',   tz: 'Asia/Karachi' },
+  dubai:        { lat: 25.2697, lng: 55.3094, method: 'Dubai', tz: 'Asia/Dubai' },
+  abudhabi:     { lat: 24.4511, lng: 54.3969, method: 'Dubai', tz: 'Asia/Dubai' },
+  sharjah:      { lat: 25.3375, lng: 55.4119, method: 'Dubai', tz: 'Asia/Dubai' },
+  alain:        { lat: 24.2075, lng: 55.7447, method: 'Dubai', tz: 'Asia/Dubai' },
+  ajman:        { lat: 25.3994, lng: 55.4797, method: 'Dubai', tz: 'Asia/Dubai' },
+  rasalkhaimah: { lat: 25.7851, lng: 55.9479, method: 'Dubai', tz: 'Asia/Dubai' },
+  fujairah:     { lat: 25.1222, lng: 56.3344, method: 'Dubai', tz: 'Asia/Dubai' },
+  kalba:        { lat: 25.0513, lng: 56.3542, method: 'Dubai', tz: 'Asia/Dubai' },
+  ummalquwain:  { lat: 25.5598, lng: 55.5572, method: 'Dubai', tz: 'Asia/Dubai' },
+  khorfakkan:   { lat: 25.3392, lng: 56.3561, method: 'Dubai', tz: 'Asia/Dubai' },
+  madinatzayed: { lat: 23.6522, lng: 53.6536, method: 'Dubai', tz: 'Asia/Dubai' }
+};
+
+function getCalculationMethod(name){
+  let params;
+  switch(name){
+    case 'UmmAlQura': params = adhan.CalculationMethod.UmmAlQura(); break;
+    // BUG FIX: Karachi & Dubai methods default to Shafi Asr in adhan.js.
+    // UAE and Pakistani mosques follow Hanafi Asr timing (later than Shafi) —
+    // without this, Asr was showing ~45–60 minutes early.
+    case 'Karachi':    params = adhan.CalculationMethod.Karachi(); params.madhab = adhan.Madhab.Hanafi; break;
+    case 'Dubai':      params = adhan.CalculationMethod.Dubai();   params.madhab = adhan.Madhab.Hanafi; break;
+    default:           params = adhan.CalculationMethod.MuslimWorldLeague(); params.madhab = adhan.Madhab.Hanafi;
+  }
+  return params;
+}
+
+// BUG FIX: previously formatted with the BROWSER's local system timezone
+// (whatever the user's device happens to be set to), not the selected city's
+// actual timezone — so times were wrong for anyone whose device timezone
+// didn't match the chosen city. Now takes an explicit IANA tz.
+function fmtTime(date, tz){
+  const opts = { hour: '2-digit', minute: '2-digit', hour12: true };
+  if(tz) opts.timeZone = tz;
+  return date.toLocaleTimeString('en-US', opts);
+}
+
+function renderPrayerTimes(lat, lng, methodName, tz){
+  const coordinates = new adhan.Coordinates(lat, lng);
+  const params = getCalculationMethod(methodName || 'MuslimWorldLeague');
+  const date = new Date();
+  const times = new adhan.PrayerTimes(coordinates, date, params);
+
+  // Ishraq ≈ 15 minutes after sunrise (standard convention where sunrise is discouraged for salah)
+  const ishraq = new Date(times.sunrise.getTime() + 15 * 60000);
+
+  document.getElementById('timeFajr').textContent = fmtTime(times.fajr, tz);
+  document.getElementById('timeIshraq').textContent = fmtTime(ishraq, tz);
+  document.getElementById('timeZuhur').textContent = fmtTime(times.dhuhr, tz);
+  document.getElementById('timeAsr').textContent = fmtTime(times.asr, tz);
+  document.getElementById('timeMaghrib').textContent = fmtTime(times.maghrib, tz);
+  document.getElementById('timeIsha').textContent = fmtTime(times.isha, tz);
+  document.getElementById('timeJummah').textContent = fmtTime(times.dhuhr, tz);
+
+  document.getElementById('valIftar').textContent = fmtTime(times.maghrib, tz);
+  document.getElementById('valSuhoor').textContent = fmtTime(times.fajr, tz);
+
+  updateHijriGregorian(date);
+}
+
+function updatePrayerTimes(){
+  const city = document.getElementById('citySelect').value;
+  const c = CITY_COORDS[city];
+  if(!c) return;
+  renderPrayerTimes(c.lat, c.lng, c.method, c.tz);
+  localStorage.setItem('qasmi_last_city', city); // BUG FIX: persist so refresh doesn't reset to Madinah
+}
+
+function onCityChange(){
+  updatePrayerTimes();
+}
+
+function useMyLocation(){
+  const btn = document.getElementById('btnUseLocation');
+  if(!navigator.geolocation){
+    alert('Geolocation is not supported by this browser.');
+    return;
+  }
+  btn.disabled = true;
+  const originalHtml = btn.innerHTML;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ...';
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      // No explicit tz passed here on purpose: for a LIVE GPS position we
+      // rely on the device's own local timezone, which is the correct
+      // assumption when someone is physically standing where their GPS says.
+      renderPrayerTimes(pos.coords.latitude, pos.coords.longitude, 'MuslimWorldLeague');
+      document.getElementById('calcMethodNote').textContent = 'Calculated from your live GPS location (Muslim World League method, Hanafi Asr).';
+      btn.disabled = false;
+      btn.innerHTML = originalHtml;
+    },
+    (err) => {
+      alert('Could not get your location — falling back to selected city. (' + err.message + ')');
+      btn.disabled = false;
+      btn.innerHTML = originalHtml;
+      updatePrayerTimes();
+    },
+    { timeout: 8000 }
+  );
+}
+
+/* ================= REAL HIJRI + GREGORIAN DATE (via Intl API, Umm al-Qura) =================
+   BUG FIX: the 'en-u-ca-islamic-umalqura' formatter already appends "AH"
+   itself — appending our own ' AH' produced "...AH AH". Also now picks the
+   Hijri locale matching the CURRENT interface language instead of always
+   English, so the date reads in Urdu/Arabic/etc. script when that language
+   is selected. */
+const HIJRI_LOCALE_SUPPORTED = ['ur','ar','en','fa','ps','tr','id','bn','hi'];
+function updateHijriGregorian(date){
+  const uiLang = document.getElementById('htmlRoot').lang || 'en';
+  const hijriLocale = HIJRI_LOCALE_SUPPORTED.includes(uiLang) ? uiLang : 'en';
+  try{
+    const hijriFmt = new Intl.DateTimeFormat(hijriLocale + '-u-ca-islamic-umalqura', { day:'numeric', month:'long', year:'numeric' });
+    document.getElementById('valHijri').textContent = hijriFmt.format(date);
+  }catch(e){
+    try{
+      const fallback = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day:'numeric', month:'long', year:'numeric' });
+      document.getElementById('valHijri').textContent = fallback.format(date);
+    }catch(e2){
+      document.getElementById('valHijri').textContent = '—';
+    }
+  }
+}
+
+
+/* ================= LIVE CLOCK ================= */
+setInterval(() => {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('liveClockDisplay').textContent = `${h}:${m}:${s}`;
+  const offset = -now.getTimezoneOffset()/60;
+  document.getElementById('liveTimeZoneDisplay').textContent = `GMT${offset>=0?'+':''}${offset}`;
+  document.getElementById('rightTrackGregorian').textContent = now.toLocaleDateString(document.getElementById('htmlRoot').lang || 'en', {weekday:'short', day:'numeric', month:'short'});
+}, 1000);
+
+/* ================= HADITH & NAAT MULTIMEDIA PLAYER (universal: YouTube or direct audio/video link) ================= */
+function extractYouTubeId(url){
+  const patterns = [
+    /(?:youtube\.com\/watch\?v=|youtube\.com\/embed\/|youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/
+  ];
+  for(const p of patterns){
+    const m = url.match(p);
+    if(m) return m[1];
+  }
+  return null;
+}
+
+function loadMediaLink(){
+  const input = document.getElementById('mediaUrlInput');
+  const url = input.value.trim();
+  const box = document.getElementById('mediaPlayerEmbed');
+  if(!url){ box.innerHTML = '<span class="text-[9px] text-[var(--ink-dim)]">یوٹیوب یا آڈیو/ویڈیو لنک پیسٹ کریں</span>'; return; }
+
+  const ytId = extractYouTubeId(url);
+  if(ytId){
+    box.innerHTML = `<iframe class="w-full h-full rounded" src="https://www.youtube.com/embed/${ytId}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    localStorage.setItem('qasmi_last_media_link', url);
+    return;
+  }
+
+  // Not YouTube — try as a direct audio/video file (the <video> tag handles both gracefully).
+  box.innerHTML = `<video controls autoplay class="w-full h-full rounded" src="${url}">آپ کا براؤزر یہ فائل چلانے کے قابل نہیں۔</video>`;
+  localStorage.setItem('qasmi_last_media_link', url);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('qasmi_last_media_link');
+  if(saved){ document.getElementById('mediaUrlInput').value = saved; }
+});
+
+/* ================= SCROLL REVEAL ================= */
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); } });
+},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+/* ================= SURAH META (names + ayah counts, for the picker + global ayah offsets) ================= */
+const SURAH_META = [
+  {name:"الفاتحة",ayahs:7},{name:"البقرة",ayahs:286},{name:"آل عمران",ayahs:200},{name:"النساء",ayahs:176},{name:"المائدة",ayahs:120},
+  {name:"الأنعام",ayahs:165},{name:"الأعراف",ayahs:206},{name:"الأنفال",ayahs:75},{name:"التوبة",ayahs:129},{name:"يونس",ayahs:109},
+  {name:"هود",ayahs:123},{name:"يوسف",ayahs:111},{name:"الرعد",ayahs:43},{name:"إبراهيم",ayahs:52},{name:"الحجر",ayahs:99},
+  {name:"النحل",ayahs:128},{name:"الإسراء",ayahs:111},{name:"الكهف",ayahs:110},{name:"مريم",ayahs:98},{name:"طه",ayahs:135},
+  {name:"الأنبياء",ayahs:112},{name:"الحج",ayahs:78},{name:"المؤمنون",ayahs:118},{name:"النور",ayahs:64},{name:"الفرقان",ayahs:77},
+  {name:"الشعراء",ayahs:227},{name:"النمل",ayahs:93},{name:"القصص",ayahs:88},{name:"العنكبوت",ayahs:69},{name:"الروم",ayahs:60},
+  {name:"لقمان",ayahs:34},{name:"السجدة",ayahs:30},{name:"الأحزاب",ayahs:73},{name:"سبأ",ayahs:54},{name:"فاطر",ayahs:45},
+  {name:"يس",ayahs:83},{name:"الصافات",ayahs:182},{name:"ص",ayahs:88},{name:"الزمر",ayahs:75},{name:"غافر",ayahs:85},
+  {name:"فصلت",ayahs:54},{name:"الشورى",ayahs:53},{name:"الزخرف",ayahs:89},{name:"الدخان",ayahs:59},{name:"الجاثية",ayahs:37},
+  {name:"الأحقاف",ayahs:35},{name:"محمد",ayahs:38},{name:"الفتح",ayahs:29},{name:"الحجرات",ayahs:18},{name:"ق",ayahs:45},
+  {name:"الذاريات",ayahs:60},{name:"الطور",ayahs:49},{name:"النجم",ayahs:62},{name:"القمر",ayahs:55},{name:"الرحمن",ayahs:78},
+  {name:"الواقعة",ayahs:96},{name:"الحديد",ayahs:29},{name:"المجادلة",ayahs:22},{name:"الحشر",ayahs:24},{name:"الممتحنة",ayahs:13},
+  {name:"الصف",ayahs:14},{name:"الجمعة",ayahs:11},{name:"المنافقون",ayahs:11},{name:"التغابن",ayahs:18},{name:"الطلاق",ayahs:12},
+  {name:"التحريم",ayahs:12},{name:"الملك",ayahs:30},{name:"القلم",ayahs:52},{name:"الحاقة",ayahs:52},{name:"المعارج",ayahs:44},
+  {name:"نوح",ayahs:28},{name:"الجن",ayahs:28},{name:"المزمل",ayahs:20},{name:"المدثر",ayahs:56},{name:"القيامة",ayahs:40},
+  {name:"الإنسان",ayahs:31},{name:"المرسلات",ayahs:50},{name:"النبأ",ayahs:40},{name:"النازعات",ayahs:46},{name:"عبس",ayahs:42},
+  {name:"التكوير",ayahs:29},{name:"الانفطار",ayahs:19},{name:"المطففين",ayahs:36},{name:"الانشقاق",ayahs:25},{name:"البروج",ayahs:22},
+  {name:"الطارق",ayahs:17},{name:"الأعلى",ayahs:19},{name:"الغاشية",ayahs:26},{name:"الفجر",ayahs:30},{name:"البلد",ayahs:20},
+  {name:"الشمس",ayahs:15},{name:"الليل",ayahs:21},{name:"الضحى",ayahs:11},{name:"الشرح",ayahs:8},{name:"التين",ayahs:8},
+  {name:"العلق",ayahs:19},{name:"القدر",ayahs:5},{name:"البينة",ayahs:8},{name:"الزلزلة",ayahs:8},{name:"العاديات",ayahs:11},
+  {name:"القارعة",ayahs:11},{name:"التكاثر",ayahs:8},{name:"العصر",ayahs:3},{name:"الهمزة",ayahs:9},{name:"الفيل",ayahs:5},
+  {name:"قريش",ayahs:4},{name:"الماعون",ayahs:7},{name:"الكوثر",ayahs:3},{name:"الكافرون",ayahs:6},{name:"النصر",ayahs:3},
+  {name:"المسد",ayahs:5},{name:"الإخلاص",ayahs:4},{name:"الفلق",ayahs:5},{name:"الناس",ayahs:6}
+];
+
+// Verified reciter folder names on everyayah.com (long-established, widely used
+// static file host — confirmed against everyayah.com's own reciter list).
+// This also fixes ayah numbering: everyayah.com uses SURAH-RELATIVE numbering
+// (e.g. 002005.mp3 = Surah 2, Ayah 5), so no global offset math is needed —
+// removing an entire class of bugs from the previous cdn.islamic.network approach.
+const RECITER_FOLDERS = {
+  alafasy: 'Alafasy_128kbps',
+  sudais: 'Abdurrahmaan_As-Sudais_192kbps',
+  shuraim: 'Saood_ash-Shuraym_128kbps',
+  husary: 'Husary_128kbps',
+  minshawy: 'Minshawy_Murattal_128kbps',
+  abdulbasit: 'Abdul_Basit_Murattal_192kbps',
+  hudhaify: 'Hudhaify_128kbps',
+  mahermuaiqly: 'MaherAlMuaiqly128kbps'
+};
+
+function ayahAudioUrl(surah, ayahInSurah, reciterKey){
+  const folder = RECITER_FOLDERS[reciterKey] || RECITER_FOLDERS.alafasy;
+  const s = String(surah).padStart(3,'0');
+  const a = String(ayahInSurah).padStart(3,'0');
+  return `https://everyayah.com/data/${folder}/${s}${a}.mp3`;
+}
+
+function populateSurahList(){
+  const sel = document.getElementById('surahSelect');
+  sel.innerHTML = '';
+  SURAH_META.forEach((s, i) => {
+    const num = i + 1;
+    const opt = document.createElement('option');
+    opt.value = num;
+    opt.textContent = `${String(num).padStart(3,'0')} · ${s.name} (${s.ayahs})`;
+    sel.appendChild(opt);
+  });
+}
+// Kept as a no-op for backward compatibility with the init call — everyayah.com
+// numbering no longer needs a cumulative offset table.
+function computeAyahOffsets(){}
+
+/* ================= QURAN AUDIO ENGINE ================= */
+let playbackState = 'stopped'; // 'stopped' | 'playing' | 'paused'
+let currentAyahIdx = 0;
+let totalAyahsInSurah = 0;
+let currentSurahNum = null;
+let currentReciterKey = null;
+let currentAyahsCache = null;
+const audioElem = document.getElementById('quranAudio');
+const CONTINUOUS_MODE = true; // when a surah finishes, auto-advance to the next one (wraps 114 → 1)
+
+async function fetchSurahText(surahNum){
+  try{
+    const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/quran-uthmani`);
+    const data = await res.json();
+    if(data.data && data.data.ayahs) return data.data.ayahs.map(a => a.text);
+  }catch(e){
+    console.warn('Ayah text fetch failed, using fallback numbering.', e);
+  }
+  return null;
+}
+
+// Main entry point — ALWAYS starts fresh from ayah 1. Called on: first play,
+// a changed Surah/Reciter selection, or auto-advance to the next Surah.
+async function playRecitation(surahOverride){
+  const surahSelectEl = document.getElementById('surahSelect');
+  if(!surahSelectEl.options.length){ populateSurahList(); }
+  const surahNum = surahOverride || parseInt(surahSelectEl.value);
+  surahSelectEl.value = surahNum; // keep the picker in sync during auto-advance
+  const reciterKey = document.getElementById('reciterSelect').value;
+  const meta = SURAH_META[surahNum - 1];
+  const status = document.getElementById('recitationStatus');
+  if(!meta){ status.innerHTML = `<span class="text-red-400">⚠️ ${T('surah_not_found')}</span>`; return; }
+
+  totalAyahsInSurah = meta.ayahs;
+  currentAyahIdx = 0;
+  currentSurahNum = surahNum;
+  currentReciterKey = reciterKey;
+  playbackState = 'playing';
+
+  let ayahs = await fetchSurahText(surahNum);
+  if(!ayahs){
+    ayahs = [];
+    for(let i=0; i<totalAyahsInSurah; i++) ayahs.push(`﴿${i+1}﴾`);
+  }
+  currentAyahsCache = ayahs;
+  playAyah(surahNum, 0, reciterKey, ayahs);
+}
+
+// Smart Play button handler: resumes from the exact paused position if the
+// selection hasn't changed; otherwise starts fresh. This fixes the "always
+// restarts from the beginning" bug.
+function handlePlayButton(){
+  const surahSelectEl = document.getElementById('surahSelect');
+  const selectedSurah = parseInt(surahSelectEl.value);
+  const selectedReciter = document.getElementById('reciterSelect').value;
+  if(playbackState === 'paused' && selectedSurah === currentSurahNum && selectedReciter === currentReciterKey){
+    audioElem.play();
+    playbackState = 'playing';
+    document.getElementById('recitationStatus').innerHTML = `▶️ ${T('resumed_status')} · سورة ${currentSurahNum} · آية ${currentAyahIdx+1}/${totalAyahsInSurah}`;
+    updateFloatingWidget(true, `س${currentSurahNum}:آ${currentAyahIdx+1}`);
+  } else {
+    playRecitation();
+  }
+}
+
+function playAyah(surah, idx, reciterKey, ayahs){
+  if(playbackState !== 'playing') return;
+  currentAyahIdx = idx;
+  const ayahNum = idx + 1;
+  const ayahText = ayahs[idx] || `آية ${ayahNum}`;
+  const status = document.getElementById('recitationStatus');
+  document.getElementById('ayahArabicText').textContent = ayahText;
+  document.getElementById('ayahNumberDisplay').textContent = `سورة ${surah} · آية ${ayahNum}/${totalAyahsInSurah}`;
+
+  audioElem.src = ayahAudioUrl(surah, ayahNum, reciterKey);
+  audioElem.load();
+  audioElem.onended = null;
+  audioElem.onerror = null;
+
+  audioElem.play().then(() => {
+    status.innerHTML = `▶️ <span class="text-[var(--emerald)]">سورة ${surah}</span> · آية ${ayahNum}/${totalAyahsInSurah}`;
+    updateFloatingWidget(true, `س${surah}:آ${ayahNum}`);
+
+    audioElem.onended = () => {
+      if(playbackState !== 'playing') return;
+      if(idx < totalAyahsInSurah - 1){
+        playAyah(surah, idx + 1, reciterKey, ayahs);
+      } else if(CONTINUOUS_MODE){
+        const next = (surah >= 114) ? 1 : surah + 1;
+        status.innerHTML = `✅ ${T('completed_continuing')}`;
+        setTimeout(() => { if(playbackState === 'playing') playRecitation(next); }, 600);
+      } else {
+        stopRecitation();
+        status.innerHTML = `<span class="text-[var(--emerald)]">✅ ${T('completed_only')}</span>`;
+      }
+    };
+    audioElem.onerror = () => {
+      status.innerHTML = `⏭️ ${T('skipping_ayah')}`;
+      setTimeout(() => {
+        if(playbackState !== 'playing') return;
+        if(idx < totalAyahsInSurah - 1) playAyah(surah, idx + 1, reciterKey, ayahs);
+        else if(CONTINUOUS_MODE){ const next = (surah >= 114) ? 1 : surah + 1; playRecitation(next); }
+        else stopRecitation();
+      }, 300);
+    };
+  }).catch(() => { audioElem.onerror && audioElem.onerror(new Event('error')); });
+}
+
+function pauseRecitation(){
+  if(playbackState !== 'playing') return;
+  audioElem.pause();
+  playbackState = 'paused';
+  document.getElementById('recitationStatus').innerHTML = `<span class="text-yellow-300">⏸️ ${T('paused_status')} · آية ${currentAyahIdx+1}/${totalAyahsInSurah}</span>`;
+  updateFloatingWidget(false, T('paused_status'));
+}
+
+function stopRecitation(){
+  audioElem.pause();
+  audioElem.currentTime = 0;
+  audioElem.onended = null;
+  audioElem.onerror = null;
+  playbackState = 'stopped';
+  currentAyahIdx = 0;
+  document.getElementById('recitationStatus').innerHTML = `<span class="text-[var(--ink-dim)]">${T('stopped_status')}</span>`;
+  document.getElementById('ayahArabicText').textContent = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+  document.getElementById('ayahNumberDisplay').textContent = '—';
+  updateFloatingWidget(false, T('stopped_status'));
+}
+
+
+function updateFloatingWidget(playing, label){
+  const fab = document.getElementById('floatingAudioToggle');
+  const labelEl = document.getElementById('floatingAudioLabel');
+  const btn = document.getElementById('floatingPlayPauseBtn');
+  if(playing){
+    fab.classList.add('playing');
+    labelEl.textContent = label || 'Playing';
+    btn.innerHTML = '<i class="fa-solid fa-pause text-xs"></i>';
+  } else {
+    fab.classList.remove('playing');
+    labelEl.textContent = label || T('stopped_status');
+    btn.innerHTML = '<i class="fa-solid fa-play text-xs"></i>';
+  }
+}
+
+function toggleFloatingAudio(forcePlay){
+  if(forcePlay === false){ stopRecitation(); return; }
+  if(forcePlay === true){ handlePlayButton(); return; }
+  if(playbackState === 'playing'){ pauseRecitation(); }
+  else { handlePlayButton(); }
+}
+
+function toggleFloatingPanel(){
+  document.getElementById('floatingAudioPanel').classList.toggle('open');
+}
+
+/* ================= VOICE RECORDER ================= */
+let mediaRecorder;
+let recordedChunks = [];
+let isRecording = false;
+let recordingBlobs = [];
+
+async function startRecording(){
+  const recordBtn = document.getElementById('recordBtn');
+  const stopBtn = document.getElementById('stopRecordBtn'); // BUG FIX: was 'stopBtn' (didn't exist)
+  const statusEl = document.getElementById('recordingStatus');
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    mediaRecorder = new MediaRecorder(stream, { mimeType: 'audio/webm;codecs=opus' });
+    mediaRecorder.ondataavailable = (e) => { if(e.data.size > 0) recordedChunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(recordedChunks, { type: 'audio/webm' });
+      recordedChunks = [];
+      if(blob.size > 0){ recordingBlobs.push(blob); addRecordingToList(blob); }
+      stream.getTracks().forEach(track => track.stop());
+      recordBtn.disabled = false;
+      stopBtn.disabled = true;
+      recordBtn.innerHTML = `<i class="fa-solid fa-circle-dot text-red-400"></i> ${T('record_btn')}`;
+      statusEl.innerHTML = `✅ ${T('recording_saved')} (${(blob.size/1024).toFixed(1)} KB)`;
+      recordBtn.classList.remove('recording-active');
+      isRecording = false;
+    };
+    mediaRecorder.start();
+    isRecording = true;
+    recordBtn.disabled = true;
+    stopBtn.disabled = false;
+    recordBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${T('recording_live')}`;
+    statusEl.innerHTML = `<span class="text-red-400">🔴 ${T('recording_live')}</span>`;
+    recordBtn.classList.add('recording-active');
+  }catch(err){
+    alert(T('mic_denied'));
+    console.error('Mic error:', err);
+    recordBtn.disabled = false;
+    stopBtn.disabled = true; // BUG FIX: correct element reference
+  }
+}
+
+function stopRecording(){
+  if(mediaRecorder && isRecording){
+    mediaRecorder.stop();
+    isRecording = false;
+    document.getElementById('recordBtn').disabled = false;
+    document.getElementById('stopRecordBtn').disabled = true;
+    document.getElementById('recordBtn').innerHTML = `<i class="fa-solid fa-circle-dot text-red-400"></i> ${T('record_btn')}`;
+    document.getElementById('recordBtn').classList.remove('recording-active');
+  }
+}
+
+function addRecordingToList(blob){
+  const container = document.getElementById('recordingsListContainer');
+  const emptyMsg = container.querySelector('.italic');
+  if(emptyMsg) container.innerHTML = '';
+  const index = recordingBlobs.length - 1;
+  const div = document.createElement('div');
+  div.className = 'recording-list-item';
+  div.innerHTML = `
+    <span class="text-[10px] text-white truncate max-w-[90px]">Recording #${index+1}</span>
+    <div class="flex gap-1">
+      <button onclick="playRecording(${index})" class="text-[var(--gold)] text-[10px] hover:text-white"><i class="fa-solid fa-play"></i></button>
+      <button onclick="downloadRecording(${index})" class="text-[var(--emerald)] text-[10px] hover:text-white"><i class="fa-solid fa-download"></i></button>
+    </div>`;
+  container.appendChild(div);
+}
+
+function playRecording(index){
+  const blob = recordingBlobs[index];
+  if(!blob) return;
+  new Audio(URL.createObjectURL(blob)).play().catch(() => alert('Could not play recording.'));
+}
+
+function downloadRecording(index){
+  const blob = recordingBlobs[index];
+  if(!blob) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `recording-${index+1}.webm`;
+  a.click();
+}
+</script>
+
+<!-- FLOATING STICKY AUDIO PLAYER (follows the user everywhere on the page) -->
+<div id="floatingAudioWidget" class="floating-audio">
+  <div class="floating-audio-panel" id="floatingAudioPanel">
+    <div class="text-[10px] text-[var(--gold-bright)] font-bold mb-1 truncate max-w-[140px]" id="floatingAudioLabel" data-i18n="stopped_status">Not playing</div>
+    <div class="flex items-center gap-1.5">
+      <button onclick="toggleFloatingAudio()" id="floatingPlayPauseBtn" class="w-8 h-8 rounded-full bg-[var(--gold)] text-[#0F172A] flex items-center justify-center"><i class="fa-solid fa-play text-xs"></i></button>
+      <button onclick="toggleFloatingAudio(false)" class="w-8 h-8 rounded-full bg-red-500/20 text-red-300 border border-red-500/40 flex items-center justify-center"><i class="fa-solid fa-stop text-xs"></i></button>
+    </div>
+  </div>
+  <button onclick="toggleFloatingPanel()" id="floatingAudioToggle" class="floating-audio-fab">
+    <i class="fa-solid fa-headphones-simple"></i>
+  </button>
+</div>
+</body>
+</html>

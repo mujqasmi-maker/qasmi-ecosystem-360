@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>روزہ و اعتکاف پورٹل — QASMI ECOSYSTEM 360</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F172A; --navy-soft:#16213A; --navy-card:#1B2B4B;
+    --gold:#D4AF37; --gold-bright:#F1D375; --ink:#F8FAFC; --ink-dim:#AEB9CE; --emerald:#12A883;
+    --text-scale: 1rem;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy);color:var(--ink);font-family:'Noto Nastaliq Urdu','Poppins',sans-serif;font-size:var(--text-scale);overflow-x:hidden;margin:0;}
+  .arabic-text{font-family:'Amiri',serif;}
+  .font-display{font-family:'Poppins',sans-serif;}
+  .gold-text{color:var(--gold);}
+  .gold-grad{background:linear-gradient(120deg,#F1D375 0%, #D4AF37 45%, #9C7A22 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .circuit-bg{background-image:radial-gradient(circle at 15% 20%, rgba(212,175,55,0.06) 0%, transparent 40%),radial-gradient(circle at 85% 75%, rgba(18,168,131,0.06) 0%, transparent 45%);}
+  .card-box{background:linear-gradient(160deg, var(--navy-card) 0%, #14213B 100%);border:1px solid rgba(212,175,55,0.25);border-radius:14px;}
+  .header-nav-pill{background:rgba(15,23,42,0.95);border:2px solid rgba(212,175,55,0.5);box-shadow:0 0 15px rgba(212,175,55,0.2);border-radius:50px;padding:6px 20px;}
+  .lang-pill{background:var(--navy-soft);border:1px solid rgba(212,175,55,0.35);color:var(--ink);}
+  .toc-link{display:block;padding:8px 12px;border-radius:8px;color:var(--ink-dim);font-size:0.8rem;transition:all .2s;}
+  .toc-link:hover{background:rgba(212,175,55,0.1);color:var(--gold);}
+  .section-heading{border-bottom:2px solid rgba(212,175,55,0.3);padding-bottom:10px;margin-bottom:16px;}
+  .madhab-note{background:rgba(18,168,131,0.08);border-right:3px solid var(--emerald);border-radius:6px;padding:10px 14px;font-size:0.85rem;color:var(--ink-dim);}
+  .step-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#0F172A;font-weight:800;font-size:0.75rem;flex-shrink:0;}
+  ol.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;}
+  ol.steps li{display:flex;align-items:flex-start;gap:10px;}
+  ol.steps li span.txt{flex:1;padding-top:1px;}
+  .imam-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;}
+  @media(min-width:640px){.imam-grid{grid-template-columns:repeat(4,1fr);}}
+  .imam-card{background:var(--navy-soft);border:1px solid rgba(212,175,55,0.2);border-radius:10px;padding:12px;}
+  .imam-card h4{font-size:0.8rem;font-weight:800;color:var(--gold-bright);margin-bottom:6px;}
+  .imam-card p{font-size:0.75rem;color:var(--ink-dim);line-height:1.6;}
+  .coming-soon-tag{display:inline-block;background:linear-gradient(90deg,#D4AF37,#F1D375);color:#0F172A;font-weight:800;font-size:9px;padding:2px 7px;border-radius:10px;margin-bottom:6px;}
+  .fast-type-card{background:var(--navy-soft);border:1px solid rgba(212,175,55,0.2);border-radius:10px;padding:14px;}
+  .book-link-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy-soft);border:1px solid rgba(212,175,55,0.15);border-radius:8px;padding:10px 14px;margin-bottom:8px;}
+  .maslak-tag{font-size:9px;font-weight:800;padding:2px 9px;border-radius:8px;white-space:nowrap;}
+  .maslak-hanafi{background:rgba(18,168,131,0.15);border:1px solid rgba(18,168,131,0.4);color:var(--emerald);}
+  .maslak-ahlehadith{background:rgba(212,175,55,0.15);border:1px solid rgba(212,175,55,0.4);color:var(--gold-bright);}
+  .floating-audio{ position:fixed; bottom:22px; right:22px; z-index:200; }
+  html[dir="rtl"] .floating-audio{ right:auto; left:22px; }
+  .floating-audio-fab{
+    width:52px; height:52px; border-radius:50%;
+    background:linear-gradient(135deg, var(--gold) 0%, var(--emerald) 100%);
+    color:#0F172A; font-size:18px; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 20px rgba(212,175,55,0.4); border:2px solid rgba(255,255,255,0.15);
+    transition:transform .2s ease; text-decoration:none;
+  }
+  .floating-audio-fab:hover{ transform:scale(1.08); }
+</style>
+</head>
+<body class="circuit-bg">
+
+<header class="sticky top-0 z-40 py-3 px-4 backdrop-blur-md">
+  <div class="max-w-5xl mx-auto header-nav-pill flex items-center justify-between gap-3 flex-wrap">
+    <a href="index.html" class="flex items-center gap-2 text-xs sm:text-sm font-bold hover:text-[var(--gold)] transition">
+      <i class="fa-solid fa-arrow-right"></i> <span>ہوم پیج پر واپس</span>
+    </a>
+    <span class="font-display font-extrabold text-sm sm:text-base tracking-wide gold-text">QASMI ECOSYSTEM 360</span>
+    <div class="flex items-center lang-pill rounded-full px-2 py-1">
+      <button onclick="resizeFont(1)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)]">A+</button>
+      <button onclick="resizeFont(0)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)] border-x border-white/10 px-1">A</button>
+      <button onclick="resizeFont(-1)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)]">A-</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="max-w-5xl mx-auto px-5 pt-10 pb-6 text-center relative z-10">
+  <div class="text-4xl gold-text mb-3"><i class="fa-solid fa-moon"></i></div>
+  <h1 class="font-display font-extrabold text-2xl sm:text-4xl gold-grad mb-3">روزہ و اعتکاف پورٹل</h1>
+  <p class="text-[var(--ink-dim)] text-sm max-w-2xl mx-auto leading-relaxed">
+    فرض، سنت اور نفل روزے، فدیہ و قضاء، اور اعتکاف کے مسائل — ائمہ اربعہ کی روشنی میں۔
+  </p>
+</section>
+
+<div class="max-w-5xl mx-auto px-5"><div class="h-px bg-gradient-to-r from-transparent via-[var(--gold)]/40 to-transparent"></div></div>
+
+<!-- TOC -->
+<section class="max-w-5xl mx-auto px-5 py-6 relative z-10">
+  <div class="card-box p-4 grid grid-cols-2 sm:grid-cols-4 gap-1">
+    <a href="#ahmiyat" class="toc-link"><i class="fa-solid fa-star ml-1"></i> اہمیت</a>
+    <a href="#types" class="toc-link"><i class="fa-solid fa-list ml-1"></i> اقسامِ روزہ</a>
+    <a href="#muftirat" class="toc-link"><i class="fa-solid fa-ban ml-1"></i> روزہ توڑنے والی چیزیں</a>
+    <a href="#rukhsat" class="toc-link"><i class="fa-solid fa-hand-holding-heart ml-1"></i> رخصتیں (فدیہ/قضاء)</a>
+    <a href="#sehri-iftar" class="toc-link"><i class="fa-solid fa-utensils ml-1"></i> سحری و افطار</a>
+    <a href="#itikaf" class="toc-link"><i class="fa-solid fa-mosque ml-1"></i> اعتکاف</a>
+  </div>
+</section>
+
+<!-- IMPORTANCE -->
+<section id="ahmiyat" class="max-w-5xl mx-auto px-5 py-6 relative z-10">
+  <div class="card-box p-6">
+    <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-star"></i> روزے کی اہمیت</h2>
+    <p class="arabic-text text-lg gold-text text-center my-4">يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ</p>
+    <p class="text-xs text-[var(--ink-dim)] text-center mb-4">"اے ایمان والو! تم پر روزے فرض کیے گئے جیسے تم سے پہلے لوگوں پر فرض کیے گئے تھے، تاکہ تم پرہیزگار بنو۔" (سورۃ البقرہ: 183)</p>
+    <p class="text-sm leading-loose text-[var(--ink-dim)]">
+      رمضان کے روزے اسلام کے پانچ بنیادی ارکان میں سے ایک ہیں، اور ہر بالغ، عاقل، صحت مند مقیم مسلمان پر فرض ہیں۔
+    </p>
+  </div>
+</section>
+
+<!-- TYPES OF FASTING -->
+<section id="types" class="max-w-5xl mx-auto px-5 py-6 relative z-10">
+  <div class="card-box p-6">
+    <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-list"></i> اقسامِ روزہ</h2>
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div class="fast-type-card">
+        <h3 class="font-bold text-white text-sm mb-2"><i class="fa-solid fa-circle-exclamation text-[var(--gold)] ml-1"></i> فرض/واجب</h3>
+        <ul class="text-xs text-[var(--ink-dim)] space-y-1.5 leading-relaxed">
+          <li>• رمضان المبارک کے روزے</li>
+          <li>• قضاء (چھوٹے ہوئے روزوں کی تلافی)</li>
+          <li>• کفارہ (قسم توڑنے یا جان بوجھ کر روزہ توڑنے پر)</li>
+          <li>• نذر کا روزہ (منت مانی گئی)</li>
+        </ul>
+      </div>
+      <div class="fast-type-card">
+        <h3 class="font-bold text-white text-sm mb-2"><i class="fa-solid fa-heart text-[var(--emerald)] ml-1"></i> سنت/نفل</h3>
+        <ul class="text-xs text-[var(--ink-dim)] space-y-1.5 leading-relaxed">
+          <li>• عاشوراء (10 محرم) کا روزہ</li>
+          <li>• عرفہ (9 ذوالحجہ) کا روزہ</li>
+          <li>• شوال کے چھ روزے</li>
+          <li>• ایامِ بیض (ہر مہینے 13,14,15 تاریخ)</li>
+          <li>• پیر اور جمعرات کے روزے</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THINGS THAT BREAK THE FAST -->
+<section id="muftirat" class="max-w-5xl mx-auto px-5 py-6 relative z-10">
+  <div class="card-box p-6">
+    <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-ban"></i> روزہ توڑنے والی چیزیں (متفق علیہ)</h2>
+    <ul class="text-sm leading-loose text-[var(--ink-dim)] mb-5 space-y-1.5">
+      <li><i class="fa-solid fa-xmark text-red-400 ml-2"></i> جان بوجھ کر کھانا پینا</li>
+      <li><i class="fa-solid fa-xmark text-red-400 ml-2"></i> جان بوجھ کر قے کرنا</li>
+      <li><i class="fa-solid fa-xmark text-red-400 ml-2"></i> ازدواجی تعلق (جماع)</li>
+      <li><i class="fa-solid fa-xmark text-red-400 ml-2"></i> حیض یا نفاس شروع ہونا</li>
+    </ul>
+
+    <h3 class="font-bold text-white text-sm mb-3"><i class="fa-solid fa-users gold-text"></i> ائمہ اربعہ کے اقوال — مختلف فیہ مسائل (انجکشن، آنکھ/کان کے قطرے، غیر ارادی قے)</h3>
+    <div class="imam-grid">
+      <div class="imam-card" style="border-color:rgba(18,168,131,0.4);">
+        <span class="text-[9px] bg-[var(--emerald)]/20 text-[var(--emerald)] border border-[var(--emerald)]/40 px-2 py-0.5 rounded-full font-bold">مکمل</span>
+        <h4>امام ابو حنیفہ</h4>
+        <p>
+          <strong class="text-white">آنکھ کے قطرے:</strong> روزہ نہیں ٹوٹتا، چاہے حلق میں ذائقہ محسوس ہو (نبی ﷺ کا خود روزے میں سرمہ لگانا اس کی بنیاد ہے)۔<br>
+          <strong class="text-white">کان کے قطرے:</strong> اگر پردے کے راستے اندر پہنچ جائے تو ٹوٹ جاتا ہے (صرف قضاء، کفارہ نہیں)، ورنہ نہیں — اس جزئیے میں فقہائے احناف کے مابین تشریحِ بدن کی بنا پر کچھ تفصیلی اختلاف بھی ملتا ہے۔<br>
+          <strong class="text-white">انجکشن:</strong> عصرِ حاضر کا مسئلہ ہے۔ عام علاجی انجکشن (رگ/عضلات میں) اکثر معاصر مفتیانِ احناف کے نزدیک روزہ نہیں توڑتا؛ البتہ غذائی ڈرپ (Glucose) جو جسم کو براہِ راست غذا پہنچانے کے لیے ہو، بیشتر معاصر فتاویٰ کے مطابق روزہ توڑ دیتی ہے۔<br>
+          <strong class="text-white">غیر ارادی قے:</strong> روزہ نہیں ٹوٹتا؛ صرف جان بوجھ کر قے کرنے سے ٹوٹتا ہے۔
+        </p>
+        <p class="mt-2 text-[10px] opacity-80">📖 حوالہ: فتاویٰ تاتارخانیہ ۲/۳۶۶؛ علامہ کاسانی، بدائع الصنائع؛ دارالافتاء دیوبند و بنوری ٹاؤن کے متعدد فتاویٰ۔</p>      </div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام شافعی</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام مالک</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام احمد بن حنبل</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXEMPTIONS -->
+<section id="rukhsat" class="max-w-5xl mx-auto px-5 py-6 relative z-10">
+  <div class="card-box p-6">
+    <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-hand-holding-heart"></i> رخصتیں — فدیہ اور قضاء</h2>
+    <div class="grid sm:grid-cols-2 gap-4 text-sm text-[var(--ink-dim)] mb-4">
+      <div class="bg-[var(--navy-soft)] rounded-lg p-3">
+        <p class="font-bold text-white text-xs mb-1">قضاء (بعد میں روزہ رکھنا)</p>
+        <p class="text-xs leading-relaxed">مسافر، بیمار جس کی صحت یابی متوقع ہو، حیض/نفاس والی خواتین — روزہ چھوڑ کر بعد میں قضاء کریں۔</p>
+      </div>
+      <div class="bg-[var(--navy-soft)] rounded-lg p-3">
+        <p class="font-bold text-white text-xs mb-1">فدیہ (کھانا کھلانا)</p>
+        <p class="text-xs leading-relaxed">بہت بوڑھے، دائمی مریض جن کی صحت یابی متوقع نہ ہو — ہر روزے کے بدلے ایک مسکین کو کھانا کھلانا۔</p>
+      </div>
+    </div>
+    <p class="text-xs text-[var(--ink-dim)] leading-relaxed">حاملہ اور دودھ پلانے والی خواتین کے لیے تفصیلی احکام (قضاء یا فدیہ یا دونوں) میں ائمہ کے درمیان فرق ہے — ذیل میں ملاحظہ کریں۔</p>
+
+    <h3 class="font-bold text-white text-sm mb-3 mt-5"><i class="fa-solid fa-users gold-text"></i> ائمہ اربعہ کے اقوال — حاملہ/مرضعہ کا روزہ چھوڑنے کا حکم</h3>
+    <div class="imam-grid">
+      <div class="imam-card" style="border-color:rgba(18,168,131,0.4);">
+        <span class="text-[9px] bg-[var(--emerald)]/20 text-[var(--emerald)] border border-[var(--emerald)]/40 px-2 py-0.5 rounded-full font-bold">مکمل</span>
+        <h4>امام ابو حنیفہ</h4>
+        <p>اگر حاملہ یا دودھ پلانے والی عورت کو اپنی یا بچے کی جان/صحت کو نقصان پہنچنے کا حقیقی اندیشہ ہو (کسی علامت، سابقہ تجربے، یا معتبر مسلمان ڈاکٹر کی رائے سے) تو روزہ چھوڑنے کی اجازت ہے۔ اس پر <strong class="text-white">صرف قضاء لازم ہے، فدیہ یا کفارہ نہیں</strong>۔</p>
+        <p class="mt-2 text-[10px] opacity-80">📖 حوالہ: فتاویٰ عالمگیری (ہندیہ): "الحامل والمرضع إذا خافتا علی أنفسھما أو ولدھما أفطرتا وقضتا، ولا کفارۃ علیھما"۔</p>
+      </div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام شافعی</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام مالک</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام احمد بن حنبل</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEHRI/IFTAR -->
+<section id="sehri-iftar" class="max-w-5xl mx-auto px-5 py-6 relative z-10">
+  <div class="card-box p-6">
+    <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-utensils"></i> سحری و افطار کے آداب</h2>
+    <ol class="steps text-sm text-[var(--ink-dim)]">
+      <li><span class="step-num">1</span><span class="txt">سحری تاخیر سے کھانا مسنون ہے (صبح صادق سے کچھ پہلے تک)</span></li>
+      <li><span class="step-num">2</span><span class="txt">افطار میں جلدی کرنا مسنون ہے (غروبِ آفتاب کی تصدیق کے فوراً بعد)</span></li>
+      <li><span class="step-num">3</span><span class="txt">کھجور یا پانی سے افطار کرنا سنت ہے</span></li>
+      <li><span class="step-num">4</span><span class="txt">افطار کے وقت دعا مانگنا مستحب ہے</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ITIKAF -->
+<section id="itikaf" class="max-w-5xl mx-auto px-5 py-6 pb-16 relative z-10">
+  <div class="card-box p-6">
+    <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-mosque"></i> اعتکاف</h2>
+    <p class="text-sm leading-loose text-[var(--ink-dim)] mb-4">
+      اعتکاف کا مطلب ہے مسجد میں عبادت کی نیت سے ایک خاص مدت کے لیے قیام کرنا۔ رمضان کے آخری عشرے کا اعتکاف <strong class="text-white">سنتِ مؤکدہ علی الکفایہ</strong> ہے — یعنی اگر محلے سے کوئی ایک شخص کر لے تو سب کی طرف سے کفایت ہو جاتی ہے۔
+    </p>
+
+    <h3 class="font-bold text-white text-sm mb-2">اعتکاف کی اقسام</h3>
+    <ul class="text-sm leading-loose text-[var(--ink-dim)] mb-5 space-y-1.5">
+      <li><i class="fa-solid fa-check text-[var(--emerald)] ml-2"></i> واجب — نذر ماننے کی صورت میں</li>
+      <li><i class="fa-solid fa-check text-[var(--emerald)] ml-2"></i> سنتِ مؤکدہ — رمضان کا آخری عشرہ</li>
+      <li><i class="fa-solid fa-check text-[var(--emerald)] ml-2"></i> نفل — کسی بھی وقت، تھوڑی دیر کے لیے بھی</li>
+    </ul>
+
+    <h3 class="font-bold text-white text-sm mb-3"><i class="fa-solid fa-users gold-text"></i> ائمہ اربعہ کے اقوال — اعتکاف کی کم از کم مدت</h3>
+    <div class="imam-grid">
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام ابو حنیفہ</h4><p>روزے کے ساتھ مشروط — تفصیلی حوالہ جلد شامل کیا جائے گا۔</p></div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام شافعی</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام مالک</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام احمد بن حنبل</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+    </div>
+
+    <div class="madhab-note mt-5">
+      <i class="fa-solid fa-circle-info"></i> جہاں دو یا زیادہ ائمہ کا موقف یکساں ثابت ہو، وہاں دہرانے کی بجائے صرف حوالہ دیا جائے گا۔ فی الحال یہ عنوانات ہیں — مستند شائع شدہ حوالہ جات کے ساتھ تفصیل بتدریج شامل کی جائے گی۔
+    </div>
+  </div>
+</section>
+
+<!-- RELATED BOOKS (transparently labeled by maslak — reader decides) -->
+<section class="max-w-5xl mx-auto px-5 py-4 pb-16 relative z-10">
+  <div class="card-box p-6">
+    <h3 class="font-display font-bold text-lg gold-text mb-1"><i class="fa-solid fa-book"></i> متعلقہ مفت کتابیں</h3>
+    <p class="text-[10px] text-[var(--ink-dim)] mb-4 leading-relaxed">روزہ، زکوٰۃ اور اعتکاف کے موضوع پر۔ ہر لنک کے ساتھ اس کا مسلکی پس منظر واضح لکھا گیا ہے — فیصلہ آپ کا اپنا ہے۔</p>
+
+    <p class="text-xs font-bold text-[var(--emerald)] mb-2">ائمہ اربعہ / اہلِ سنت والجماعت (روایتی مسلک)</p>
+    <div class="book-link-row">
+      <a href="https://besturdubooks.net/" target="_blank" rel="noopener" class="text-xs text-white hover:text-[var(--gold)] font-bold">درسِ نظامی و عمومی اہلِ سنت کتب — Best Urdu Books</a>
+      <span class="maslak-tag maslak-hanafi">حنفی/روایتی</span>
+    </div>
+    <div class="book-link-row">
+      <a href="https://archive.org/details/urduislamicbooks" target="_blank" rel="noopener" class="text-xs text-white hover:text-[var(--gold)] font-bold">اردو اسلامی کتب کا عمومی ذخیرہ — Archive.org</a>
+      <span class="maslak-tag maslak-hanafi">غیرجانبدار میزبان*</span>
+    </div>
+
+    <p class="text-xs font-bold text-[var(--gold-bright)] mb-2 mt-4">اہلِ حدیث/سلفی مسلک سے متعلق</p>
+    <div class="book-link-row">
+      <a href="https://www.kitabosunnat.com/" target="_blank" rel="noopener" class="text-xs text-white hover:text-[var(--gold)] font-bold">کتاب و سنت ڈاٹ کام</a>
+      <span class="maslak-tag maslak-ahlehadith">اہلِ حدیث</span>
+    </div>
+    <div class="book-link-row">
+      <a href="https://www.yarasoolallah.net/islamic-books-urdu/" target="_blank" rel="noopener" class="text-xs text-white hover:text-[var(--gold)] font-bold">یا رسول اللہ ﷺ — اردو اسلامی کتب</a>
+      <span class="maslak-tag maslak-ahlehadith">اہلِ حدیث</span>
+    </div>
+
+    <p class="text-[9px] text-[var(--ink-dim)] mt-4 leading-relaxed">*Archive.org خود کوئی مسلک نہیں رکھتا، محض میزبانی کی سہولت ہے۔ درجہ بندی عمومی شہرت کی بنیاد پر ہے، حتمی تحقیق نہیں — شک کی صورت میں خود کتاب کے مصنف/ناشر سے تصدیق کریں۔</p>
+  </div>
+</section>
+
+<footer class="border-t border-white/10 bg-[#0A0F1D] py-6 text-center text-xs text-[var(--ink-dim)] relative z-10">
+  <p>© 2026 QASMI ECOSYSTEM 360 — <a href="index.html" class="gold-text hover:underline">ہوم پیج</a></p>
+</footer>
+
+<script>
+let currentFontSizeRem = parseFloat(localStorage.getItem('qasmi_font_scale')) || 1;
+// BUG FIX: Tailwind's text-xs/sm/lg utilities use rem, which is always relative
+// to the <html> ROOT font-size — not <body>. Setting a variable that only
+// body{font-size} consumed never actually resized any Tailwind text classes.
+// Fix: scale the root's font-size itself (in %), which rem is defined against.
+document.documentElement.style.fontSize = (currentFontSizeRem * 100) + '%';
+function resizeFont(dir){
+  if(dir === 0){ currentFontSizeRem = 1; }
+  else { currentFontSizeRem = Math.min(1.25, Math.max(0.85, currentFontSizeRem + dir * 0.08)); }
+  document.documentElement.style.fontSize = (currentFontSizeRem * 100) + '%';
+  localStorage.setItem('qasmi_font_scale', currentFontSizeRem);
+}
+</script>
+<!-- FLOATING AUDIO SHORTCUT (links back to the live player on the homepage) -->
+<a href="index.html#audio-hub" class="floating-audio floating-audio-fab no-print" title="تلاوت سننے کے لیے آڈیو ہب پر جائیں">
+  <i class="fa-solid fa-headphones-simple"></i>
+</a>
+
+</body>
+</html>

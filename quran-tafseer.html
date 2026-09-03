@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قرآن و تفسیر پورٹل — QASMI ECOSYSTEM 360</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F172A; --navy-soft:#16213A; --navy-card:#1B2B4B;
+    --gold:#D4AF37; --gold-bright:#F1D375; --ink:#F8FAFC; --ink-dim:#AEB9CE; --emerald:#12A883;
+    --text-scale: 1rem;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy);color:var(--ink);font-family:'Noto Nastaliq Urdu','Poppins',sans-serif;font-size:var(--text-scale);overflow-x:hidden;margin:0;}
+  .arabic-text{font-family:'Amiri',serif;}
+  .font-display{font-family:'Poppins',sans-serif;}
+  .gold-text{color:var(--gold);}
+  .gold-grad{background:linear-gradient(120deg,#F1D375 0%, #D4AF37 45%, #9C7A22 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .circuit-bg{background-image:radial-gradient(circle at 15% 20%, rgba(212,175,55,0.06) 0%, transparent 40%),radial-gradient(circle at 85% 75%, rgba(18,168,131,0.06) 0%, transparent 45%);}
+  .card-box{background:linear-gradient(160deg, var(--navy-card) 0%, #14213B 100%);border:1px solid rgba(212,175,55,0.25);border-radius:14px;}
+  .header-nav-pill{background:rgba(15,23,42,0.95);border:2px solid rgba(212,175,55,0.5);box-shadow:0 0 15px rgba(212,175,55,0.2);border-radius:50px;padding:6px 20px;}
+  .lang-pill{background:var(--navy-soft);border:1px solid rgba(212,175,55,0.35);color:var(--ink);}
+  select.lang-pill option{background:var(--navy-card);color:var(--ink);}
+  select.lang-pill{appearance:none;-webkit-appearance:none;padding-left:1.6rem;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M0 0L5 6L10 0Z' fill='%23D4AF37'/></svg>");background-repeat:no-repeat;background-position:left .6rem center;}
+  .toggle-chip{display:inline-flex;align-items:center;gap:6px;background:var(--navy-soft);border:1px solid rgba(212,175,55,0.3);border-radius:20px;padding:6px 14px;font-size:0.75rem;cursor:pointer;transition:all .2s;}
+  .toggle-chip.active{background:rgba(212,175,55,0.15);border-color:var(--gold);color:var(--gold-bright);}
+  .ayah-block{border-bottom:1px solid rgba(255,255,255,0.08);padding:18px 0;}
+  .ayah-block:last-child{border-bottom:none;}
+  .ayah-num-badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--navy-soft);border:1px solid var(--gold);color:var(--gold);font-size:0.7rem;font-weight:800;}
+  .ayah-arabic{font-size:1.4rem;line-height:2.4;color:var(--ink);text-align:right;}
+  .ayah-translation{font-size:0.85rem;color:var(--ink-dim);line-height:1.8;margin-top:8px;}
+  .coming-soon-tag{display:inline-block;background:linear-gradient(90deg,#D4AF37,#F1D375);color:#0F172A;font-weight:800;font-size:9px;padding:2px 7px;border-radius:10px;}
+  .offline-badge{background:rgba(18,168,131,0.15);border:1px solid rgba(18,168,131,0.4);color:var(--emerald);font-size:10px;padding:2px 8px;border-radius:10px;}
+  .loader{border:3px solid rgba(212,175,55,0.2);border-top:3px solid var(--gold);border-radius:50%;width:28px;height:28px;animation:spin 1s linear infinite;margin:20px auto;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .floating-audio{ position:fixed; bottom:22px; right:22px; z-index:200; }
+  html[dir="rtl"] .floating-audio{ right:auto; left:22px; }
+  .floating-audio-fab{
+    width:52px; height:52px; border-radius:50%;
+    background:linear-gradient(135deg, var(--gold) 0%, var(--emerald) 100%);
+    color:#0F172A; font-size:18px; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 20px rgba(212,175,55,0.4); border:2px solid rgba(255,255,255,0.15);
+    transition:transform .2s ease; text-decoration:none;
+  }
+  .floating-audio-fab:hover{ transform:scale(1.08); }
+</style>
+</head>
+<body class="circuit-bg">
+
+<header class="sticky top-0 z-40 py-3 px-4 backdrop-blur-md">
+  <div class="max-w-4xl mx-auto header-nav-pill flex items-center justify-between gap-3 flex-wrap">
+    <a href="index.html" class="flex items-center gap-2 text-xs sm:text-sm font-bold hover:text-[var(--gold)] transition">
+      <i class="fa-solid fa-arrow-right"></i> <span>ہوم پیج پر واپس</span>
+    </a>
+    <span class="font-display font-extrabold text-sm sm:text-base tracking-wide gold-text">QASMI ECOSYSTEM 360</span>
+    <div class="flex items-center lang-pill rounded-full px-2 py-1">
+      <button onclick="resizeFont(1)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)]">A+</button>
+      <button onclick="resizeFont(0)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)] border-x border-white/10 px-1">A</button>
+      <button onclick="resizeFont(-1)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)]">A-</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="max-w-4xl mx-auto px-5 pt-10 pb-6 text-center relative z-10">
+  <div class="text-4xl gold-text mb-3"><i class="fa-solid fa-book-open"></i></div>
+  <h1 class="font-display font-extrabold text-2xl sm:text-4xl gold-grad mb-3">قرآن و تفسیر پورٹل</h1>
+  <p class="text-[var(--ink-dim)] text-sm max-w-2xl mx-auto leading-relaxed">
+    عربی متن، تراجم اور تفسیر — آن لائن پڑھیں، آف لائن محفوظ رکھیں، یا ڈاؤن لوڈ کر لیں۔
+  </p>
+</section>
+
+<!-- CONTROLS -->
+<section class="max-w-4xl mx-auto px-5 py-4 relative z-10">
+  <div class="card-box p-4">
+    <div class="flex flex-col sm:flex-row gap-3 items-center justify-between mb-3">
+      <select id="surahSelect" onchange="loadSurah()" class="w-full sm:w-auto flex-1 lang-pill text-sm rounded-lg py-2.5 px-3 outline-none font-bold"></select>
+      <div class="flex items-center gap-2">
+        <button onclick="downloadSurah()" class="lang-pill text-xs rounded-lg py-2.5 px-4 font-bold hover:border-[var(--gold)] flex items-center gap-1.5"><i class="fa-solid fa-download gold-text"></i> ڈاؤن لوڈ</button>
+        <span id="offlineBadge" class="offline-badge hidden"><i class="fa-solid fa-wifi"></i> آف لائن دستیاب</span>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <div class="toggle-chip active" id="chip-ar" onclick="toggleLayer('ar')"><i class="fa-solid fa-check text-[10px]"></i> عربی متن</div>
+      <div class="toggle-chip active" id="chip-ur" onclick="toggleLayer('ur')"><i class="fa-solid fa-check text-[10px]"></i> اردو ترجمہ</div>
+      <div class="toggle-chip" id="chip-en" onclick="toggleLayer('en')"><i class="fa-solid fa-check text-[10px]"></i> English</div>
+      <div class="toggle-chip" style="opacity:0.6;cursor:not-allowed;"><span class="coming-soon-tag">Coming Soon</span> تفسیر</div>
+    </div>
+  </div>
+</section>
+
+<!-- READER -->
+<section class="max-w-4xl mx-auto px-5 py-4 pb-16 relative z-10">
+  <div class="card-box p-6">
+    <div id="surahHeading" class="text-center mb-5 pb-4 border-b border-white/10">
+      <p class="arabic-text text-2xl gold-text" id="surahArabicName">—</p>
+      <p class="text-xs text-[var(--ink-dim)] mt-1" id="surahMeta">—</p>
+    </div>
+    <div id="loaderBox" class="loader"></div>
+    <div id="ayahContainer"></div>
+    <div id="errorBox" class="hidden text-center text-sm text-red-400 py-6"></div>
+  </div>
+</section>
+
+<footer class="border-t border-white/10 bg-[#0A0F1D] py-6 text-center text-xs text-[var(--ink-dim)] relative z-10">
+  <p>© 2026 QASMI ECOSYSTEM 360 — <a href="index.html" class="gold-text hover:underline">ہوم پیج</a></p>
+</footer>
+
+<script>
+let currentFontSizeRem = parseFloat(localStorage.getItem('qasmi_font_scale')) || 1;
+// BUG FIX: Tailwind's text-xs/sm/lg utilities use rem, which is always relative
+// to the <html> ROOT font-size — not <body>. Setting a variable that only
+// body{font-size} consumed never actually resized any Tailwind text classes.
+// Fix: scale the root's font-size itself (in %), which rem is defined against.
+document.documentElement.style.fontSize = (currentFontSizeRem * 100) + '%';
+function resizeFont(dir){
+  if(dir === 0){ currentFontSizeRem = 1; }
+  else { currentFontSizeRem = Math.min(1.25, Math.max(0.85, currentFontSizeRem + dir * 0.08)); }
+  document.documentElement.style.fontSize = (currentFontSizeRem * 100) + '%';
+  localStorage.setItem('qasmi_font_scale', currentFontSizeRem);
+}
+
+const SURAH_META = [
+  {name:"الفاتحة",en:"Al-Fatihah",ayahs:7},{name:"البقرة",en:"Al-Baqarah",ayahs:286},{name:"آل عمران",en:"Aal-Imran",ayahs:200},{name:"النساء",en:"An-Nisa",ayahs:176},{name:"المائدة",en:"Al-Ma'idah",ayahs:120},
+  {name:"الأنعام",en:"Al-An'am",ayahs:165},{name:"الأعراف",en:"Al-A'raf",ayahs:206},{name:"الأنفال",en:"Al-Anfal",ayahs:75},{name:"التوبة",en:"At-Tawbah",ayahs:129},{name:"يونس",en:"Yunus",ayahs:109},
+  {name:"هود",en:"Hud",ayahs:123},{name:"يوسف",en:"Yusuf",ayahs:111},{name:"الرعد",en:"Ar-Ra'd",ayahs:43},{name:"إبراهيم",en:"Ibrahim",ayahs:52},{name:"الحجر",en:"Al-Hijr",ayahs:99},
+  {name:"النحل",en:"An-Nahl",ayahs:128},{name:"الإسراء",en:"Al-Isra",ayahs:111},{name:"الكهف",en:"Al-Kahf",ayahs:110},{name:"مريم",en:"Maryam",ayahs:98},{name:"طه",en:"Ta-Ha",ayahs:135},
+  {name:"الأنبياء",en:"Al-Anbiya",ayahs:112},{name:"الحج",en:"Al-Hajj",ayahs:78},{name:"المؤمنون",en:"Al-Mu'minun",ayahs:118},{name:"النور",en:"An-Nur",ayahs:64},{name:"الفرقان",en:"Al-Furqan",ayahs:77},
+  {name:"الشعراء",en:"Ash-Shu'ara",ayahs:227},{name:"النمل",en:"An-Naml",ayahs:93},{name:"القصص",en:"Al-Qasas",ayahs:88},{name:"العنكبوت",en:"Al-Ankabut",ayahs:69},{name:"الروم",en:"Ar-Rum",ayahs:60},
+  {name:"لقمان",en:"Luqman",ayahs:34},{name:"السجدة",en:"As-Sajdah",ayahs:30},{name:"الأحزاب",en:"Al-Ahzab",ayahs:73},{name:"سبأ",en:"Saba",ayahs:54},{name:"فاطر",en:"Fatir",ayahs:45},
+  {name:"يس",en:"Ya-Sin",ayahs:83},{name:"الصافات",en:"As-Saffat",ayahs:182},{name:"ص",en:"Sad",ayahs:88},{name:"الزمر",en:"Az-Zumar",ayahs:75},{name:"غافر",en:"Ghafir",ayahs:85},
+  {name:"فصلت",en:"Fussilat",ayahs:54},{name:"الشورى",en:"Ash-Shura",ayahs:53},{name:"الزخرف",en:"Az-Zukhruf",ayahs:89},{name:"الدخان",en:"Ad-Dukhan",ayahs:59},{name:"الجاثية",en:"Al-Jathiyah",ayahs:37},
+  {name:"الأحقاف",en:"Al-Ahqaf",ayahs:35},{name:"محمد",en:"Muhammad",ayahs:38},{name:"الفتح",en:"Al-Fath",ayahs:29},{name:"الحجرات",en:"Al-Hujurat",ayahs:18},{name:"ق",en:"Qaf",ayahs:45},
+  {name:"الذاريات",en:"Adh-Dhariyat",ayahs:60},{name:"الطور",en:"At-Tur",ayahs:49},{name:"النجم",en:"An-Najm",ayahs:62},{name:"القمر",en:"Al-Qamar",ayahs:55},{name:"الرحمن",en:"Ar-Rahman",ayahs:78},
+  {name:"الواقعة",en:"Al-Waqi'ah",ayahs:96},{name:"الحديد",en:"Al-Hadid",ayahs:29},{name:"المجادلة",en:"Al-Mujadilah",ayahs:22},{name:"الحشر",en:"Al-Hashr",ayahs:24},{name:"الممتحنة",en:"Al-Mumtahanah",ayahs:13},
+  {name:"الصف",en:"As-Saff",ayahs:14},{name:"الجمعة",en:"Al-Jumu'ah",ayahs:11},{name:"المنافقون",en:"Al-Munafiqun",ayahs:11},{name:"التغابن",en:"At-Taghabun",ayahs:18},{name:"الطلاق",en:"At-Talaq",ayahs:12},
+  {name:"التحريم",en:"At-Tahrim",ayahs:12},{name:"الملك",en:"Al-Mulk",ayahs:30},{name:"القلم",en:"Al-Qalam",ayahs:52},{name:"الحاقة",en:"Al-Haqqah",ayahs:52},{name:"المعارج",en:"Al-Ma'arij",ayahs:44},
+  {name:"نوح",en:"Nuh",ayahs:28},{name:"الجن",en:"Al-Jinn",ayahs:28},{name:"المزمل",en:"Al-Muzzammil",ayahs:20},{name:"المدثر",en:"Al-Muddaththir",ayahs:56},{name:"القيامة",en:"Al-Qiyamah",ayahs:40},
+  {name:"الإنسان",en:"Al-Insan",ayahs:31},{name:"المرسلات",en:"Al-Mursalat",ayahs:50},{name:"النبأ",en:"An-Naba",ayahs:40},{name:"النازعات",en:"An-Nazi'at",ayahs:46},{name:"عبس",en:"Abasa",ayahs:42},
+  {name:"التكوير",en:"At-Takwir",ayahs:29},{name:"الانفطار",en:"Al-Infitar",ayahs:19},{name:"المطففين",en:"Al-Mutaffifin",ayahs:36},{name:"الانشقاق",en:"Al-Inshiqaq",ayahs:25},{name:"البروج",en:"Al-Buruj",ayahs:22},
+  {name:"الطارق",en:"At-Tariq",ayahs:17},{name:"الأعلى",en:"Al-A'la",ayahs:19},{name:"الغاشية",en:"Al-Ghashiyah",ayahs:26},{name:"الفجر",en:"Al-Fajr",ayahs:30},{name:"البلد",en:"Al-Balad",ayahs:20},
+  {name:"الشمس",en:"Ash-Shams",ayahs:15},{name:"الليل",en:"Al-Layl",ayahs:21},{name:"الضحى",en:"Ad-Duha",ayahs:11},{name:"الشرح",en:"Ash-Sharh",ayahs:8},{name:"التين",en:"At-Tin",ayahs:8},
+  {name:"العلق",en:"Al-Alaq",ayahs:19},{name:"القدر",en:"Al-Qadr",ayahs:5},{name:"البينة",en:"Al-Bayyinah",ayahs:8},{name:"الزلزلة",en:"Az-Zalzalah",ayahs:8},{name:"العاديات",en:"Al-Adiyat",ayahs:11},
+  {name:"القارعة",en:"Al-Qari'ah",ayahs:11},{name:"التكاثر",en:"At-Takathur",ayahs:8},{name:"العصر",en:"Al-Asr",ayahs:3},{name:"الهمزة",en:"Al-Humazah",ayahs:9},{name:"الفيل",en:"Al-Fil",ayahs:5},
+  {name:"قريش",en:"Quraysh",ayahs:4},{name:"الماعون",en:"Al-Ma'un",ayahs:7},{name:"الكوثر",en:"Al-Kawthar",ayahs:3},{name:"الكافرون",en:"Al-Kafirun",ayahs:6},{name:"النصر",en:"An-Nasr",ayahs:3},
+  {name:"المسد",en:"Al-Masad",ayahs:5},{name:"الإخلاص",en:"Al-Ikhlas",ayahs:4},{name:"الفلق",en:"Al-Falaq",ayahs:5},{name:"الناس",en:"An-Nas",ayahs:6}
+];
+
+let activeLayers = { ar: true, ur: true, en: false };
+let currentSurahData = null;
+
+function populateSurahSelect(){
+  const sel = document.getElementById('surahSelect');
+  sel.innerHTML = '';
+  SURAH_META.forEach((s,i) => {
+    const num = i+1;
+    const opt = document.createElement('option');
+    opt.value = num;
+    opt.textContent = `${String(num).padStart(3,'0')} · ${s.name} (${s.en}) — ${s.ayahs} آیات`;
+    sel.appendChild(opt);
+  });
+}
+
+function toggleLayer(key){
+  activeLayers[key] = !activeLayers[key];
+  document.getElementById('chip-'+key).classList.toggle('active', activeLayers[key]);
+  renderAyahs();
+}
+
+async function fetchWithCache(cacheKey, url){
+  const cached = localStorage.getItem(cacheKey);
+  if(cached){
+    try{ return { data: JSON.parse(cached), fromCache: true }; }catch(e){ /* fall through to refetch */ }
+  }
+  const res = await fetch(url);
+  if(!res.ok) throw new Error('Network response was not ok');
+  const json = await res.json();
+  try{ localStorage.setItem(cacheKey, JSON.stringify(json)); }catch(e){ /* storage full — still usable this session */ }
+  return { data: json, fromCache: false };
+}
+
+async function loadSurah(){
+  const num = parseInt(document.getElementById('surahSelect').value);
+  const meta = SURAH_META[num-1];
+  document.getElementById('surahArabicName').textContent = meta.name;
+  document.getElementById('surahMeta').textContent = `${meta.en} — ${meta.ayahs} آیات`;
+  document.getElementById('loaderBox').classList.remove('hidden');
+  document.getElementById('ayahContainer').innerHTML = '';
+  document.getElementById('errorBox').classList.add('hidden');
+  document.getElementById('offlineBadge').classList.add('hidden');
+
+  let anyFromCache = false;
+  const result = { arabic: null, ur: null, en: null };
+
+  try{
+    const ar = await fetchWithCache(`qasmi_quran_ar_${num}`, `https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);
+    result.arabic = ar.data.data.ayahs.map(a => a.text);
+    anyFromCache = anyFromCache || ar.fromCache;
+  }catch(e){
+    document.getElementById('loaderBox').classList.add('hidden');
+    document.getElementById('errorBox').classList.remove('hidden');
+    document.getElementById('errorBox').textContent = 'عربی متن حاصل نہیں ہو سکا — انٹرنیٹ کنکشن چیک کریں۔';
+    return;
+  }
+
+  try{
+    const en = await fetchWithCache(`qasmi_quran_en_${num}`, `https://api.alquran.cloud/v1/surah/${num}/en.sahih`);
+    result.en = en.data.data.ayahs.map(a => a.text);
+    anyFromCache = anyFromCache || en.fromCache;
+  }catch(e){ result.en = null; }
+
+  try{
+    const ur = await fetchWithCache(`qasmi_quran_ur_${num}`, `https://alquran-api.pages.dev/api/quran/surah/${num}?lang=ur`);
+    result.ur = ur.data.verses ? ur.data.verses.map(v => v.translation) : null;
+    anyFromCache = anyFromCache || ur.fromCache;
+  }catch(e){ result.ur = null; }
+
+  currentSurahData = result;
+  document.getElementById('loaderBox').classList.add('hidden');
+  if(anyFromCache) document.getElementById('offlineBadge').classList.remove('hidden');
+  renderAyahs();
+}
+
+function renderAyahs(){
+  if(!currentSurahData) return;
+  const container = document.getElementById('ayahContainer');
+  const total = currentSurahData.arabic.length;
+  let html = '';
+  for(let i=0; i<total; i++){
+    html += `<div class="ayah-block">
+      <span class="ayah-num-badge">${i+1}</span>
+      ${activeLayers.ar ? `<p class="ayah-arabic mt-2">${currentSurahData.arabic[i]}</p>` : ''}
+      ${activeLayers.ur && currentSurahData.ur ? `<p class="ayah-translation">${currentSurahData.ur[i] || ''}</p>` : ''}
+      ${activeLayers.en && currentSurahData.en ? `<p class="ayah-translation">${currentSurahData.en[i] || ''}</p>` : ''}
+    </div>`;
+  }
+  container.innerHTML = html;
+}
+
+function downloadSurah(){
+  if(!currentSurahData){ alert('پہلے کوئی سورت لوڈ کریں۔'); return; }
+  const num = parseInt(document.getElementById('surahSelect').value);
+  const meta = SURAH_META[num-1];
+  let text = `${meta.name} (${meta.en}) — ${meta.ayahs} آیات\n${'='.repeat(40)}\n\n`;
+  for(let i=0; i<currentSurahData.arabic.length; i++){
+    text += `[${i+1}] ${currentSurahData.arabic[i]}\n`;
+    if(currentSurahData.ur) text += `اردو: ${currentSurahData.ur[i] || ''}\n`;
+    if(currentSurahData.en) text += `EN: ${currentSurahData.en[i] || ''}\n`;
+    text += '\n';
+  }
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Surah-${String(num).padStart(3,'0')}-${meta.en}.txt`;
+  a.click();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  populateSurahSelect();
+  document.getElementById('chip-en').classList.remove('active');
+  loadSurah();
+});
+</script>
+<!-- FLOATING AUDIO SHORTCUT (links back to the live player on the homepage) -->
+<a href="index.html#audio-hub" class="floating-audio floating-audio-fab no-print" title="تلاوت سننے کے لیے آڈیو ہب پر جائیں">
+  <i class="fa-solid fa-headphones-simple"></i>
+</a>
+
+</body>
+</html>
