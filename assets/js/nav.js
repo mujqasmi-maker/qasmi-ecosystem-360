@@ -50,14 +50,16 @@ const NAV_MENU = [
   { key:'x_supporter', href:'supporter-portal.html', gold:true }
 ];
 
+const NAV_BASE = () => (window.PORTAL_MODE ? 'index.html' : '');   // portals: #sections live on the home page
 function navText(key){ return (I18N.en[key] !== undefined) ? I18N.en[key] : key; }
 function navEsc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 
+function hrefOf(h){ return h.startsWith('#') ? NAV_BASE() + h : h; }
 function renderNavInto(el, mobile){
   el.innerHTML = NAV_MENU.map(m => {
     const cls = 'nav-top' + (m.gold ? ' nav-gold' : '');
-    if(!m.items) return `<a class="${cls}" href="${m.href}" data-i18n="${m.key}">${navEsc(navText(m.key))}</a>`;
-    const subs = m.items.map(i => `<a class="nav-sub" href="${i.href}" data-i18n="${i.key}">${navEsc(navText(i.key))}</a>`).join('');
+    if(!m.items) return `<a class="${cls}" href="${hrefOf(m.href)}" data-i18n="${m.key}">${navEsc(navText(m.key))}</a>`;
+    const subs = m.items.map(i => `<a class="nav-sub" href="${hrefOf(i.href)}" data-i18n="${i.key}">${navEsc(navText(i.key))}</a>`).join('');
     return `<div class="nav-group">
       <button type="button" class="${cls} nav-caret" aria-haspopup="true" aria-expanded="false"><span data-i18n="${m.key}">${navEsc(navText(m.key))}</span></button>
       <div class="nav-drop">${subs}</div></div>`;
@@ -108,6 +110,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const tog = document.getElementById('navToggle');
     if(tog) tog.addEventListener('click', e => { e.stopPropagation(); mob.classList.toggle('open'); });
 
-    if(location.hash) setTimeout(() => openHashTarget(location.hash), 400);   // arriving with #zakat-card etc.
+    if(location.hash && !window.PORTAL_MODE) setTimeout(() => openHashTarget(location.hash), 400);   // arriving with #zakat-card etc.
   }catch(err){ console.error('Nav init failed:', err); }
 });

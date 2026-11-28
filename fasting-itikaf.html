@@ -58,19 +58,7 @@
 </head>
 <body class="circuit-bg">
 
-<header class="sticky top-0 z-40 py-3 px-4 backdrop-blur-md">
-  <div class="max-w-5xl mx-auto header-nav-pill flex items-center justify-between gap-3 flex-wrap">
-    <a href="index.html" class="flex items-center gap-2 text-xs sm:text-sm font-bold hover:text-[var(--gold)] transition">
-      <i class="fa-solid fa-arrow-right"></i> <span>ہوم پیج پر واپس</span>
-    </a>
-    <span class="font-display font-extrabold text-sm sm:text-base tracking-wide gold-text">QASMI ECOSYSTEM 360</span>
-    <div class="flex items-center lang-pill rounded-full px-2 py-1">
-      <button onclick="resizeFont(1)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)]">A+</button>
-      <button onclick="resizeFont(0)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)] border-x border-white/10 px-1">A</button>
-      <button onclick="resizeFont(-1)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)]">A-</button>
-    </div>
-  </div>
-</header>
+<header id="siteHeader"></header>
 
 <!-- HERO -->
 <section class="max-w-5xl mx-auto px-5 pt-10 pb-6 text-center relative z-10">
@@ -291,5 +279,10 @@ function resizeFont(dir){
   <i class="fa-solid fa-headphones-simple"></i>
 </a>
 
+<link rel="stylesheet" href="assets/css/nav.css">
+<script src="assets/js/lang.js"></script>
+<script src="assets/js/lang-ui.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/portal-shell.js"></script>
 </body>
 </html>

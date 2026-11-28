@@ -61,8 +61,14 @@ function T(key){
 function setLanguage(lang){
   const dict = getDict(lang);
   const html = document.getElementById('htmlRoot');
+  const newDir = RTL_LANGS.includes(lang) ? 'rtl' : 'ltr';
   html.lang = lang;
-  html.dir = RTL_LANGS.includes(lang) ? 'rtl' : 'ltr';
+  if(window.PORTAL_MODE){
+    // Portal pages: page text is still Urdu, so keep the page RTL; only the top bar follows the language.
+    document.querySelectorAll('#siteHeader').forEach(e => e.dir = newDir);
+  } else {
+    html.dir = newDir;
+  }
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const key = el.getAttribute('data-i18n');
     const v = dict[key] !== undefined ? dict[key] : I18N.en[key];   // fall back to English, never keep the previous language
