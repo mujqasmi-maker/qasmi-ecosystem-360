@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درسِ نظامی پورٹل — QASMI ECOSYSTEM 360</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F172A; --navy-soft:#16213A; --navy-card:#1B2B4B;
+    --gold:#D4AF37; --gold-bright:#F1D375; --ink:#F8FAFC; --ink-dim:#AEB9CE; --emerald:#12A883;
+    --text-scale: 1rem;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy);color:var(--ink);font-family:'Noto Nastaliq Urdu','Poppins',sans-serif;font-size:var(--text-scale);overflow-x:hidden;margin:0;}
+  .arabic-text{font-family:'Amiri',serif;}
+  .font-display{font-family:'Poppins',sans-serif;}
+  .gold-text{color:var(--gold);}
+  .gold-grad{background:linear-gradient(120deg,#F1D375 0%, #D4AF37 45%, #9C7A22 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .circuit-bg{background-image:radial-gradient(circle at 15% 20%, rgba(212,175,55,0.06) 0%, transparent 40%),radial-gradient(circle at 85% 75%, rgba(18,168,131,0.06) 0%, transparent 45%);}
+  .card-box{background:linear-gradient(160deg, var(--navy-card) 0%, #14213B 100%);border:1px solid rgba(212,175,55,0.25);border-radius:14px;}
+  .header-nav-pill{background:rgba(15,23,42,0.95);border:2px solid rgba(212,175,55,0.5);box-shadow:0 0 15px rgba(212,175,55,0.2);border-radius:50px;padding:6px 20px;}
+  .lang-pill{background:var(--navy-soft);border:1px solid rgba(212,175,55,0.35);color:var(--ink);}
+  .toc-link{display:block;padding:8px 12px;border-radius:8px;color:var(--ink-dim);font-size:0.8rem;transition:all .2s;}
+  .toc-link:hover{background:rgba(212,175,55,0.1);color:var(--gold);}
+  .section-heading{border-bottom:2px solid rgba(212,175,55,0.3);padding-bottom:10px;margin-bottom:16px;}
+  .madhab-note{background:rgba(18,168,131,0.08);border-right:3px solid var(--emerald);border-radius:6px;padding:10px 14px;font-size:0.85rem;color:var(--ink-dim);}
+  .coming-soon-tag{display:inline-block;background:linear-gradient(90deg,#D4AF37,#F1D375);color:#0F172A;font-weight:800;font-size:9px;padding:2px 7px;border-radius:10px;}
+  .stage-tab{background:var(--navy-soft);border:1px solid rgba(212,175,55,0.2);border-radius:10px;padding:10px;text-align:center;font-size:0.75rem;font-weight:700;cursor:pointer;transition:.2s;}
+  .stage-tab:hover{border-color:var(--gold);}
+  .stage-tab.active{background:rgba(212,175,55,0.15);border-color:var(--gold);color:var(--gold-bright);}
+  .book-row{display:flex;justify-content:space-between;align-items:center;background:var(--navy-soft);border:1px solid rgba(212,175,55,0.15);border-radius:8px;padding:10px 14px;margin-bottom:8px;}
+  .subject-tag{background:rgba(18,168,131,0.15);border:1px solid rgba(18,168,131,0.4);color:var(--emerald);font-size:9px;padding:2px 8px;border-radius:8px;}
+  .floating-audio{ position:fixed; bottom:22px; right:22px; z-index:200; }
+  html[dir="rtl"] .floating-audio{ right:auto; left:22px; }
+  .floating-audio-fab{
+    width:52px; height:52px; border-radius:50%;
+    background:linear-gradient(135deg, var(--gold) 0%, var(--emerald) 100%);
+    color:#0F172A; font-size:18px; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 20px rgba(212,175,55,0.4); border:2px solid rgba(255,255,255,0.15);
+    transition:transform .2s ease; text-decoration:none;
+  }
+  .floating-audio-fab:hover{ transform:scale(1.08); }
+</style>
+</head>
+<body class="circuit-bg">
+
+<header class="sticky top-0 z-40 py-3 px-4 backdrop-blur-md">
+  <div class="max-w-5xl mx-auto header-nav-pill flex items-center justify-between gap-3 flex-wrap">
+    <a href="index.html" class="flex items-center gap-2 text-xs sm:text-sm font-bold hover:text-[var(--gold)] transition">
+      <i class="fa-solid fa-arrow-right"></i> <span>ہوم پیج پر واپس</span>
+    </a>
+    <span class="font-display font-extrabold text-sm sm:text-base tracking-wide gold-text">QASMI ECOSYSTEM 360</span>
+    <div class="flex items-center lang-pill rounded-full px-2 py-1">
+      <button onclick="resizeFont(1)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)]">A+</button>
+      <button onclick="resizeFont(0)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)] border-x border-white/10 px-1">A</button>
+      <button onclick="resizeFont(-1)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)]">A-</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="max-w-5xl mx-auto px-5 pt-10 pb-6 text-center relative z-10">
+  <div class="text-4xl gold-text mb-3"><i class="fa-solid fa-graduation-cap"></i></div>
+  <h1 class="font-display font-extrabold text-2xl sm:text-4xl gold-grad mb-3">درسِ نظامی پورٹل</h1>
+  <p class="text-[var(--ink-dim)] text-sm max-w-2xl mx-auto leading-relaxed">
+    برصغیر کے روایتی مدارس کا معروف نصاب — نحو، صرف، منطق، بلاغت، فقہ، اصولِ فقہ، تفسیر اور حدیث تک، درجہ بہ درجہ۔
+  </p>
+</section>
+
+<div class="max-w-5xl mx-auto px-5"><div class="h-px bg-gradient-to-r from-transparent via-[var(--gold)]/40 to-transparent"></div></div>
+
+<!-- INTRO -->
+<section class="max-w-5xl mx-auto px-5 py-6 relative z-10">
+  <div class="card-box p-6">
+    <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-book-open-reader"></i> درسِ نظامی کیا ہے؟</h2>
+    <p class="text-sm leading-loose text-[var(--ink-dim)]">
+      درسِ نظامی برصغیر پاک و ہند کے دینی مدارس میں پڑھایا جانے والا روایتی نصاب ہے، جسے ملا نظام الدین سہالوی (م 1748ء) نے ترتیب دیا۔ اس میں عربی زبان کے بنیادی علوم سے لے کر قرآن، حدیث اور فقہ کی اعلیٰ کتب تک، تقریباً آٹھ سال کا نصاب شامل ہے۔ آج بھی دارالعلوم دیوبند اور اس سے ملحقہ ہزاروں مدارس اسی نصاب کی بنیاد پر تعلیم دیتے ہیں۔
+    </p>
+  </div>
+</section>
+
+<!-- STAGES -->
+<section class="max-w-5xl mx-auto px-5 py-6 relative z-10">
+  <div class="card-box p-6">
+    <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-stairs"></i> درجات (کلاسیں)</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2" id="stageTabs">
+      <div class="stage-tab active" data-stage="0" onclick="selectStage(0)">اولیٰ</div>
+      <div class="stage-tab" data-stage="1" onclick="selectStage(1)">ثانیہ</div>
+      <div class="stage-tab" data-stage="2" onclick="selectStage(2)">ثالثہ</div>
+      <div class="stage-tab" data-stage="3" onclick="selectStage(3)">رابعہ</div>
+      <div class="stage-tab" data-stage="4" onclick="selectStage(4)">خامسہ</div>
+      <div class="stage-tab" data-stage="5" onclick="selectStage(5)">سادسہ</div>
+      <div class="stage-tab" data-stage="6" onclick="selectStage(6)">سابعہ (فضیلت)</div>
+      <div class="stage-tab" data-stage="7" onclick="selectStage(7)">دورۂ حدیث</div>
+    </div>
+    <p class="text-xs text-[var(--ink-dim)] mb-3">نوٹ: مختلف مدارس میں کتابوں کی تقسیم درجے کے حساب سے تھوڑی مختلف ہو سکتی ہے — یہ عمومی و معروف ترتیب ہے۔</p>
+    <div id="stageContent"></div>
+  </div>
+</section>
+
+<!-- SUBJECTS OVERVIEW -->
+<section class="max-w-5xl mx-auto px-5 py-6 pb-16 relative z-10">
+  <div class="card-box p-6">
+    <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-layer-group"></i> بنیادی علوم کا تعارف</h2>
+    <div class="grid sm:grid-cols-2 gap-4 text-sm text-[var(--ink-dim)]">
+      <div class="bg-[var(--navy-soft)] rounded-lg p-3"><p class="font-bold text-white text-xs mb-1">نحو (Syntax)</p><p class="text-xs">عربی جملوں کی ساخت اور اعراب کا علم</p></div>
+      <div class="bg-[var(--navy-soft)] rounded-lg p-3"><p class="font-bold text-white text-xs mb-1">صرف (Morphology)</p><p class="text-xs">عربی الفاظ کی ساخت اور تصریف کا علم</p></div>
+      <div class="bg-[var(--navy-soft)] rounded-lg p-3"><p class="font-bold text-white text-xs mb-1">منطق (Logic)</p><p class="text-xs">صحیح استدلال اور فکر کے اصولوں کا علم</p></div>
+      <div class="bg-[var(--navy-soft)] rounded-lg p-3"><p class="font-bold text-white text-xs mb-1">بلاغت (Rhetoric)</p><p class="text-xs">فصاحت و بلاغت اور کلام کی خوبیوں کا علم</p></div>
+      <div class="bg-[var(--navy-soft)] rounded-lg p-3"><p class="font-bold text-white text-xs mb-1">فقہ (Jurisprudence)</p><p class="text-xs">شرعی احکام اور ان کے عملی مسائل کا علم</p></div>
+      <div class="bg-[var(--navy-soft)] rounded-lg p-3"><p class="font-bold text-white text-xs mb-1">اصولِ فقہ</p><p class="text-xs">شرعی احکام اخذ کرنے کے اصول و قواعد</p></div>
+    </div>
+    <div class="madhab-note mt-5">
+      <i class="fa-solid fa-circle-info"></i> ہر کتاب کا تعارف، مصنف کا مختصر حال، اور آن لائن/آف لائن مطالعہ کا لنک <span class="coming-soon-tag">Coming Soon</span> کے طور پر بتدریج شامل کیا جائے گا۔
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-white/10 bg-[#0A0F1D] py-6 text-center text-xs text-[var(--ink-dim)] relative z-10">
+  <p>© 2026 QASMI ECOSYSTEM 360 — <a href="index.html" class="gold-text hover:underline">ہوم پیج</a></p>
+</footer>
+
+<script>
+let currentFontSizeRem = parseFloat(localStorage.getItem('qasmi_font_scale')) || 1;
+// BUG FIX: Tailwind's text-xs/sm/lg utilities use rem, which is always relative
+// to the <html> ROOT font-size — not <body>. Setting a variable that only
+// body{font-size} consumed never actually resized any Tailwind text classes.
+// Fix: scale the root's font-size itself (in %), which rem is defined against.
+document.documentElement.style.fontSize = (currentFontSizeRem * 100) + '%';
+function resizeFont(dir){
+  if(dir === 0){ currentFontSizeRem = 1; }
+  else { currentFontSizeRem = Math.min(1.25, Math.max(0.85, currentFontSizeRem + dir * 0.08)); }
+  document.documentElement.style.fontSize = (currentFontSizeRem * 100) + '%';
+  localStorage.setItem('qasmi_font_scale', currentFontSizeRem);
+}
+
+const STAGES = [
+  { name:'اولیٰ', books:[
+    {subject:'نحو', title:'نحو میر، ہدایۃ النحو'},
+    {subject:'صرف', title:'علم الصیغہ، پنج گنج'},
+    {subject:'عربی زبان', title:'اردو کا پہلا/دوسرا درجہ (زبان کی بنیاد)'}
+  ]},
+  { name:'ثانیہ', books:[
+    {subject:'نحو', title:'کافیہ'},
+    {subject:'صرف', title:'شرح مأۃ عامل، مرقات'},
+    {subject:'منطق', title:'صغریٰ کبریٰ، ایساغوجی'}
+  ]},
+  { name:'ثالثہ', books:[
+    {subject:'نحو', title:'شرح جامی'},
+    {subject:'منطق', title:'شرح تہذیب المنطق'},
+    {subject:'بلاغت', title:'مختصر المعانی (ابتدائی حصہ)'},
+    {subject:'فقہ', title:'شرح وقایہ (حصہ اول)'}
+  ]},
+  { name:'رابعہ', books:[
+    {subject:'بلاغت', title:'مختصر المعانی (مکمل)'},
+    {subject:'فقہ', title:'شرح وقایہ (حصہ دوم)، کنز الدقائق'},
+    {subject:'اصولِ فقہ', title:'اصول الشاشی'},
+    {subject:'منطق', title:'قطبی'}
+  ]},
+  { name:'خامسہ', books:[
+    {subject:'فقہ', title:'ہدایہ (حصہ اول)'},
+    {subject:'اصولِ فقہ', title:'نور الانوار'},
+    {subject:'میراث', title:'سراجی'},
+    {subject:'منطق', title:'میر قطبی، شرح تہذیب'}
+  ]},
+  { name:'سادسہ', books:[
+    {subject:'فقہ', title:'ہدایہ (حصہ دوم و سوم)'},
+    {subject:'تفسیر', title:'تفسیر جلالین (آغاز)'},
+    {subject:'حدیث', title:'مشکاۃ المصابیح (آغاز)'}
+  ]},
+  { name:'سابعہ (فضیلت)', books:[
+    {subject:'تفسیر', title:'تفسیر جلالین (مکمل)، تفسیر بیضاوی (انتخاب)'},
+    {subject:'حدیث', title:'مشکاۃ المصابیح (مکمل)'},
+    {subject:'فقہ', title:'ہدایہ (حصہ چہارم)'},
+    {subject:'اصولِ فقہ', title:'حسامی، توضیح و تلویح (انتخاب)'}
+  ]},
+  { name:'دورۂ حدیث', books:[
+    {subject:'حدیث', title:'صحیح بخاری'},
+    {subject:'حدیث', title:'صحیح مسلم'},
+    {subject:'حدیث', title:'سنن ابو داؤد'},
+    {subject:'حدیث', title:'جامع ترمذی'},
+    {subject:'حدیث', title:'سنن نسائی'},
+    {subject:'حدیث', title:'سنن ابن ماجہ'},
+    {subject:'حدیث', title:'موطأ امام مالک، موطأ امام محمد، شرح معانی الآثار'}
+  ]}
+];
+
+function selectStage(idx){
+  document.querySelectorAll('.stage-tab').forEach(t => t.classList.toggle('active', parseInt(t.dataset.stage) === idx));
+  const stage = STAGES[idx];
+  const container = document.getElementById('stageContent');
+  container.innerHTML = stage.books.map(b => `
+    <div class="book-row">
+      <span class="text-sm text-white font-bold">${b.title}</span>
+      <span class="subject-tag">${b.subject}</span>
+    </div>
+  `).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => selectStage(0));
+</script>
+<!-- FLOATING AUDIO SHORTCUT (links back to the live player on the homepage) -->
+<a href="index.html#audio-hub" class="floating-audio floating-audio-fab no-print" title="تلاوت سننے کے لیے آڈیو ہب پر جائیں">
+  <i class="fa-solid fa-headphones-simple"></i>
+</a>
+
+</body>
+</html>

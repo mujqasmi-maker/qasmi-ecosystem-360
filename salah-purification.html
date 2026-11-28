@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نماز و طہارت پورٹل — QASMI ECOSYSTEM 360</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+/* adhan.js v4.4.3 — bundled inline (same engine as the homepage) */
+!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t="undefined"!=typeof globalThis?globalThis:t||self).adhan={})}(this,function(t){"use strict";function e(t,e,n){return(e=function(t){var e=function(t,e){if("object"!=typeof t||!t)return t;var n=t[Symbol.toPrimitive];if(void 0!==n){var r=n.call(t,e);if("object"!=typeof r)return r;throw new TypeError("@@toPrimitive must return a primitive value.")}return("string"===e?String:Number)(t)}(t,"string");return"symbol"==typeof e?e:e+""}(e))in t?Object.defineProperty(t,e,{value:n,enumerable:!0,configurable:!0,writable:!0}):t[e]=n,t}function n(t,e){var n=Object.keys(t);if(Object.getOwnPropertySymbols){var r=Object.getOwnPropertySymbols(t);e&&(r=r.filter(function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable})),n.push.apply(n,r)}return n}function r(t){for(var r=1;r<arguments.length;r++){var i=null!=arguments[r]?arguments[r]:{};r%2?n(Object(i),!0).forEach(function(n){e(t,n,i[n])}):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(i)):n(Object(i)).forEach(function(e){Object.defineProperty(t,e,Object.getOwnPropertyDescriptor(i,e))})}return t}const i={Shafi:"shafi",Hanafi:"hanafi"};const a={MiddleOfTheNight:"middleofthenight",SeventhOfTheNight:"seventhofthenight",TwilightAngle:"twilightangle",recommended:t=>t.latitude>48?a.SeventhOfTheNight:a.MiddleOfTheNight};class s{constructor(t,e){this.latitude=t,this.longitude=e}}const o={Nearest:"nearest",Up:"up",None:"none"};function h(t,e){const n=t.getFullYear(),r=t.getMonth(),i=t.getDate()+e,a=t.getHours(),s=t.getMinutes(),o=t.getSeconds();return new Date(n,r,i,a,s,o)}function u(t,e){return l(t,60*e)}function l(t,e){return new Date(t.getTime()+1e3*e)}function c(t){let e=arguments.length>1&&void 0!==arguments[1]?arguments[1]:o.Nearest;const n=t.getUTCSeconds();let r=n>=30?60-n:-1*n;return e===o.Up?r=60-n:e===o.None&&(r=0),l(t,r)}function d(t){return t%4==0&&(t%100!=0||t%400==0)}function g(t){let e=0;const n=[31,d(t.getFullYear())?29:28,31,30,31,30,31,31,30,31,30,31];for(let r=0;r<t.getMonth();r++)e+=n[r];return e+=t.getDate(),e}function m(t){return t instanceof Date&&!isNaN(t.valueOf())}function f(t){return t*Math.PI/180}function M(t){return 180*t/Math.PI}function p(t,e){return t-e*Math.floor(t/e)}function b(t){return p(t,360)}const w={General:"general",Ahmer:"ahmer",Abyad:"abyad"},A={meanSolarLongitude(t){const e=t;return b(280.4664567+36000.76983*e+3032e-7*Math.pow(e,2))},meanLunarLongitude:t=>b(218.3165+481267.8813*t),ascendingLunarNodeLongitude(t){const e=t;return b(125.04452-1934.136261*e+.0020708*Math.pow(e,2)+Math.pow(e,3)/45e4)},meanSolarAnomaly(t){const e=t;return b(357.52911+35999.05029*e-1537e-7*Math.pow(e,2))},solarEquationOfTheCenter(t,e){const n=t,r=f(e);return(1.914602-.004817*n-14e-6*Math.pow(n,2))*Math.sin(r)+(.019993-101e-6*n)*Math.sin(2*r)+289e-6*Math.sin(3*r)},apparentSolarLongitude(t,e){const n=t,r=125.04-1934.136*n;return b(e+A.solarEquationOfTheCenter(n,A.meanSolarAnomaly(n))-.00569-.00478*Math.sin(f(r)))},meanObliquityOfTheEcliptic(t){const e=t;return 23.439291-.013004167*e-1.639e-7*Math.pow(e,2)+5.036e-7*Math.pow(e,3)},apparentObliquityOfTheEcliptic(t,e){const n=125.04-1934.136*t;return e+.00256*Math.cos(f(n))},meanSiderealTime(t){const e=t;return b(280.46061837+360.98564736629*(36525*e+2451545-2451545)+387933e-9*Math.pow(e,2)-Math.pow(e,3)/3871e4)},nutationInLongitude(t,e,n,r){const i=e,a=n,s=r;return-17.2/3600*Math.sin(f(s))-1.32/3600*Math.sin(2*f(i))-.23/3600*Math.sin(2*f(a))+.21/3600*Math.sin(2*f(s))},nutationInObliquity(t,e,n,r){const i=e,a=n,s=r;return 9.2/3600*Math.cos(f(s))+.57/3600*Math.cos(2*f(i))+.1/3600*Math.cos(2*f(a))-.09/3600*Math.cos(2*f(s))},altitudeOfCelestialBody(t,e,n){const r=t,i=e,a=n,s=Math.sin(f(r))*Math.sin(f(i)),o=Math.cos(f(r))*Math.cos(f(i))*Math.cos(f(a));return M(Math.asin(s+o))},approximateTransit(t,e,n){const r=t,i=p((n+-1*r-e)/360,1),a=p((12-r/15)/24,1);return i-a>.5?i-1:a-i>.5?i+1:i},correctedTransit(t,e,n,r,i,a){const s=t,o=r,h=i,u=a,l=-1*e,c=b(n+360.985647*s),d=b(A.interpolateAngles(o,h,u,s));var g;return 24*(s+((g=c-l-d)>=-180&&g<=180?g:g-360*Math.round(g/360))/-360)},correctedHourAngle(t,e,n,r,i,a,s,o,h,u,l){const c=t,d=e,g=i,m=a,p=s,w=o,j=h,T=u,S=l,v=-1*n.longitude,y=Math.sin(f(d))-Math.sin(f(n.latitude))*Math.sin(f(j)),D=Math.cos(f(n.latitude))*Math.cos(f(j)),O=M(Math.acos(y/D)),N=r?c+O/360:c-O/360,P=b(g+360.985647*N),C=b(A.interpolateAngles(m,p,w,N)),L=A.interpolate(j,T,S,N),F=P-v-C;return 24*(N+(A.altitudeOfCelestialBody(n.latitude,L,F)-d)/(360*Math.cos(f(L))*Math.cos(f(n.latitude))*Math.sin(f(F))))},interpolate(t,e,n,r){const i=t-e,a=n-t;return t+r/2*(i+a+r*(a-i))},interpolateAngles(t,e,n,r){const i=b(t-e),a=b(n-t);return t+r/2*(i+a+r*(a-i))},julianDay(t,e,n){let r=arguments.length>3&&void 0!==arguments[3]?arguments[3]:0;const i=Math.trunc,a=i(e>2?t:t-1),s=i(e>2?e:e+12),o=n+r/24,h=i(a/100),u=i(2-h+i(h/4));return i(365.25*(a+4716))+i(30.6001*(s+1))+o+u-1524.5},julianCentury:t=>(t-2451545)/36525,seasonAdjustedMorningTwilight(t,e,n,r){const i=75+28.65/55*Math.abs(t),a=75+19.44/55*Math.abs(t),s=75+32.74/55*Math.abs(t),o=75+48.1/55*Math.abs(t),h=function(){const r=A.daysSinceSolstice(e,n,t);return r<91?i+(a-i)/91*r:r<137?a+(s-a)/46*(r-91):r<183?s+(o-s)/46*(r-137):r<229?o+(s-o)/46*(r-183):r<275?s+(a-s)/46*(r-229):a+(i-a)/91*(r-275)}();return l(r,Math.round(-60*h))},seasonAdjustedEveningTwilight(t,e,n,r,i){let a,s,o,h;i===w.Ahmer?(a=62+17.4/55*Math.abs(t),s=62-7.16/55*Math.abs(t),o=62+5.12/55*Math.abs(t),h=62+19.44/55*Math.abs(t)):i===w.Abyad?(a=75+25.6/55*Math.abs(t),s=75+7.16/55*Math.abs(t),o=75+36.84/55*Math.abs(t),h=75+1.488*Math.abs(t)):(a=75+25.6/55*Math.abs(t),s=75+2.05/55*Math.abs(t),o=75-9.21/55*Math.abs(t),h=75+6.14/55*Math.abs(t));const u=function(){const r=A.daysSinceSolstice(e,n,t);return r<91?a+(s-a)/91*r:r<137?s+(o-s)/46*(r-91):r<183?o+(h-o)/46*(r-137):r<229?h+(o-h)/46*(r-183):r<275?o+(s-o)/46*(r-229):s+(a-s)/91*(r-275)}();return l(r,Math.round(60*u))},daysSinceSolstice(t,e,n){let r;const i=d(e)?173:172,a=d(e)?366:365;return n>=0?(r=t+10,r>=a&&(r-=a)):(r=t-i,r<0&&(r+=a)),r}};class j{constructor(t){const e=A.julianCentury(t),n=A.meanSolarLongitude(e),r=A.meanLunarLongitude(e),i=A.ascendingLunarNodeLongitude(e),a=f(A.apparentSolarLongitude(e,n)),s=A.meanSiderealTime(e),o=A.nutationInLongitude(e,n,r,i),h=A.nutationInObliquity(e,n,r,i),u=A.meanObliquityOfTheEcliptic(e),l=f(A.apparentObliquityOfTheEcliptic(e,u));this.declination=M(Math.asin(Math.sin(l)*Math.sin(a))),this.rightAscension=b(M(Math.atan2(Math.cos(l)*Math.sin(a),Math.cos(a)))),this.apparentSiderealTime=s+3600*o*Math.cos(f(u+h))/3600}}class T{constructor(t,e){const n=A.julianDay(t.getFullYear(),t.getMonth()+1,t.getDate(),0);this.observer=e,this.solar=new j(n),this.prevSolar=new j(n-1),this.nextSolar=new j(n+1);const r=A.approximateTransit(e.longitude,this.solar.apparentSiderealTime,this.solar.rightAscension),i=-50/60;this.approxTransit=r,this.transit=A.correctedTransit(r,e.longitude,this.solar.apparentSiderealTime,this.solar.rightAscension,this.prevSolar.rightAscension,this.nextSolar.rightAscension),this.sunrise=A.correctedHourAngle(r,i,e,!1,this.solar.apparentSiderealTime,this.solar.rightAscension,this.prevSolar.rightAscension,this.nextSolar.rightAscension,this.solar.declination,this.prevSolar.declination,this.nextSolar.declination),this.sunset=A.correctedHourAngle(r,i,e,!0,this.solar.apparentSiderealTime,this.solar.rightAscension,this.prevSolar.rightAscension,this.nextSolar.rightAscension,this.solar.declination,this.prevSolar.declination,this.nextSolar.declination)}hourAngle(t,e){return A.correctedHourAngle(this.approxTransit,t,this.observer,e,this.solar.apparentSiderealTime,this.solar.rightAscension,this.prevSolar.rightAscension,this.nextSolar.rightAscension,this.solar.declination,this.prevSolar.declination,this.nextSolar.declination)}afternoon(t){const e=Math.abs(this.observer.latitude-this.solar.declination),n=t+Math.tan(f(e)),r=M(Math.atan(1/n));return this.hourAngle(r,!0)}}const S={AqrabBalad:"AqrabBalad",AqrabYaum:"AqrabYaum",Unresolved:"Unresolved"},v=t=>!isNaN(t.sunrise)&&!isNaN(t.sunset),y=function(t,e){let n=arguments.length>2&&void 0!==arguments[2]?arguments[2]:1,r=arguments.length>3&&void 0!==arguments[3]?arguments[3]:1;if(n>Math.ceil(182.5))return null;const i=new Date(e.getTime());i.setDate(i.getDate()+r*n);const a=h(i,1),s=new T(i,t),o=new T(a,t);return v(s)&&v(o)?{date:e,tomorrow:a,coordinates:t,solarTime:s,tomorrowSolarTime:o}:y(t,e,n+(r>0?0:1),-r)},D=(t,e,n)=>{const i=new T(e,r(r({},t),{},{latitude:n})),a=h(e,1),o=new T(a,r(r({},t),{},{latitude:n}));return v(i)&&v(o)?{date:e,tomorrow:a,coordinates:new s(n,t.longitude),solarTime:i,tomorrowSolarTime:o}:Math.abs(n)>=65?D(t,e,n-.5*Math.sign(n)):null};class O{constructor(t){let n=arguments.length>1&&void 0!==arguments[1]?arguments[1]:0,r=arguments.length>2&&void 0!==arguments[2]?arguments[2]:0,s=arguments.length>3&&void 0!==arguments[3]?arguments[3]:0,h=arguments.length>4&&void 0!==arguments[4]?arguments[4]:0;e(this,"madhab",i.Shafi),e(this,"highLatitudeRule",a.MiddleOfTheNight),e(this,"adjustments",{fajr:0,sunrise:0,dhuhr:0,asr:0,maghrib:0,isha:0}),e(this,"methodAdjustments",{fajr:0,sunrise:0,dhuhr:0,asr:0,maghrib:0,isha:0}),e(this,"polarCircleResolution",S.Unresolved),e(this,"rounding",o.Nearest),e(this,"shafaq",w.General),this.method=t,this.fajrAngle=n,this.ishaAngle=r,this.ishaInterval=s,this.maghribAngle=h,null===this.method&&(this.method="Other")}nightPortions(){switch(this.highLatitudeRule){case a.MiddleOfTheNight:return{fajr:.5,isha:.5};case a.SeventhOfTheNight:return{fajr:1/7,isha:1/7};case a.TwilightAngle:return{fajr:this.fajrAngle/60,isha:this.ishaAngle/60};default:throw"Invalid high latitude rule found when attempting to compute night portions: ".concat(this.highLatitudeRule)}}}const N={MuslimWorldLeague(){const t=new O("MuslimWorldLeague",18,17);return t.methodAdjustments.dhuhr=1,t},Egyptian(){const t=new O("Egyptian",19.5,17.5);return t.methodAdjustments.dhuhr=1,t},Karachi(){const t=new O("Karachi",18,18);return t.methodAdjustments.dhuhr=1,t},UmmAlQura:()=>new O("UmmAlQura",18.5,0,90),Dubai(){const t=new O("Dubai",18.2,18.2);return t.methodAdjustments=r(r({},t.methodAdjustments),{},{sunrise:-3,dhuhr:3,asr:3,maghrib:3}),t},MoonsightingCommittee(){const t=new O("MoonsightingCommittee",18,18);return t.methodAdjustments=r(r({},t.methodAdjustments),{},{dhuhr:5,maghrib:3}),t},NorthAmerica(){const t=new O("NorthAmerica",15,15);return t.methodAdjustments.dhuhr=1,t},Kuwait:()=>new O("Kuwait",18,17.5),Qatar:()=>new O("Qatar",18,0,90),Singapore(){const t=new O("Singapore",20,18);return t.methodAdjustments.dhuhr=1,t.rounding=o.Up,t},Tehran:()=>new O("Tehran",17.7,14,0,4.5),Turkey(){const t=new O("Turkey",18,17);return t.methodAdjustments=r(r({},t.methodAdjustments),{},{sunrise:-7,dhuhr:5,asr:4,maghrib:7}),t},Other:()=>new O("Other",0,0)},P={Fajr:"fajr",Sunrise:"sunrise",Dhuhr:"dhuhr",Asr:"asr",Maghrib:"maghrib",Isha:"isha",None:"none"};class C{constructor(t){return this.hours=Math.floor(t),this.minutes=Math.floor(60*(t-this.hours)),this.seconds=Math.floor(60*(t-(this.hours+this.minutes/60))*60),this}utcDate(t,e,n){return new Date(Date.UTC(t,e,n,this.hours,this.minutes,this.seconds))}}class L{constructor(t,e,n){this.coordinates=t,this.date=e,this.calculationParameters=n;let r,a,s,o,d,f,M,p,b=new T(e,t);s=new C(b.transit).utcDate(e.getFullYear(),e.getMonth(),e.getDate()),a=new C(b.sunrise).utcDate(e.getFullYear(),e.getMonth(),e.getDate()),d=new C(b.sunset).utcDate(e.getFullYear(),e.getMonth(),e.getDate());const w=h(e,1);let j=new T(w,t);const v=n.polarCircleResolution;if((!m(a)||!m(d)||isNaN(j.sunrise))&&v!==S.Unresolved){const n=((t,e,n)=>{const r={date:e,tomorrow:h(e,1),coordinates:n,solarTime:new T(e,n),tomorrowSolarTime:new T(h(e,1),n)};switch(t){case S.AqrabYaum:return y(n,e)||r;case S.AqrabBalad:{const t=n.latitude;return D(n,e,t-.5*Math.sign(t))||r}default:return r}})(v,e,t);b=n.solarTime,j=n.tomorrowSolarTime;const r=[e.getFullYear(),e.getMonth(),e.getDate()];s=new C(b.transit).utcDate(...r),a=new C(b.sunrise).utcDate(...r),d=new C(b.sunset).utcDate(...r)}o=new C(b.afternoon(function(t){switch(t){case i.Shafi:return 1;case i.Hanafi:return 2;default:throw"Invalid Madhab"}}(n.madhab))).utcDate(e.getFullYear(),e.getMonth(),e.getDate());const O=new C(j.sunrise).utcDate(w.getFullYear(),w.getMonth(),w.getDate()),N=(Number(O)-Number(d))/1e3;r=new C(b.hourAngle(-1*n.fajrAngle,!1)).utcDate(e.getFullYear(),e.getMonth(),e.getDate()),"MoonsightingCommittee"===n.method&&t.latitude>=55&&(p=N/7,r=l(a,-p));const P=function(){if("MoonsightingCommittee"===n.method)return A.seasonAdjustedMorningTwilight(t.latitude,g(e),e.getFullYear(),a);{const t=n.nightPortions().fajr;return p=t*N,l(a,-p)}}();if((isNaN(r.getTime())||P>r)&&(r=P),n.ishaInterval>0)M=u(d,n.ishaInterval);else{M=new C(b.hourAngle(-1*n.ishaAngle,!0)).utcDate(e.getFullYear(),e.getMonth(),e.getDate()),"MoonsightingCommittee"===n.method&&t.latitude>=55&&(p=N/7,M=l(d,p));const r=function(){if("MoonsightingCommittee"===n.method)return A.seasonAdjustedEveningTwilight(t.latitude,g(e),e.getFullYear(),d,n.shafaq);{const t=n.nightPortions().isha;return p=t*N,l(d,p)}}();(isNaN(M.getTime())||r<M)&&(M=r)}if(f=d,n.maghribAngle){const t=new C(b.hourAngle(-1*n.maghribAngle,!0)).utcDate(e.getFullYear(),e.getMonth(),e.getDate());d<t&&M>t&&(f=t)}const L=(n.adjustments.fajr||0)+(n.methodAdjustments.fajr||0),F=(n.adjustments.sunrise||0)+(n.methodAdjustments.sunrise||0),q=(n.adjustments.dhuhr||0)+(n.methodAdjustments.dhuhr||0),Y=(n.adjustments.asr||0)+(n.methodAdjustments.asr||0),x=(n.adjustments.maghrib||0)+(n.methodAdjustments.maghrib||0),I=(n.adjustments.isha||0)+(n.methodAdjustments.isha||0);this.fajr=c(u(r,L),n.rounding),this.sunrise=c(u(a,F),n.rounding),this.dhuhr=c(u(s,q),n.rounding),this.asr=c(u(o,Y),n.rounding),this.sunset=c(d,n.rounding),this.maghrib=c(u(f,x),n.rounding),this.isha=c(u(M,I),n.rounding)}timeForPrayer(t){return t===P.Fajr?this.fajr:t===P.Sunrise?this.sunrise:t===P.Dhuhr?this.dhuhr:t===P.Asr?this.asr:t===P.Maghrib?this.maghrib:t===P.Isha?this.isha:null}currentPrayer(){let t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:new Date;return t>=this.isha?P.Isha:t>=this.maghrib?P.Maghrib:t>=this.asr?P.Asr:t>=this.dhuhr?P.Dhuhr:t>=this.sunrise?P.Sunrise:t>=this.fajr?P.Fajr:P.None}nextPrayer(){let t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:new Date;return t>=this.isha?P.None:t>=this.maghrib?P.Isha:t>=this.asr?P.Maghrib:t>=this.dhuhr?P.Asr:t>=this.sunrise?P.Dhuhr:t>=this.fajr?P.Sunrise:P.Fajr}}t.CalculationMethod=N,t.CalculationParameters=O,t.Coordinates=s,t.HighLatitudeRule=a,t.Madhab=i,t.PolarCircleResolution=S,t.Prayer=P,t.PrayerTimes=L,t.Qibla=function(t){const e=new s(21.4225241,39.8261818),n=Math.sin(f(e.longitude)-f(t.longitude)),r=Math.cos(f(t.latitude))*Math.tan(f(e.latitude)),i=Math.sin(f(t.latitude))*Math.cos(f(e.longitude)-f(t.longitude));return b(M(Math.atan2(n,r-i)))},t.Rounding=o,t.Shafaq=w,t.SunnahTimes=class{constructor(t){const e=h(t.date,1),n=(new L(t.coordinates,e,t.calculationParameters).fajr.getTime()-t.maghrib.getTime())/1e3;this.middleOfTheNight=c(l(t.maghrib,n/2)),this.lastThirdOfTheNight=c(l(t.maghrib,n*(2/3)))}}});
+//# sourceMappingURL=adhan.umd.min.js.map
+
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F172A; --navy-soft:#16213A; --navy-card:#1B2B4B;
+    --gold:#D4AF37; --gold-bright:#F1D375; --ink:#F8FAFC; --ink-dim:#AEB9CE; --emerald:#12A883;
+    --text-scale: 1rem;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy);color:var(--ink);font-family:'Noto Nastaliq Urdu','Poppins',sans-serif;font-size:var(--text-scale);overflow-x:hidden;margin:0;}
+  .arabic-text{font-family:'Amiri',serif;}
+  .font-display{font-family:'Poppins',sans-serif;}
+  .gold-text{color:var(--gold);}
+  .gold-grad{background:linear-gradient(120deg,#F1D375 0%, #D4AF37 45%, #9C7A22 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .circuit-bg{background-image:radial-gradient(circle at 15% 20%, rgba(212,175,55,0.06) 0%, transparent 40%),radial-gradient(circle at 85% 75%, rgba(18,168,131,0.06) 0%, transparent 45%);}
+  .card-box{background:linear-gradient(160deg, var(--navy-card) 0%, #14213B 100%);border:1px solid rgba(212,175,55,0.25);border-radius:14px;}
+  .header-nav-pill{background:rgba(15,23,42,0.95);border:2px solid rgba(212,175,55,0.5);box-shadow:0 0 15px rgba(212,175,55,0.2);border-radius:50px;padding:6px 20px;}
+  .lang-pill{background:var(--navy-soft);border:1px solid rgba(212,175,55,0.35);color:var(--ink);}
+  select.lang-pill option{background:var(--navy-card);color:var(--ink);}
+  .toc-link{display:block;padding:8px 12px;border-radius:8px;color:var(--ink-dim);font-size:0.8rem;transition:all .2s;}
+  .toc-link:hover{background:rgba(212,175,55,0.1);color:var(--gold);}
+  .section-heading{border-bottom:2px solid rgba(212,175,55,0.3);padding-bottom:10px;margin-bottom:16px;}
+  .madhab-note{background:rgba(18,168,131,0.08);border-right:3px solid var(--emerald);border-radius:6px;padding:10px 14px;font-size:0.85rem;color:var(--ink-dim);}
+  .step-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#0F172A;font-weight:800;font-size:0.75rem;flex-shrink:0;}
+  ol.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;}
+  ol.steps li{display:flex;align-items:flex-start;gap:10px;}
+  ol.steps li span.txt{flex:1;padding-top:1px;}
+  .prayer-card{background:var(--navy-soft);border:1px solid rgba(212,175,55,0.2);border-radius:10px;padding:12px;text-align:center;transition:all 0.3s ease;}
+  .prayer-card:hover{border-color:var(--gold);transform:translateY(-2px);}
+
+  /* Four Imams comparative grid */
+  .imam-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;}
+  @media(min-width:640px){.imam-grid{grid-template-columns:repeat(4,1fr);}}
+  .imam-card{background:var(--navy-soft);border:1px solid rgba(212,175,55,0.2);border-radius:10px;padding:12px;}
+  .imam-card h4{font-size:0.8rem;font-weight:800;color:var(--gold-bright);margin-bottom:6px;}
+  .imam-card p{font-size:0.75rem;color:var(--ink-dim);line-height:1.6;}
+  .coming-soon-tag{display:inline-block;background:linear-gradient(90deg,#D4AF37,#F1D375);color:#0F172A;font-weight:800;font-size:9px;padding:2px 7px;border-radius:10px;margin-bottom:6px;}
+  .book-link-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy-soft);border:1px solid rgba(212,175,55,0.15);border-radius:8px;padding:10px 14px;margin-bottom:8px;}
+  .maslak-tag{font-size:9px;font-weight:800;padding:2px 9px;border-radius:8px;white-space:nowrap;}
+  .maslak-hanafi{background:rgba(18,168,131,0.15);border:1px solid rgba(18,168,131,0.4);color:var(--emerald);}
+  .maslak-ahlehadith{background:rgba(212,175,55,0.15);border:1px solid rgba(212,175,55,0.4);color:var(--gold-bright);}
+  .floating-audio{ position:fixed; bottom:22px; right:22px; z-index:200; }
+  html[dir="rtl"] .floating-audio{ right:auto; left:22px; }
+  .floating-audio-fab{
+    width:52px; height:52px; border-radius:50%;
+    background:linear-gradient(135deg, var(--gold) 0%, var(--emerald) 100%);
+    color:#0F172A; font-size:18px; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 20px rgba(212,175,55,0.4); border:2px solid rgba(255,255,255,0.15);
+    transition:transform .2s ease; text-decoration:none;
+  }
+  .floating-audio-fab:hover{ transform:scale(1.08); }
+</style>
+</head>
+<body class="circuit-bg">
+
+<header class="sticky top-0 z-40 py-3 px-4 backdrop-blur-md">
+  <div class="max-w-5xl mx-auto header-nav-pill flex items-center justify-between gap-3 flex-wrap">
+    <a href="index.html" class="flex items-center gap-2 text-xs sm:text-sm font-bold hover:text-[var(--gold)] transition">
+      <i class="fa-solid fa-arrow-right"></i> <span>ہوم پیج پر واپس</span>
+    </a>
+    <span class="font-display font-extrabold text-sm sm:text-base tracking-wide gold-text">QASMI ECOSYSTEM 360</span>
+    <div class="flex items-center lang-pill rounded-full px-2 py-1">
+      <button onclick="resizeFont(1)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)]">A+</button>
+      <button onclick="resizeFont(0)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)] border-x border-white/10 px-1">A</button>
+      <button onclick="resizeFont(-1)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)]">A-</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="max-w-5xl mx-auto px-5 pt-10 pb-6 text-center relative z-10">
+  <div class="text-4xl gold-text mb-3"><i class="fa-solid fa-hands-praying"></i></div>
+  <h1 class="font-display font-extrabold text-2xl sm:text-4xl gold-grad mb-3">نماز و طہارت پورٹل</h1>
+  <p class="text-[var(--ink-dim)] text-sm max-w-2xl mx-auto leading-relaxed">
+    وضو، غسل، تیمم، اور نماز کے بنیادی مسائل — ائمہ اربعہ (حنفی، شافعی، مالکی، حنبلی) کے مسلمہ اصولوں کی روشنی میں، عام فہم انداز میں۔
+  </p>
+</section>
+
+<div class="max-w-5xl mx-auto px-5"><div class="h-px bg-gradient-to-r from-transparent via-[var(--gold)]/40 to-transparent"></div></div>
+
+<!-- TABLE OF CONTENTS -->
+<section class="max-w-5xl mx-auto px-5 py-6 relative z-10">
+  <div class="card-box p-4 grid grid-cols-2 sm:grid-cols-4 gap-1">
+    <a href="#prayertimes" class="toc-link"><i class="fa-solid fa-clock ml-1"></i> اوقاتِ نماز</a>
+    <a href="#taharah" class="toc-link"><i class="fa-solid fa-droplet ml-1"></i> طہارت کی اہمیت</a>
+    <a href="#wudu" class="toc-link"><i class="fa-solid fa-hand-sparkles ml-1"></i> وضو</a>
+    <a href="#ghusl" class="toc-link"><i class="fa-solid fa-shower ml-1"></i> غسل</a>
+    <a href="#tayammum" class="toc-link"><i class="fa-solid fa-hand ml-1"></i> تیمم</a>
+    <a href="#shuroot" class="toc-link"><i class="fa-solid fa-list-check ml-1"></i> نماز کی شرائط</a>
+    <a href="#arkan" class="toc-link"><i class="fa-solid fa-mosque ml-1"></i> نماز کے ارکان</a>
+  </div>
+</section>
+
+<!-- PRAYER TIMES (REAL — synced with the homepage's adhan.js engine, same saved city) -->
+<section id="prayertimes" class="max-w-5xl mx-auto px-5 py-6 relative z-10">
+  <div class="card-box p-6">
+    <div class="flex justify-between items-center flex-wrap gap-2 mb-4">
+      <h2 class="section-heading font-display font-bold text-xl gold-text mb-0 border-b-0 pb-0"><i class="fa-solid fa-clock ml-2"></i> اوقاتِ نماز</h2>
+      <span id="current-date-display" class="text-xs gold-text bg-[var(--navy-soft)] px-3 py-1.5 rounded-full border border-[var(--gold)]/30 font-display"></span>
+    </div>
+
+    <div class="flex justify-end mb-4">
+      <select id="citySelectMini" onchange="onCityChangeMini()" class="lang-pill text-xs rounded-lg py-2 px-3 outline-none cursor-pointer font-bold">
+        <optgroup label="UAE">
+          <option value="dubai">Dubai</option>
+          <option value="abudhabi">Abu Dhabi</option>
+          <option value="sharjah">Sharjah</option>
+          <option value="alain">Al Ain</option>
+          <option value="ajman">Ajman</option>
+          <option value="rasalkhaimah">Ras Al Khaimah</option>
+          <option value="fujairah">Fujairah</option>
+          <option value="kalba">Kalba</option>
+          <option value="ummalquwain">Umm Al Quwain</option>
+          <option value="khorfakkan">Khor Fakkan</option>
+          <option value="madinatzayed">Madinat Zayed</option>
+        </optgroup>
+        <optgroup label="Saudi Arabia">
+          <option value="makkah">Makkah</option>
+          <option value="madinah">Madinah</option>
+        </optgroup>
+        <optgroup label="Pakistan">
+          <option value="karachi">Karachi</option>
+          <option value="lahore">Lahore</option>
+          <option value="islamabad">Islamabad</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 mb-4">
+      <div class="prayer-card"><i class="fa-solid fa-cloud-moon text-lg gold-text mb-1"></i><div class="text-xs font-bold text-white">فجر</div><div class="font-display font-semibold text-sm gold-text mt-1" id="time-fajr">--:--</div></div>
+      <div class="prayer-card"><i class="fa-solid fa-sun text-lg text-amber-400 mb-1"></i><div class="text-xs font-bold text-white">اشراق</div><div class="font-display font-semibold text-sm gold-text mt-1" id="time-shuruq">--:--</div></div>
+      <div class="prayer-card"><i class="fa-solid fa-sun text-lg text-yellow-300 mb-1"></i><div class="text-xs font-bold text-white">ظہر</div><div class="font-display font-semibold text-sm gold-text mt-1" id="time-dhuhr">--:--</div></div>
+      <div class="prayer-card"><i class="fa-solid fa-cloud-sun text-lg gold-text mb-1"></i><div class="text-xs font-bold text-white">عصر</div><div class="font-display font-semibold text-sm gold-text mt-1" id="time-asr">--:--</div></div>
+      <div class="prayer-card"><i class="fa-solid fa-moon text-lg text-orange-400 mb-1"></i><div class="text-xs font-bold text-white">مغرب</div><div class="font-display font-semibold text-sm gold-text mt-1" id="time-maghrib">--:--</div></div>
+      <div class="prayer-card"><i class="fa-solid fa-star-and-crescent text-lg gold-text mb-1"></i><div class="text-xs font-bold text-white">عشاء</div><div class="font-display font-semibold text-sm gold-text mt-1" id="time-ishaa">--:--</div></div>
+    </div>
+
+    <div class="madhab-note">
+      <i class="fa-solid fa-circle-info"></i> یہ وقت وہی adhan.js انجن استعمال کرتے ہیں جو ہوم پیج پر ہے (فلکیاتی حساب + حنفی عصر)۔ شہر بدلنے پر یہ انتخاب ہوم پیج کے ساتھ بھی محفوظ ہو جاتا ہے۔
+    </div>
+  </div>
+</section>
+
+<!-- TAHARAH -->
+<section id="taharah" class="max-w-5xl mx-auto px-5 py-6 relative z-10">
+  <div class="card-box p-6">
+    <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-droplet"></i> طہارت کی اہمیت</h2>
+    <p class="text-sm leading-loose text-[var(--ink-dim)] mb-3">
+      نماز کی قبولیت کے لیے طہارت (پاکیزگی) پہلی شرط ہے۔ نبی کریم ﷺ نے فرمایا:
+    </p>
+    <p class="arabic-text text-lg gold-text text-center my-4">الطُّهُورُ شَطْرُ الْإِيمَانِ</p>
+    <p class="text-xs text-[var(--ink-dim)] text-center mb-4">"پاکیزگی ایمان کا آدھا حصہ ہے۔" (صحیح مسلم)</p>
+    <p class="text-sm leading-loose text-[var(--ink-dim)]">
+      طہارت دو طرح کی ہے: <strong class="text-white">حدثِ اصغر</strong> (چھوٹی ناپاکی، جس کے لیے وضو کافی ہے) اور <strong class="text-white">حدثِ اکبر</strong> (بڑی ناپاکی، جس کے لیے غسل ضروری ہے)۔
+    </p>
+  </div>
+</section>
+
+<!-- WUDU -->
+<section id="wudu" class="max-w-5xl mx-auto px-5 py-6 relative z-10">
+  <div class="card-box p-6">
+    <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-hand-sparkles"></i> وضو (Wudu)</h2>
+
+    <h3 class="font-bold text-white text-sm mb-2">فرائضِ وضو (قرآن، سورۃ المائدہ: 6 کے مطابق)</h3>
+    <ol class="steps mb-5 text-sm text-[var(--ink-dim)]">
+      <li><span class="step-num">1</span><span class="txt">پورا چہرہ دھونا (بالوں کی جڑ سے ٹھوڑی تک، کان سے کان تک)</span></li>
+      <li><span class="step-num">2</span><span class="txt">دونوں ہاتھ کہنیوں سمیت دھونا</span></li>
+      <li><span class="step-num">3</span><span class="txt">سر کے کچھ حصے کا مسح کرنا</span></li>
+      <li><span class="step-num">4</span><span class="txt">دونوں پاؤں ٹخنوں سمیت دھونا</span></li>
+    </ol>
+
+    <h3 class="font-bold text-white text-sm mb-2">وضو کا مسنون طریقہ (ترتیب کے ساتھ)</h3>
+    <ol class="steps mb-5 text-sm text-[var(--ink-dim)]">
+      <li><span class="step-num">1</span><span class="txt">نیت اور بسم اللہ سے آغاز</span></li>
+      <li><span class="step-num">2</span><span class="txt">دونوں ہاتھ گٹوں تک تین بار دھونا</span></li>
+      <li><span class="step-num">3</span><span class="txt">مسواک اور کلی (تین بار)</span></li>
+      <li><span class="step-num">4</span><span class="txt">ناک میں پانی چڑھانا (تین بار)</span></li>
+      <li><span class="step-num">5</span><span class="txt">چہرہ تین بار دھونا</span></li>
+      <li><span class="step-num">6</span><span class="txt">دائیں پھر بائیں ہاتھ کہنیوں سمیت تین بار دھونا</span></li>
+      <li><span class="step-num">7</span><span class="txt">پورے سر کا مسح (ایک بار)، کانوں کا مسح</span></li>
+      <li><span class="step-num">8</span><span class="txt">دائیں پھر بائیں پاؤں ٹخنوں سمیت تین بار دھونا</span></li>
+    </ol>
+
+    <h3 class="font-bold text-white text-sm mb-2">نواقضِ وضو (وضو ٹوٹنے کے اسباب)</h3>
+    <p class="text-sm leading-loose text-[var(--ink-dim)] mb-5">
+      بول و براز کا اخراج، ریح کا خارج ہونا، گہری نیند، بے ہوشی، اور مذی/منی کا اخراج — ان میں سے کسی وجہ سے وضو ٹوٹ جاتا ہے اور دوبارہ وضو ضروری ہو جاتا ہے۔
+    </p>
+
+    <h3 class="font-bold text-white text-sm mb-3"><i class="fa-solid fa-users gold-text"></i> ائمہ اربعہ کے اقوال — مسئلہ: موزوں پر مسح کی مدت</h3>
+    <div class="imam-grid mb-3">
+      <div class="imam-card" style="border-color:rgba(18,168,131,0.4);">
+        <span class="text-[9px] bg-[var(--emerald)]/20 text-[var(--emerald)] border border-[var(--emerald)]/40 px-2 py-0.5 rounded-full font-bold">مکمل</span>
+        <h4>امام ابو حنیفہ</h4>
+        <p><strong class="text-white">مقیم کے لیے ایک دن رات (24 گھنٹے)</strong>، اور <strong class="text-white">مسافر کے لیے تین دن تین رات (72 گھنٹے)</strong> موزوں پر مسح جائز ہے۔ مدت کی ابتدا موزہ پہننے کے وقت سے نہیں بلکہ پہلی مرتبہ وضو ٹوٹنے کے وقت سے ہوتی ہے۔</p>
+        <p class="mt-2 text-[10px] opacity-80">📖 حوالہ: صحیح مسلم، کتاب الطہارۃ (حضرت علی رضی اللہ عنہ سے مروی)؛ سنن ابن ماجہ، کتاب الطہارۃ؛ فقہی تفصیل: فتاویٰ عالمگیری (ہندیہ) ۱/۳۳، درِ مختار ۱/۴۰۵۔</p>      </div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام شافعی</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام مالک</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام احمد بن حنبل</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+    </div>
+
+    <h3 class="font-bold text-white text-sm mb-3"><i class="fa-solid fa-users gold-text"></i> ائمہ اربعہ کے اقوال — مسئلہ: نامحرم کو چھونے سے وضو ٹوٹنا</h3>
+    <div class="imam-grid">
+      <div class="imam-card" style="border-color:rgba(18,168,131,0.4);">
+        <span class="text-[9px] bg-[var(--emerald)]/20 text-[var(--emerald)] border border-[var(--emerald)]/40 px-2 py-0.5 rounded-full font-bold">مکمل</span>
+        <h4>امام ابو حنیفہ</h4>
+        <p><strong class="text-white">محض چھونے سے وضو نہیں ٹوٹتا</strong> (چاہے شہوت کے ساتھ ہو یا بغیر شہوت)، سوائے اس کے کہ کوئی رطوبت (مذی وغیرہ) خارج ہو جائے۔ حنفیہ کے نزدیک سورۃ النساء کی آیت "لَامَسْتُمُ النِّسَاءَ" میں "لمس" سے مراد جماع ہے، محض چھونا نہیں۔</p>
+        <p class="mt-2 text-[10px] opacity-80">📖 حوالہ: مفتی خالد سیف اللہ رحمانی، "فقہائے احناف اور ان کا منہجِ استنباط" — کلاسیکی حنفی کتب: ہدایہ، فتاویٰ عالمگیری۔</p>      </div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام شافعی</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام مالک</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام احمد بن حنبل</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GHUSL -->
+<section id="ghusl" class="max-w-5xl mx-auto px-5 py-6 relative z-10">
+  <div class="card-box p-6">
+    <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-shower"></i> غسل (Ghusl)</h2>
+
+    <h3 class="font-bold text-white text-sm mb-2">غسل کب واجب ہوتا ہے؟</h3>
+    <ul class="text-sm leading-loose text-[var(--ink-dim)] mb-5 space-y-1.5">
+      <li><i class="fa-solid fa-check text-[var(--emerald)] ml-2"></i> احتلام (نیند میں منی کا اخراج) کے بعد</li>
+      <li><i class="fa-solid fa-check text-[var(--emerald)] ml-2"></i> ازدواجی تعلق (جماع) کے بعد</li>
+      <li><i class="fa-solid fa-check text-[var(--emerald)] ml-2"></i> حیض (ماہواری) ختم ہونے پر</li>
+      <li><i class="fa-solid fa-check text-[var(--emerald)] ml-2"></i> نفاس (زچگی کا خون) ختم ہونے پر</li>
+    </ul>
+
+    <h3 class="font-bold text-white text-sm mb-2">غسل کا طریقہ</h3>
+    <ol class="steps mb-5 text-sm text-[var(--ink-dim)]">
+      <li><span class="step-num">1</span><span class="txt">نیت کرنا اور دونوں ہاتھ دھونا</span></li>
+      <li><span class="step-num">2</span><span class="txt">شرمگاہ اور ناپاکی کی جگہ دھونا</span></li>
+      <li><span class="step-num">3</span><span class="txt">مکمل وضو کرنا (پاؤں دھونا مؤخر کیا جا سکتا ہے)</span></li>
+      <li><span class="step-num">4</span><span class="txt">سر پر تین بار پانی ڈال کر جڑوں تک پہنچانا</span></li>
+      <li><span class="step-num">5</span><span class="txt">پورے جسم پر دائیں پھر بائیں طرف پانی بہانا</span></li>
+      <li><span class="step-num">6</span><span class="txt">آخر میں پاؤں دھونا (اگر پہلے نہ دھوئے ہوں)</span></li>
+    </ol>
+
+    <h3 class="font-bold text-white text-sm mb-3"><i class="fa-solid fa-users gold-text"></i> ائمہ اربعہ کے اقوال — مسئلہ: کلی اور ناک میں پانی چڑھانا فرض ہے یا سنت</h3>
+    <div class="imam-grid">
+      <div class="imam-card" style="border-color:rgba(18,168,131,0.4);">
+        <span class="text-[9px] bg-[var(--emerald)]/20 text-[var(--emerald)] border border-[var(--emerald)]/40 px-2 py-0.5 rounded-full font-bold">مکمل</span>
+        <h4>امام ابو حنیفہ</h4>
+        <p><strong class="text-white">غسل میں کلی اور ناک میں پانی چڑھانا فرض ہے</strong>، جبکہ <strong class="text-white">وضو میں یہی عمل سنتِ مؤکدہ ہے</strong> (فرض نہیں)۔ اگر غسل میں بھول کر رہ جائے تو صرف وہ حصہ دوبارہ کرنا کافی ہے، مکمل غسل دہرانا لازم نہیں — البتہ اس دوران پڑھی گئی نماز کا اعادہ ضروری ہوگا۔</p>
+        <p class="mt-2 text-[10px] opacity-80">📖 حوالہ: الاصل (کتاب الاصل) از امام محمد بن الحسن الشیبانی رحمہ اللہ، کتاب الصلاۃ، باب الوضوء و الغسل من الجنابۃ ۱/۴۱۔</p>      </div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام شافعی</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام مالک</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام احمد بن حنبل</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TAYAMMUM -->
+<section id="tayammum" class="max-w-5xl mx-auto px-5 py-6 relative z-10">
+  <div class="card-box p-6">
+    <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-hand"></i> تیمم (Tayammum)</h2>
+    <p class="text-sm leading-loose text-[var(--ink-dim)] mb-4">
+      جب پانی میسر نہ ہو، یا پانی کے استعمال سے بیماری بڑھنے کا خطرہ ہو، یا سخت سردی میں پانی گرم کرنے کا کوئی ذریعہ نہ ہو تو تیمم کی اجازت ہے۔
+    </p>
+    <h3 class="font-bold text-white text-sm mb-2">تیمم کا طریقہ</h3>
+    <ol class="steps text-sm text-[var(--ink-dim)]">
+      <li><span class="step-num">1</span><span class="txt">نیت کرنا</span></li>
+      <li><span class="step-num">2</span><span class="txt">دونوں ہاتھ پاک مٹی/زمین پر مارنا</span></li>
+      <li><span class="step-num">3</span><span class="txt">اضافی مٹی جھاڑ کر پورے چہرے کا مسح کرنا</span></li>
+      <li><span class="step-num">4</span><span class="txt">دوبارہ ہاتھ مارکر دونوں ہاتھوں کا کہنیوں سمیت مسح کرنا</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- CONDITIONS OF SALAH -->
+<section id="shuroot" class="max-w-5xl mx-auto px-5 py-6 relative z-10">
+  <div class="card-box p-6">
+    <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-list-check"></i> نماز کی شرائط</h2>
+    <div class="grid sm:grid-cols-2 gap-3 text-sm text-[var(--ink-dim)]">
+      <div class="bg-[var(--navy-soft)] rounded-lg p-3"><i class="fa-solid fa-droplet text-[var(--gold)] ml-2"></i> طہارت (بدن، لباس، جگہ کی پاکیزگی)</div>
+      <div class="bg-[var(--navy-soft)] rounded-lg p-3"><i class="fa-solid fa-shirt text-[var(--gold)] ml-2"></i> ستر عورت (جسم کا مقررہ حصہ ڈھانپنا)</div>
+      <div class="bg-[var(--navy-soft)] rounded-lg p-3"><i class="fa-solid fa-kaaba text-[var(--gold)] ml-2"></i> استقبالِ قبلہ</div>
+      <div class="bg-[var(--navy-soft)] rounded-lg p-3"><i class="fa-solid fa-clock text-[var(--gold)] ml-2"></i> وقتِ نماز کا داخل ہونا</div>
+      <div class="bg-[var(--navy-soft)] rounded-lg p-3"><i class="fa-solid fa-heart text-[var(--gold)] ml-2"></i> نیت</div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS OF SALAH -->
+<section id="arkan" class="max-w-5xl mx-auto px-5 py-6 pb-16 relative z-10">
+  <div class="card-box p-6">
+    <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-mosque"></i> نماز کے ارکان (اہم اجزاء)</h2>
+    <ol class="steps text-sm text-[var(--ink-dim)]">
+      <li><span class="step-num">1</span><span class="txt">تکبیرِ تحریمہ (اللہ اکبر کہہ کر نماز شروع کرنا)</span></li>
+      <li><span class="step-num">2</span><span class="txt">قیام (کھڑے ہو کر پڑھنا، بہ استطاعت)</span></li>
+      <li><span class="step-num">3</span><span class="txt">قرأت (سورۃ الفاتحہ کی تلاوت)</span></li>
+      <li><span class="step-num">4</span><span class="txt">رکوع</span></li>
+      <li><span class="step-num">5</span><span class="txt">سجدہ (دو سجدے ہر رکعت میں)</span></li>
+      <li><span class="step-num">6</span><span class="txt">قعدہ اخیرہ (آخری تشہد میں بیٹھنا)</span></li>
+      <li><span class="step-num">7</span><span class="txt">سلام پھیر کر نماز مکمل کرنا</span></li>
+    </ol>
+
+    <h3 class="font-bold text-white text-sm mb-3 mt-5"><i class="fa-solid fa-users gold-text"></i> ائمہ اربعہ کے اقوال — مسئلہ: تشہدِ اول کی حیثیت (فرض/واجب/سنت)</h3>
+    <div class="imam-grid">
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام ابو حنیفہ</h4><p>واجب — تفصیلی حوالہ جلد شامل کیا جائے گا۔</p></div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام شافعی</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام مالک</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+      <div class="imam-card"><span class="coming-soon-tag">Coming Soon</span><h4>امام احمد بن حنبل</h4><p>تفصیلی موقف اور حوالہ جلد شامل کیا جائے گا۔</p></div>
+    </div>
+
+    <div class="madhab-note mt-5">
+      <i class="fa-solid fa-circle-info"></i> جہاں دو یا زیادہ ائمہ کا موقف ایک جیسا ثابت ہو، وہاں تفصیل دہرانے کی بجائے صرف حوالہ/اشارہ دیا جائے گا۔ فی الحال یہ صرف عنوانات ہیں — مستند شائع شدہ حوالہ جات کے ساتھ تفصیل بتدریج شامل کی جائے گی۔
+    </div>
+  </div>
+</section>
+
+<!-- RELATED BOOKS (transparently labeled by maslak — reader decides) -->
+<section class="max-w-5xl mx-auto px-5 py-4 pb-16 relative z-10">
+  <div class="card-box p-6">
+    <h3 class="font-display font-bold text-lg gold-text mb-1"><i class="fa-solid fa-book"></i> متعلقہ مفت کتابیں</h3>
+    <p class="text-[10px] text-[var(--ink-dim)] mb-4 leading-relaxed">نماز و طہارت کے موضوع پر۔ ہر لنک کے ساتھ اس کا مسلکی پس منظر واضح لکھا گیا ہے — فیصلہ آپ کا اپنا ہے۔</p>
+
+    <p class="text-xs font-bold text-[var(--emerald)] mb-2">ائمہ اربعہ / اہلِ سنت والجماعت (روایتی مسلک)</p>
+    <div class="book-link-row">
+      <a href="https://besturdubooks.net/" target="_blank" rel="noopener" class="text-xs text-white hover:text-[var(--gold)] font-bold">درسِ نظامی و عمومی اہلِ سنت کتب — Best Urdu Books</a>
+      <span class="maslak-tag maslak-hanafi">حنفی/روایتی</span>
+    </div>
+    <div class="book-link-row">
+      <a href="https://archive.org/details/urduislamicbooks" target="_blank" rel="noopener" class="text-xs text-white hover:text-[var(--gold)] font-bold">اردو اسلامی کتب کا عمومی ذخیرہ — Archive.org</a>
+      <span class="maslak-tag maslak-hanafi">غیرجانبدار میزبان*</span>
+    </div>
+
+    <p class="text-xs font-bold text-[var(--gold-bright)] mb-2 mt-4">اہلِ حدیث/سلفی مسلک سے متعلق</p>
+    <div class="book-link-row">
+      <a href="https://www.kitabosunnat.com/" target="_blank" rel="noopener" class="text-xs text-white hover:text-[var(--gold)] font-bold">کتاب و سنت ڈاٹ کام</a>
+      <span class="maslak-tag maslak-ahlehadith">اہلِ حدیث</span>
+    </div>
+    <div class="book-link-row">
+      <a href="https://www.yarasoolallah.net/islamic-books-urdu/" target="_blank" rel="noopener" class="text-xs text-white hover:text-[var(--gold)] font-bold">یا رسول اللہ ﷺ — اردو اسلامی کتب</a>
+      <span class="maslak-tag maslak-ahlehadith">اہلِ حدیث</span>
+    </div>
+
+    <p class="text-[9px] text-[var(--ink-dim)] mt-4 leading-relaxed">*Archive.org خود کوئی مسلک نہیں رکھتا، محض میزبانی کی سہولت ہے۔ درجہ بندی عمومی شہرت کی بنیاد پر ہے، حتمی تحقیق نہیں — شک کی صورت میں خود کتاب کے مصنف/ناشر سے تصدیق کریں۔</p>
+  </div>
+</section>
+
+<footer class="border-t border-white/10 bg-[#0A0F1D] py-6 text-center text-xs text-[var(--ink-dim)] relative z-10">
+  <p>© 2026 QASMI ECOSYSTEM 360 — <a href="index.html" class="gold-text hover:underline">ہوم پیج</a></p>
+</footer>
+
+<script>
+let currentFontSizeRem = parseFloat(localStorage.getItem('qasmi_font_scale')) || 1;
+// BUG FIX: Tailwind's text-xs/sm/lg utilities use rem, which is always relative
+// to the <html> ROOT font-size — not <body>. Setting a variable that only
+// body{font-size} consumed never actually resized any Tailwind text classes.
+// Fix: scale the root's font-size itself (in %), which rem is defined against.
+document.documentElement.style.fontSize = (currentFontSizeRem * 100) + '%';
+function resizeFont(dir){
+  if(dir === 0){ currentFontSizeRem = 1; }
+  else { currentFontSizeRem = Math.min(1.25, Math.max(0.85, currentFontSizeRem + dir * 0.08)); }
+  document.documentElement.style.fontSize = (currentFontSizeRem * 100) + '%';
+  localStorage.setItem('qasmi_font_scale', currentFontSizeRem);
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  document.getElementById('current-date-display').innerText = new Date().toLocaleDateString('ur-PK', options);
+
+  // Same city list/coords as the homepage, so numbers always match.
+  const savedCity = localStorage.getItem('qasmi_last_city') || 'abudhabi';
+  if(CITY_COORDS[savedCity]) document.getElementById('citySelectMini').value = savedCity;
+  renderMiniPrayerTimes();
+});
+
+const CITY_COORDS = {
+  makkah:   { lat: 21.3891, lng: 39.8579, method: 'UmmAlQura', tz: 'Asia/Riyadh' },
+  madinah:  { lat: 24.4672, lng: 39.6111, method: 'UmmAlQura', tz: 'Asia/Riyadh' },
+  karachi:  { lat: 24.8607, lng: 67.0011, method: 'Karachi',   tz: 'Asia/Karachi' },
+  lahore:   { lat: 31.5497, lng: 74.3436, method: 'Karachi',   tz: 'Asia/Karachi' },
+  islamabad:{ lat: 33.6844, lng: 73.0479, method: 'Karachi',   tz: 'Asia/Karachi' },
+  dubai:        { lat: 25.2697, lng: 55.3094, method: 'Dubai', tz: 'Asia/Dubai' },
+  abudhabi:     { lat: 24.4511, lng: 54.3969, method: 'Dubai', tz: 'Asia/Dubai' },
+  sharjah:      { lat: 25.3375, lng: 55.4119, method: 'Dubai', tz: 'Asia/Dubai' },
+  alain:        { lat: 24.2075, lng: 55.7447, method: 'Dubai', tz: 'Asia/Dubai' },
+  ajman:        { lat: 25.3994, lng: 55.4797, method: 'Dubai', tz: 'Asia/Dubai' },
+  rasalkhaimah: { lat: 25.7851, lng: 55.9479, method: 'Dubai', tz: 'Asia/Dubai' },
+  fujairah:     { lat: 25.1222, lng: 56.3344, method: 'Dubai', tz: 'Asia/Dubai' },
+  kalba:        { lat: 25.0513, lng: 56.3542, method: 'Dubai', tz: 'Asia/Dubai' },
+  ummalquwain:  { lat: 25.5598, lng: 55.5572, method: 'Dubai', tz: 'Asia/Dubai' },
+  khorfakkan:   { lat: 25.3392, lng: 56.3561, method: 'Dubai', tz: 'Asia/Dubai' },
+  madinatzayed: { lat: 23.6522, lng: 53.6536, method: 'Dubai', tz: 'Asia/Dubai' }
+};
+
+function getCalcMethod(name){
+  let p;
+  switch(name){
+    case 'UmmAlQura': p = adhan.CalculationMethod.UmmAlQura(); break;
+    case 'Karachi': p = adhan.CalculationMethod.Karachi(); p.madhab = adhan.Madhab.Hanafi; break;
+    case 'Dubai': p = adhan.CalculationMethod.Dubai(); p.madhab = adhan.Madhab.Hanafi; break;
+    default: p = adhan.CalculationMethod.MuslimWorldLeague(); p.madhab = adhan.Madhab.Hanafi;
+  }
+  return p;
+}
+function fmt(date, tz){
+  return date.toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit', hour12:true, timeZone: tz });
+}
+function renderMiniPrayerTimes(){
+  const city = document.getElementById('citySelectMini').value;
+  const c = CITY_COORDS[city];
+  if(!c) return;
+  const coords = new adhan.Coordinates(c.lat, c.lng);
+  const params = getCalcMethod(c.method);
+  const times = new adhan.PrayerTimes(coords, new Date(), params);
+  const ishraq = new Date(times.sunrise.getTime() + 15*60000);
+  document.getElementById('time-fajr').textContent = fmt(times.fajr, c.tz);
+  document.getElementById('time-shuruq').textContent = fmt(ishraq, c.tz);
+  document.getElementById('time-dhuhr').textContent = fmt(times.dhuhr, c.tz);
+  document.getElementById('time-asr').textContent = fmt(times.asr, c.tz);
+  document.getElementById('time-maghrib').textContent = fmt(times.maghrib, c.tz);
+  document.getElementById('time-ishaa').textContent = fmt(times.isha, c.tz);
+}
+function onCityChangeMini(){
+  const city = document.getElementById('citySelectMini').value;
+  localStorage.setItem('qasmi_last_city', city); // stays in sync with the homepage
+  renderMiniPrayerTimes();
+}
+</script>
+<!-- FLOATING AUDIO SHORTCUT (links back to the live player on the homepage) -->
+<a href="index.html#audio-hub" class="floating-audio floating-audio-fab no-print" title="تلاوت سننے کے لیے آڈیو ہب پر جائیں">
+  <i class="fa-solid fa-headphones-simple"></i>
+</a>
+
+</body>
+</html>
