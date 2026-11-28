@@ -1,7 +1,7 @@
 /* ============================================================
    assets/js/calculators.js
    Zakat + Mirath (inheritance) engine + Currency converter
-   Depends on: lang.js (T)
+   Depends on: lang.js (T), lang-mirath.js (mrLabel)
    (Edit only this file to fix/change this feature.)
    ============================================================ */
 /* ================= ZAKAT CALCULATOR (real Nisab-based logic) ================= */
@@ -45,23 +45,26 @@ function calculateZakat(){
    note tells the user to consult a Mufti for those. */
 /* ================= COMPREHENSIVE MIRATH ENGINE (validated against 8 classical Hanafi test cases) ================= */
 const MR_HEIRS = [
-  { key:'husband', label:'شوہر', type:'toggle' },
-  { key:'wives', label:'بیویاں', type:'count', max:4 },
-  { key:'sons', label:'بیٹے', type:'count' },
-  { key:'daughters', label:'بیٹیاں', type:'count' },
-  { key:'sSons', label:'پوتے (بیٹے کے بیٹے)', type:'count' },
-  { key:'sDaughters', label:'پوتیاں (بیٹے کی بیٹیاں)', type:'count' },
-  { key:'father', label:'والد', type:'toggle' },
-  { key:'mother', label:'والدہ', type:'toggle' },
-  { key:'dada', label:'دادا', type:'toggle' },
-  { key:'dadi', label:'دادی', type:'toggle' },
-  { key:'nani', label:'نانی', type:'toggle' },
-  { key:'fBrothers', label:'سگے بھائی', type:'count' },
-  { key:'fSisters', label:'سگی بہنیں', type:'count' },
-  { key:'pBrothers', label:'پدری بھائی (سوتیلے، صرف باپ شریک)', type:'count' },
-  { key:'pSisters', label:'پدری بہنیں (سوتیلی، صرف باپ شریک)', type:'count' },
-  { key:'mSiblings', label:'مادری بھائی/بہن (سوتیلے، صرف ماں شریک)', type:'count' }
+  { key:'husband', type:'toggle' },
+  { key:'wives', type:'count', max:4 },
+  { key:'sons', type:'count' },
+  { key:'daughters', type:'count' },
+  { key:'sSons', type:'count' },
+  { key:'sDaughters', type:'count' },
+  { key:'father', type:'toggle' },
+  { key:'mother', type:'toggle' },
+  { key:'dada', type:'toggle' },
+  { key:'dadi', type:'toggle' },
+  { key:'nani', type:'toggle' },
+  { key:'fBrothers', type:'count' },
+  { key:'fSisters', type:'count' },
+  { key:'pBrothers', type:'count' },
+  { key:'pSisters', type:'count' },
+  { key:'mSiblings', type:'count' }
 ];
+
+const MR_KEYMAP = { sSons:'ssons', sDaughters:'sdaughters', fBrothers:'fbro', fSisters:'fsis', pBrothers:'pbro', pSisters:'psis', mSiblings:'msib' };
+function MRK(k){ return MR_KEYMAP[k] || k; }
 
 function buildMirathHeirGrid(){
   const grid = document.getElementById('mrHeirGrid');
@@ -69,12 +72,12 @@ function buildMirathHeirGrid(){
   grid.innerHTML = MR_HEIRS.map(h => {
     if(h.type === 'toggle'){
       return `<label class="flex items-center justify-between gap-2 bg-[var(--navy-card)] border border-white/15 rounded-lg px-3 py-2.5 cursor-pointer">
-        <span class="text-[var(--ink-dim)]">${h.label}</span>
+        <span class="text-[var(--ink-dim)]" data-i18n="mr_${MRK(h.key)}">${T('mr_'+MRK(h.key))}</span>
         <input type="checkbox" id="mr_${h.key}" class="accent-[var(--gold)] w-4 h-4">
       </label>`;
     }
     return `<div class="flex items-center justify-between gap-2 bg-[var(--navy-card)] border border-white/15 rounded-lg px-3 py-2">
-      <span class="text-[var(--ink-dim)]">${h.label}</span>
+      <span class="text-[var(--ink-dim)]" data-i18n="mr_${MRK(h.key)}">${T('mr_'+MRK(h.key))}</span>
       <div class="flex items-center gap-1.5">
         <button type="button" onclick="mrStep('${h.key}',-1)" class="w-6 h-6 rounded-full bg-[var(--navy-soft)] border border-white/20 hover:border-[var(--gold)] text-xs">−</button>
         <input type="number" id="mr_${h.key}" value="0" min="0" ${h.max?`max="${h.max}"`:''} class="w-10 text-center bg-transparent text-white text-xs outline-none">
@@ -225,25 +228,13 @@ function calcMirathEngine(input){
   return shares;
 }
 
-const MR_LABELS = {
-  husband:'شوہر', wives:'بیویاں (مجموعی، آپس میں برابر تقسیم)', mother:'والدہ',
-  father_fixed:'والد (مقررہ 1/6)', father_residue:'والد (بقیہ بطور عصبہ)',
-  dada_fixed:'دادا (مقررہ 1/6)', dada_residue:'دادا (بقیہ بطور عصبہ)',
-  dadi:'دادی', nani:'نانی',
-  daughters_fixed:'بیٹیاں (مقررہ حصہ)', daughters_asaba:'بیٹیاں (بطور عصبہ)',
-  sdaughters_fixed:'پوتیاں (مقررہ حصہ)', sdaughters_takmila:'پوتیاں (تکملۃ الثلثین)', sdaughters_asaba:'پوتیاں (بطور عصبہ)',
-  sons:'بیٹے (بطور عصبہ)', ssons:'پوتے (بطور عصبہ)',
-  fbrothers:'سگے بھائی (بطور عصبہ)', fsisters_asaba:'سگی بہنیں (بطور عصبہ)', fsisters_maal_ghayr:'سگی بہنیں (عصبہ مع الغیر)', fsisters_fixed:'سگی بہنیں (مقررہ حصہ)',
-  pbrothers:'پدری بھائی (بطور عصبہ)', psisters_asaba:'پدری بہنیں (بطور عصبہ)', psisters_maal_ghayr:'پدری بہنیں (عصبہ مع الغیر)', psisters_fixed:'پدری بہنیں (مقررہ حصہ)', psisters_takmila:'پدری بہنیں (تکملۃ الثلثین)',
-  msiblings_fixed:'مادری بھائی/بہن (مقررہ حصہ)'
-};
 
 function calculateMirathAdvanced(){
   const estate = parseFloat(document.getElementById('mrEstate').value) || 0;
   const resultDiv = document.getElementById('mrResult');
   resultDiv.classList.remove('hidden');
 
-  if(estate <= 0){ resultDiv.innerHTML = 'براہِ کرم خالص ترکہ کی درست مالیت درج کریں۔'; return; }
+  if(estate <= 0){ resultDiv.innerHTML = T('mr_e_estate'); return; }
 
   const input = {};
   MR_HEIRS.forEach(h => {
@@ -255,13 +246,13 @@ function calculateMirathAdvanced(){
     input.sSons>0 || input.sDaughters>0 || input.father || input.mother || input.dada || input.dadi || input.nani ||
     input.fBrothers>0 || input.fSisters>0 || input.pBrothers>0 || input.pSisters>0 || input.mSiblings>0;
 
-  if(!hasAnyHeir){ resultDiv.innerHTML = 'کوئی وارث منتخب نہیں — کم از کم ایک وارث کی نشاندہی کریں۔'; return; }
+  if(!hasAnyHeir){ resultDiv.innerHTML = T('mr_e_heir'); return; }
 
   const shares = calcMirathEngine(input);
-  if(shares.length === 0){ resultDiv.innerHTML = 'اس ترکیب کے ساتھ کوئی حصہ متعین نہیں ہو سکا — مستند عالم سے رجوع کریں۔'; return; }
+  if(shares.length === 0){ resultDiv.innerHTML = T('mr_e_none'); return; }
 
   resultDiv.innerHTML = shares.map(([key, frac]) => {
-    const label = MR_LABELS[key] || key;
+    const label = mrLabel(key);
     const amount = (frac * estate).toLocaleString(undefined,{maximumFractionDigits:2});
     const pct = (frac*100).toFixed(2);
     return `${label}: <strong>${amount}</strong> <span class="text-[var(--ink-dim)]">(${pct}%)</span>`;
@@ -321,10 +312,10 @@ async function convertCurrency(){
     const rate = data[from][to];
     const converted = amount * rate;
     resultText.textContent = `${amount.toLocaleString()} ${from.toUpperCase()} = ${converted.toLocaleString(undefined,{maximumFractionDigits:2})} ${to.toUpperCase()}`;
-    note.textContent = `تازہ ترین شرح — ${data.date} · 1 ${from.toUpperCase()} = ${rate.toLocaleString(undefined,{maximumFractionDigits:4})} ${to.toUpperCase()}`;
+    note.textContent = `${T('x_cur_updated')} — ${data.date} · 1 ${from.toUpperCase()} = ${rate.toLocaleString(undefined,{maximumFractionDigits:4})} ${to.toUpperCase()}`;
   }catch(e){
     resultText.textContent = '—';
-    note.textContent = 'شرح حاصل نہیں ہو سکی — انٹرنیٹ کنکشن چیک کریں۔';
+    note.textContent = T('x_cur_fail');
   }
 }
 

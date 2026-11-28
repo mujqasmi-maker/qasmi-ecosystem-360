@@ -65,14 +65,17 @@ function setLanguage(lang){
   html.dir = RTL_LANGS.includes(lang) ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const key = el.getAttribute('data-i18n');
-    if(dict[key] !== undefined) el.textContent = dict[key];
+    const v = dict[key] !== undefined ? dict[key] : I18N.en[key];   // fall back to English, never keep the previous language
+    if(v !== undefined) el.textContent = v;
   });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
     const key = el.getAttribute('data-i18n-placeholder');
-    if(dict[key] !== undefined) el.placeholder = dict[key];
+    const v = dict[key] !== undefined ? dict[key] : I18N.en[key];
+    if(v !== undefined) el.placeholder = v;
   });
   localStorage.setItem('qasmi_lang', lang);
   document.getElementById('langSelect').value = lang;
   // Re-render the Hijri date in the new language immediately (was only ever English before).
   try{ updateHijriGregorian(new Date()); }catch(e){}
+  try{ if(typeof convertCurrency==='function') convertCurrency(); }catch(e){}   // refresh currency note text
 }

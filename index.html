@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/nav.css">
+<link rel="stylesheet" href="assets/css/mobile.css" media="(max-width:640px)">
 </head>
 <body class="circuit-bg">
 
@@ -64,16 +66,9 @@
         <span class="text-[10px] sm:text-xs text-[var(--emerald)] font-bold tracking-wider" data-i18n="brand_sub">&amp; ISLAMIC HUB</span>
       </div>
     </div>
-    <nav class="hidden md:flex items-center gap-4 text-xs lg:text-sm text-[var(--ink-dim)]">
-      <a href="#prayer-section" class="hover:text-[var(--gold)] transition" data-i18n="nav_prayer">Prayer Times</a>
-      <a href="#audio-hub" class="hover:text-[var(--gold)] text-amber-300 font-bold transition" data-i18n="nav_audio">Audio Hub</a>
-      <a href="#modules" class="hover:text-[var(--gold)] text-[var(--gold)] font-bold transition" data-i18n="nav_modules">Islamic Sciences</a>
-      <a href="#calculators" class="hover:text-[var(--gold)] text-amber-300 font-bold transition" data-i18n="nav_calc">Shariah Calculators</a>
-      <a href="#ai-assistant" class="hover:text-[var(--gold)] text-emerald-400 font-bold transition" data-i18n="nav_ai">AI Assistant</a>
-      <a href="#founder-section" class="hover:text-[var(--gold)] transition" data-i18n="nav_founder">Founder</a>
-      <a href="supporter-portal.html" class="hover:text-[var(--gold)] text-[var(--gold)] font-bold transition"><i class="fa-solid fa-heart"></i> سپورٹر</a>
-    </nav>
+    <nav id="mainNav" aria-label="Main menu"></nav>
     <div class="flex items-center gap-2 shrink-0">
+      <button type="button" id="navToggle" class="lang-pill font-bold text-[var(--gold)]" aria-label="Menu">☰</button>
       <div class="flex items-center lang-pill rounded-full px-2 py-1">
         <button onclick="resizeFont(1)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)]">A+</button>
         <button onclick="resizeFont(0)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)] border-x border-white/10 px-1">A</button>
@@ -107,6 +102,7 @@
       </select>
     </div>
   </div>
+<div id="mobileNav" aria-label="Menu"></div>
 </header>
 
 <!-- HERO -->
@@ -228,12 +224,12 @@
 
       <!-- Hadith & Naat Multimedia Player (audio + video, universal link-based) -->
       <div class="bg-[var(--navy-soft)] p-2 rounded-lg border border-white/10 flex flex-col gap-1.5">
-        <h3 class="text-[11px] font-bold text-[var(--gold-bright)]"><i class="fa-solid fa-photo-film"></i> حدیث و نعت پلیئر</h3>
+        <h3 class="text-[11px] font-bold text-[var(--gold-bright)]"><i class="fa-solid fa-photo-film"></i> <span data-i18n="x_media_title">Hadith &amp; Naat Player</span></h3>
         <div id="mediaPlayerEmbed" class="w-full aspect-video bg-black/40 rounded flex items-center justify-center text-[9px] text-[var(--ink-dim)] text-center px-2">
-          یوٹیوب یا آڈیو/ویڈیو لنک پیسٹ کریں
+          <span data-i18n="x_media_hint">Paste a YouTube or audio/video link</span>
         </div>
-        <input type="text" id="mediaUrlInput" placeholder="YouTube یا mp3/mp4 لنک" class="w-full bg-[var(--navy-card)] text-[10px] text-white p-1.5 rounded border border-white/20 outline-none">
-        <button onclick="loadMediaLink()" class="w-full bg-[var(--gold)] text-[#0F172A] font-bold text-[10px] py-1 rounded hover:opacity-90 transition">لوڈ کریں</button>
+        <input type="text" id="mediaUrlInput" data-i18n-placeholder="x_media_ph" placeholder="YouTube or mp3/mp4 link" class="w-full bg-[var(--navy-card)] text-[10px] text-white p-1.5 rounded border border-white/20 outline-none">
+        <button onclick="loadMediaLink()" class="w-full bg-[var(--gold)] text-[#0F172A] font-bold text-[10px] py-1 rounded hover:opacity-90 transition" data-i18n="x_media_load">Load</button>
       </div>
 
       <!-- Voice Recorder (secondary tool) -->
@@ -266,12 +262,12 @@
     <p class="text-xs sm:text-sm text-[var(--ink-dim)]" data-i18n="modules_sub">Detailed portals according to Hanafi, Shafi, Maliki, and Hanbali Fiqh</p>
   </div>
   <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-    <div class="card-box p-5 fade-up"><div class="flex items-center justify-between mb-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-book-open"></i></div><span class="madhab-tag">Quran</span></div><a href="quran-tafseer.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m1_title">Quran &amp; Tafseer Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m1_desc">Authentic Tafseer, Tajweed rules, translations, and contextual exegesis.</p><a href="quran-tafseer.html" class="text-xs text-[var(--gold)] font-bold hover:underline">صفحہ کھولیں <i class="fa-solid fa-arrow-left"></i></a></div>
-    <div class="card-box p-5 fade-up"><div class="flex items-center justify-between mb-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-scroll"></i></div><span class="madhab-tag">Hadith</span></div><a href="hadith-portal.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m2_title">Hadith Sciences Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m2_desc">Complete collection of Sahih Al-Sittah, authentication, and chain research.</p><a href="hadith-portal.html" class="text-xs text-[var(--gold)] font-bold hover:underline">صفحہ کھولیں <i class="fa-solid fa-arrow-left"></i></a></div>
-    <div class="card-box p-5 fade-up border-emerald-500/30"><div class="flex items-center justify-between mb-3"><div class="text-[var(--emerald)] text-3xl"><i class="fa-solid fa-hands-praying"></i></div><span class="madhab-tag">4 Imams</span></div><a href="salah-purification.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m3_title">Salah &amp; Purification Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m3_desc">Wudu, Ghusl, timings, sunnah methods, and complete rulings per the 4 Imams.</p><a href="salah-purification.html" class="text-xs text-[var(--gold)] font-bold hover:underline">صفحہ کھولیں <i class="fa-solid fa-arrow-left"></i></a></div>
-    <div class="card-box p-5 fade-up border-emerald-500/30"><div class="flex items-center justify-between mb-3"><div class="text-[var(--emerald)] text-3xl"><i class="fa-solid fa-moon"></i></div><span class="madhab-tag">4 Imams</span></div><a href="fasting-itikaf.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m4_title">Fasting &amp; Itikaf Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m4_desc">Fidya, Qada, Kaffarah, Suhoor/Iftar rules, and a complete Itikaf guide.</p><a href="fasting-itikaf.html" class="text-xs text-[var(--gold)] font-bold hover:underline">صفحہ کھولیں <i class="fa-solid fa-arrow-left"></i></a></div>
-    <div class="card-box p-5 fade-up"><div class="flex items-center justify-between mb-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-kaaba"></i></div><span class="madhab-tag">Manasik</span></div><a href="hajj-umrah.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m5_title">Hajj &amp; Umrah Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m5_desc">Ihram, Tawaf, Wuqoof-e-Arafat, Ziyarah, and a full step-by-step guide.</p><a href="hajj-umrah.html" class="text-xs text-[var(--gold)] font-bold hover:underline">صفحہ کھولیں <i class="fa-solid fa-arrow-left"></i></a></div>
-    <div class="card-box p-5 fade-up"><div class="flex items-center justify-between mb-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-graduation-cap"></i></div><span class="madhab-tag">Academic</span></div><a href="dars-nizami.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m6_title">Dars-e-Nizami Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m6_desc">Grammar, Logic, Rhetoric, Usul al-Fiqh, and the traditional syllabus.</p><a href="dars-nizami.html" class="text-xs text-[var(--gold)] font-bold hover:underline">صفحہ کھولیں <i class="fa-solid fa-arrow-left"></i></a></div>
+    <div class="card-box p-5 fade-up"><div class="flex items-center justify-between mb-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-book-open"></i></div><span class="madhab-tag">Quran</span></div><a href="quran-tafseer.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m1_title">Quran &amp; Tafseer Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m1_desc">Authentic Tafseer, Tajweed rules, translations, and contextual exegesis.</p><a href="quran-tafseer.html" class="text-xs text-[var(--gold)] font-bold hover:underline"><span data-i18n="x_open_page">Open page</span> <i class="fa-solid fa-arrow-left"></i></a></div>
+    <div class="card-box p-5 fade-up"><div class="flex items-center justify-between mb-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-scroll"></i></div><span class="madhab-tag">Hadith</span></div><a href="hadith-portal.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m2_title">Hadith Sciences Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m2_desc">Complete collection of Sahih Al-Sittah, authentication, and chain research.</p><a href="hadith-portal.html" class="text-xs text-[var(--gold)] font-bold hover:underline"><span data-i18n="x_open_page">Open page</span> <i class="fa-solid fa-arrow-left"></i></a></div>
+    <div class="card-box p-5 fade-up border-emerald-500/30"><div class="flex items-center justify-between mb-3"><div class="text-[var(--emerald)] text-3xl"><i class="fa-solid fa-hands-praying"></i></div><span class="madhab-tag">4 Imams</span></div><a href="salah-purification.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m3_title">Salah &amp; Purification Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m3_desc">Wudu, Ghusl, timings, sunnah methods, and complete rulings per the 4 Imams.</p><a href="salah-purification.html" class="text-xs text-[var(--gold)] font-bold hover:underline"><span data-i18n="x_open_page">Open page</span> <i class="fa-solid fa-arrow-left"></i></a></div>
+    <div class="card-box p-5 fade-up border-emerald-500/30"><div class="flex items-center justify-between mb-3"><div class="text-[var(--emerald)] text-3xl"><i class="fa-solid fa-moon"></i></div><span class="madhab-tag">4 Imams</span></div><a href="fasting-itikaf.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m4_title">Fasting &amp; Itikaf Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m4_desc">Fidya, Qada, Kaffarah, Suhoor/Iftar rules, and a complete Itikaf guide.</p><a href="fasting-itikaf.html" class="text-xs text-[var(--gold)] font-bold hover:underline"><span data-i18n="x_open_page">Open page</span> <i class="fa-solid fa-arrow-left"></i></a></div>
+    <div class="card-box p-5 fade-up"><div class="flex items-center justify-between mb-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-kaaba"></i></div><span class="madhab-tag">Manasik</span></div><a href="hajj-umrah.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m5_title">Hajj &amp; Umrah Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m5_desc">Ihram, Tawaf, Wuqoof-e-Arafat, Ziyarah, and a full step-by-step guide.</p><a href="hajj-umrah.html" class="text-xs text-[var(--gold)] font-bold hover:underline"><span data-i18n="x_open_page">Open page</span> <i class="fa-solid fa-arrow-left"></i></a></div>
+    <div class="card-box p-5 fade-up"><div class="flex items-center justify-between mb-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-graduation-cap"></i></div><span class="madhab-tag">Academic</span></div><a href="dars-nizami.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m6_title">Dars-e-Nizami Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m6_desc">Grammar, Logic, Rhetoric, Usul al-Fiqh, and the traditional syllabus.</p><a href="dars-nizami.html" class="text-xs text-[var(--gold)] font-bold hover:underline"><span data-i18n="x_open_page">Open page</span> <i class="fa-solid fa-arrow-left"></i></a></div>
   </div>
 </section>
 
@@ -285,7 +281,7 @@
   <div class="grid md:grid-cols-2 gap-8">
 
     <!-- ZAKAT CALCULATOR (real Nisab-based logic) -->
-    <div class="card-box p-6 fade-up border-2 border-[var(--gold)]/40 relative">
+    <div id="zakat-card" class="card-box p-6 fade-up border-2 border-[var(--gold)]/40 relative">
       <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
         <div class="flex items-center gap-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-calculator"></i></div>
           <div><h3 class="font-bold text-lg text-white" data-i18n="zakat_title">Zakat &amp; Nisab Calculator</h3><p class="text-[10px] text-[var(--emerald)]" data-i18n="zakat_sub">Nisab per the 4 Schools of Fiqh</p></div>
@@ -317,56 +313,56 @@
     </div>
 
     <!-- MIRATH / INHERITANCE CALCULATOR (comprehensive Fara'idh engine — validated against 8 classical test cases) -->
-    <div class="card-box p-6 fade-up border-2 border-[var(--gold)]/40 relative sm:col-span-2">
+    <div id="mirath-card" class="card-box p-6 fade-up border-2 border-[var(--gold)]/40 relative sm:col-span-2">
       <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
         <div class="flex items-center gap-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-scale-balanced"></i></div>
-          <div><h3 class="font-bold text-lg text-white">میراث و شرعی حصص کیلکولیٹر</h3><p class="text-[10px] text-[var(--emerald)]">فقہ حنفی — ذوی الفروض، عصبات، حجب، عوْل اور رّد کے مکمل ضوابط کے مطابق</p></div>
+          <div><h3 class="font-bold text-lg text-white" data-i18n="mr_title">Inheritance (Mirath) &amp; Shari Shares Calculator</h3><p class="text-[10px] text-[var(--emerald)]" data-i18n="mr_sub">Hanafi fiqh — full rules of Dhawil-Furud, Asabat, Hajb, 'Awl and Radd</p></div>
         </div>
       </div>
 
       <div class="bg-[var(--navy-soft)] p-4 rounded-xl border border-white/10 space-y-4">
-        <div><label class="block text-[10px] text-[var(--gold)] mb-1">خالص ترکہ کی مالیت (تجہیز و تکفین، قرض اور وصیت کے بعد)</label>
+        <div><label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="mr_estate">Net estate value (after funeral costs, debts and bequest)</label>
           <input type="number" id="mrEstate" placeholder="0" class="w-full bg-[var(--navy-card)] text-xs text-white p-2.5 rounded border border-white/20 outline-none focus:border-[var(--gold)]"></div>
 
         <div id="mrHeirGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
 
         <button onclick="calculateMirathAdvanced()" class="w-full bg-gradient-to-r from-[var(--gold)] to-[#b89328] text-[#0F172A] font-bold text-xs py-2.5 rounded hover:opacity-90 transition">
-          <i class="fa-solid fa-diagram-project"></i> نتیجہ نکالیں
+          <i class="fa-solid fa-diagram-project"></i> <span data-i18n="mr_btn">Calculate result</span>
         </button>
         <div id="mrResult" class="hidden text-xs text-[var(--emerald)] bg-[var(--navy-card)] border border-[var(--emerald)] rounded p-3 leading-loose"></div>
-        <p class="text-[9px] text-[var(--ink-dim)] opacity-70 leading-relaxed">یہ کیلکولیٹر ذوی الفروض، عصبات (بشمول عصبہ مع الغیر)، حجبِ حرمان، عوْل اور رّد (زوجین کے استثناء کے ساتھ) کے مکمل قواعد پر مبنی ہے۔ عصباتِ بعیدہ (چچا، ان کی اولاد) فی الحال شامل نہیں — ایسی صورت میں مستند عالم سے رجوع کریں۔</p>
+        <p class="text-[9px] text-[var(--ink-dim)] opacity-70 leading-relaxed" data-i18n="mr_note">This calculator follows the complete rules of Dhawil-Furud, Asabat, Hajb, \'Awl and Radd. Distant agnates are not included yet — consult a qualified scholar.</p>
       </div>
     </div>
 
       <!-- LIVE CURRENCY CONVERTER -->
-      <div class="card-box p-6 fade-up border-2 border-[var(--gold)]/40 relative sm:col-span-2">
+      <div id="currency-card" class="card-box p-6 fade-up border-2 border-[var(--gold)]/40 relative sm:col-span-2">
         <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
           <div class="flex items-center gap-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-money-bill-transfer"></i></div>
-            <div><h3 class="font-bold text-lg text-white">لائیو کرنسی کنورٹر</h3><p class="text-[10px] text-[var(--emerald)]">روزانہ اپڈیٹ شدہ شرح تبادلہ</p></div>
+            <div><h3 class="font-bold text-lg text-white" data-i18n="x_cur_title">Live Currency Converter</h3><p class="text-[10px] text-[var(--emerald)]" data-i18n="x_cur_sub">Exchange rates updated daily</p></div>
           </div>
         </div>
         <div class="bg-[var(--navy-soft)] p-4 rounded-xl border border-white/10">
           <div class="grid sm:grid-cols-5 gap-2 items-end">
             <div class="sm:col-span-2">
-              <label class="block text-[10px] text-[var(--gold)] mb-1">رقم</label>
+              <label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="x_cur_amount">Amount</label>
               <input type="number" id="curAmount" value="1" oninput="convertCurrency()" class="w-full bg-[var(--navy-card)] text-xs text-white p-2.5 rounded border border-white/20 outline-none focus:border-[var(--gold)]">
             </div>
             <div>
-              <label class="block text-[10px] text-[var(--gold)] mb-1">از</label>
+              <label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="x_cur_from">From</label>
               <select id="curFrom" onchange="convertCurrency()" class="w-full lang-pill text-xs rounded-lg py-2.5 px-2 outline-none font-bold"></select>
             </div>
             <div class="text-center pb-2.5">
               <button onclick="swapCurrency()" class="w-8 h-8 rounded-full lang-pill hover:border-[var(--gold)]"><i class="fa-solid fa-arrows-left-right text-xs"></i></button>
             </div>
             <div>
-              <label class="block text-[10px] text-[var(--gold)] mb-1">تک</label>
+              <label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="x_cur_to">To</label>
               <select id="curTo" onchange="convertCurrency()" class="w-full lang-pill text-xs rounded-lg py-2.5 px-2 outline-none font-bold"></select>
             </div>
           </div>
           <div id="curResult" class="mt-4 text-center p-3 bg-[var(--navy-card)] border border-[var(--gold)]/40 rounded-lg">
             <span class="text-lg font-bold gold-text" id="curResultText">—</span>
           </div>
-          <p class="text-[9px] text-[var(--ink-dim)] opacity-70 mt-2 text-center" id="curUpdatedNote">شرحیں لوڈ ہو رہی ہیں...</p>
+          <p class="text-[9px] text-[var(--ink-dim)] opacity-70 mt-2 text-center" id="curUpdatedNote" data-i18n="x_cur_loading">Loading rates...</p>
         </div>
       </div>
     </div>
@@ -455,6 +451,8 @@
 
 <!-- ===== JS MODULES (order matters: core.js must stay last) ===== -->
 <script src="assets/js/lang.js"></script>
+<script src="assets/js/lang-mirath.js"></script>
+<script src="assets/js/lang-ui.js"></script>
 <script src="assets/js/calculators.js"></script>
 <script src="assets/js/search.js"></script>
 <script src="assets/js/ai.js"></script>
@@ -462,6 +460,7 @@
 <script src="assets/js/media-player.js"></script>
 <script src="assets/js/quran-audio.js"></script>
 <script src="assets/js/recorder.js"></script>
+<script src="assets/js/nav.js"></script>
 <script src="assets/js/core.js"></script>
 </body>
 </html>

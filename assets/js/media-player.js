@@ -20,7 +20,7 @@ function loadMediaLink(){
   const input = document.getElementById('mediaUrlInput');
   const url = input.value.trim();
   const box = document.getElementById('mediaPlayerEmbed');
-  if(!url){ box.innerHTML = '<span class="text-[9px] text-[var(--ink-dim)]">یوٹیوب یا آڈیو/ویڈیو لنک پیسٹ کریں</span>'; return; }
+  if(!url){ box.innerHTML = '<span class="text-[9px] text-[var(--ink-dim)]">'+T('x_media_hint')+'</span>'; return; }
 
   const ytId = extractYouTubeId(url);
   if(ytId){
@@ -30,7 +30,7 @@ function loadMediaLink(){
   }
 
   // Not YouTube — try as a direct audio/video file (the <video> tag handles both gracefully).
-  box.innerHTML = `<video controls autoplay class="w-full h-full rounded" src="${url}">آپ کا براؤزر یہ فائل چلانے کے قابل نہیں۔</video>`;
+  box.innerHTML = `<video controls autoplay class="w-full h-full rounded" src="${url}">${T('x_media_unsupported')}</video>`;
   localStorage.setItem('qasmi_last_media_link', url);
 }
 

@@ -127,8 +127,8 @@ function handlePlayButton(){
   if(playbackState === 'paused' && selectedSurah === currentSurahNum && selectedReciter === currentReciterKey){
     audioElem.play();
     playbackState = 'playing';
-    document.getElementById('recitationStatus').innerHTML = `▶️ ${T('resumed_status')} · سورة ${currentSurahNum} · آية ${currentAyahIdx+1}/${totalAyahsInSurah}`;
-    updateFloatingWidget(true, `س${currentSurahNum}:آ${currentAyahIdx+1}`);
+    document.getElementById('recitationStatus').innerHTML = `▶️ ${T('resumed_status')} · ${T('x_surah')} ${currentSurahNum} · ${T('x_ayah')} ${currentAyahIdx+1}/${totalAyahsInSurah}`;
+    updateFloatingWidget(true, `${currentSurahNum}:${currentAyahIdx+1}`);
   } else {
     playRecitation();
   }
@@ -138,10 +138,10 @@ function playAyah(surah, idx, reciterKey, ayahs){
   if(playbackState !== 'playing') return;
   currentAyahIdx = idx;
   const ayahNum = idx + 1;
-  const ayahText = ayahs[idx] || `آية ${ayahNum}`;
+  const ayahText = ayahs[idx] || `${T('x_ayah')} ${ayahNum}`;
   const status = document.getElementById('recitationStatus');
   document.getElementById('ayahArabicText').textContent = ayahText;
-  document.getElementById('ayahNumberDisplay').textContent = `سورة ${surah} · آية ${ayahNum}/${totalAyahsInSurah}`;
+  document.getElementById('ayahNumberDisplay').textContent = `${T('x_surah')} ${surah} · ${T('x_ayah')} ${ayahNum}/${totalAyahsInSurah}`;
 
   audioElem.src = ayahAudioUrl(surah, ayahNum, reciterKey);
   audioElem.load();
@@ -149,8 +149,8 @@ function playAyah(surah, idx, reciterKey, ayahs){
   audioElem.onerror = null;
 
   audioElem.play().then(() => {
-    status.innerHTML = `▶️ <span class="text-[var(--emerald)]">سورة ${surah}</span> · آية ${ayahNum}/${totalAyahsInSurah}`;
-    updateFloatingWidget(true, `س${surah}:آ${ayahNum}`);
+    status.innerHTML = `▶️ <span class="text-[var(--emerald)]">${T('x_surah')} ${surah}</span> · ${T('x_ayah')} ${ayahNum}/${totalAyahsInSurah}`;
+    updateFloatingWidget(true, `${surah}:${ayahNum}`);
 
     audioElem.onended = () => {
       if(playbackState !== 'playing') return;
@@ -181,7 +181,7 @@ function pauseRecitation(){
   if(playbackState !== 'playing') return;
   audioElem.pause();
   playbackState = 'paused';
-  document.getElementById('recitationStatus').innerHTML = `<span class="text-yellow-300">⏸️ ${T('paused_status')} · آية ${currentAyahIdx+1}/${totalAyahsInSurah}</span>`;
+  document.getElementById('recitationStatus').innerHTML = `<span class="text-yellow-300">⏸️ ${T('paused_status')} · ${T('x_ayah')} ${currentAyahIdx+1}/${totalAyahsInSurah}</span>`;
   updateFloatingWidget(false, T('paused_status'));
 }
 

@@ -74,3 +74,14 @@ const obs = new IntersectionObserver((entries)=>{
   entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); } });
 },{threshold:0.1});
 document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+/* ================= MOBILE: collapsible calculator cards (phones only; CSS in mobile.css) ================= */
+document.addEventListener('DOMContentLoaded', () => {
+  try{
+    document.querySelectorAll('#calculators .card-box').forEach(card => {
+      card.classList.add('m-collapsed');                       // starts closed (only has effect on phones)
+      const head = card.firstElementChild;
+      if(head) head.addEventListener('click', () => card.classList.toggle('m-collapsed'));
+    });
+  }catch(e){ console.error('Mobile accordion init failed:', e); }
+});
