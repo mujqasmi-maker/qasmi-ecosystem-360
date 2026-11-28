@@ -168,11 +168,11 @@ function updateHijriGregorian(date){
   document.getElementById('valHijri').textContent = `${p.day} ${names[p.month-1]} ${p.year} ${HIJRI_SUFFIX[uiLang] || HIJRI_SUFFIX.en}`;
 }
 
-/* Phones show ONE date cell: Hijri and Gregorian swap every 2 seconds (CSS in mobile.css). */
+/* Phones show ONE date cell: Hijri and Gregorian swap every 5 seconds (CSS in mobile.css). */
 setInterval(() => {
   const t = document.querySelector('.date-track');
   if(t) t.setAttribute('data-phase', t.getAttribute('data-phase') === 'g' ? 'h' : 'g');
-}, 2000);
+}, 5000);
 
 
 /* ================= LIVE CLOCK ================= */
