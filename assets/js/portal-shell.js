@@ -26,7 +26,7 @@ document.documentElement.id = 'htmlRoot';
     </a>
     <nav id="mainNav" aria-label="Main menu"></nav>
     <div class="flex items-center gap-2 shrink-0">
-      <button type="button" id="navToggle" class="lang-pill font-bold text-[var(--gold)]" aria-label="Menu">☰</button>
+      <button type="button" id="navToggle" class="lang-pill font-bold text-[var(--gold)]" aria-label="Menu"><span class="nav-burger">☰</span> <span data-i18n="x_n_menu">Menu</span></button>
       <div class="flex items-center lang-pill rounded-full px-2 py-1">
         <button onclick="resizeFont(1)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)]">A+</button>
         <button onclick="resizeFont(0)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)] border-x border-white/10 px-1">A</button>

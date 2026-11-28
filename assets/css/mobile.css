@@ -18,17 +18,17 @@
 .devotional-strip .islamic-card-box{ min-width:0 !important; flex:1 1 100% !important; padding:.15rem .5rem !important; }
 .devotional-strip .islamic-card-box p{ font-size:clamp(.8rem,3.6vw,1rem) !important; line-height:1.5 !important; }
 
+/* --- date cell: ONE cell on phones, Hijri <-> Gregorian swap every 2 s (JS flips data-phase) --- */
+.date-track .date-div{ display:none !important; }
+.date-track[data-phase="h"] #rightTrackGregorian{ display:none !important; }
+.date-track[data-phase="g"] .hijri-cell{ display:none !important; }
+.date-track .hijri-cell, .date-track #rightTrackGregorian{ font-size:.8rem !important; animation:dateFade .5s ease; justify-content:center; width:100%; }
+@keyframes dateFade{ from{opacity:0; transform:translateY(3px);} to{opacity:1; transform:none;} }
+
 /* --- clock + hijri bar --- */
 .circuit-bar-container{ padding:.4rem .5rem !important; }
 .circuit-bar-container .circuit-track{ height:2rem !important; }
 .center-clock-ring{ transform:scale(.7); margin:-.6rem 0 !important; }
-
-/* --- header --- */
-header.sticky{ padding:.3rem .5rem !important; }
-.header-nav-pill{ padding:.3rem .6rem !important; gap:.4rem !important; flex-wrap:nowrap !important; }
-.header-nav-pill .header-logo-container{ transform:scale(.7); margin:-.4rem -.3rem -.4rem -.5rem; }
-.header-nav-pill p, .header-nav-pill span.text-\[9px\]{ display:none; }
-.header-nav-pill select, .header-nav-pill button{ padding-top:.15rem !important; padding-bottom:.15rem !important; font-size:.7rem !important; }
 
 /* --- sections: tighter vertical rhythm --- */
 body > section{ padding:var(--m-pad) var(--m-pad) !important; }
@@ -94,8 +94,3 @@ h1.gold-text{ font-size:1.25rem !important; margin-bottom:.25rem !important; }
 #founder-section .card-box > div{ gap:.6rem !important; }
 footer{ padding:.6rem !important; }
 
-/* --- header must never overflow the screen --- */
-.header-nav-pill > div{ min-width:0 !important; flex-shrink:1 !important; gap:.3rem !important; }
-.header-nav-pill > div:first-child{ flex:1 1 auto !important; overflow:hidden; }
-.header-nav-pill [class*="font-display"], .header-nav-pill h1, .header-nav-pill .gold-text{ font-size:.7rem !important; white-space:nowrap; }
-#langSelect{ max-width:4.8rem !important; padding-left:.3rem !important; padding-right:.3rem !important; }

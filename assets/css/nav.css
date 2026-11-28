@@ -33,16 +33,23 @@
 #mobileNav .nav-drop{ position:static; min-width:0; margin:0 0 .2rem; padding:.1rem .4rem .3rem; border:0; box-shadow:none; background:rgba(255,255,255,.03); }
 #mobileNav .nav-sub{ padding:.4rem .6rem; font-size:.8rem; }
 
-/* portal header on phones: keep it on one slim row */
+
+/* menu button: always a clear labelled button "☰ Menu" (shown below 1024px) */
+#navToggle{ width:auto !important; height:2.1rem; padding:0 .9rem; display:inline-flex; align-items:center; justify-content:center; gap:.4rem;
+  font-size:.85rem; font-weight:700; border-radius:.7rem; background:rgba(212,175,55,.15) !important; border:1px solid var(--gold) !important; color:var(--gold-bright) !important; }
+#navToggle .nav-burger{ font-size:1.1rem; line-height:1; }
+
+/* PHONES (index + all portals): title box on top, a second row below it with Menu / A+ A A- / Language */
 @media (max-width:640px){
-  #siteHeader{ padding:.3rem .5rem !important; }
-  #siteHeader .header-nav-pill{ padding:.3rem .6rem !important; gap:.4rem !important; flex-wrap:nowrap !important; }
-  #siteHeader .header-nav-pill > a{ min-width:0; flex:1 1 auto; }
-  #siteHeader .header-nav-pill > a{ overflow:hidden; }
-  #siteHeader .header-nav-pill > a div{ min-width:0; }
-  #siteHeader .header-nav-pill > a span{ font-size:.7rem !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  #siteHeader .header-nav-pill > a span[data-i18n]{ display:none; }
-  #siteHeader .header-nav-pill > a img{ width:1.6rem; height:1.6rem; }
-  #siteHeader select, #siteHeader button{ font-size:.7rem !important; }
-  #siteHeader #langSelect{ max-width:4.8rem !important; padding-left:.3rem !important; padding-right:.3rem !important; }
+  header.sticky, #siteHeader{ padding:.3rem .5rem !important; }
+  header .header-nav-pill{ display:flex !important; flex-wrap:wrap !important; gap:.4rem !important; padding:.45rem .6rem !important; border-radius:1.1rem !important; }
+  header .header-nav-pill > :first-child{ flex:1 1 100% !important; min-width:0; overflow:hidden; }
+  header .header-nav-pill > div:last-child{ flex:1 1 100% !important; display:flex !important; align-items:center; gap:.4rem !important; padding-top:.4rem; border-top:1px solid rgba(255,255,255,.12); }
+  header #navToggle{ flex:1 1 auto; }
+  header .header-nav-pill > div:last-child > div.lang-pill{ flex:0 0 auto; padding:.1rem .3rem !important; }
+  header .header-nav-pill > div:last-child button:not(#navToggle){ width:1.5rem !important; height:1.5rem !important; font-size:.7rem !important; }
+  header #langSelect{ flex:0 0 6.3rem !important; width:6.3rem !important; max-width:6.3rem !important; font-size:.7rem !important; padding-top:.35rem !important; padding-bottom:.35rem !important; text-overflow:ellipsis; }
+  header .header-logo-container{ transform:scale(.75); margin:-.35rem -.2rem -.35rem -.35rem; }
+  header .header-nav-pill > a img{ width:1.8rem; height:1.8rem; }
+  header .header-nav-pill > a span, header .header-nav-pill > div:first-child span{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 }

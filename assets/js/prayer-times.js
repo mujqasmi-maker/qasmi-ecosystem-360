@@ -121,22 +121,58 @@ function useMyLocation(){
    Hijri locale matching the CURRENT interface language instead of always
    English, so the date reads in Urdu/Arabic/etc. script when that language
    is selected. */
-const HIJRI_LOCALE_SUPPORTED = ['ur','ar','en','fa','ps','tr','id','bn','hi'];
-function updateHijriGregorian(date){
-  const uiLang = document.getElementById('htmlRoot').lang || 'en';
-  const hijriLocale = HIJRI_LOCALE_SUPPORTED.includes(uiLang) ? uiLang : 'en';
-  try{
-    const hijriFmt = new Intl.DateTimeFormat(hijriLocale + '-u-ca-islamic-umalqura', { day:'numeric', month:'long', year:'numeric' });
-    document.getElementById('valHijri').textContent = hijriFmt.format(date);
-  }catch(e){
-    try{
-      const fallback = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day:'numeric', month:'long', year:'numeric' });
-      document.getElementById('valHijri').textContent = fallback.format(date);
-    }catch(e2){
-      document.getElementById('valHijri').textContent = '—';
-    }
-  }
+/* Hijri date — works on EVERY phone/browser.
+   Some Android browsers cannot name Islamic months (they printed "June 18, 1448 BC"),
+   so we only take the NUMBERS from Intl (or compute them ourselves) and use our own month names. */
+const HIJRI_MONTHS = {
+  en:["Muharram","Safar","Rabi' al-Awwal","Rabi' al-Thani","Jumada al-Awwal","Jumada al-Thani","Rajab","Sha'ban","Ramadan","Shawwal","Dhu al-Qa'dah","Dhu al-Hijjah"],
+  ur:["محرم الحرام","صفر المظفر","ربیع الاول","ربیع الثانی","جمادی الاول","جمادی الثانی","رجب المرجب","شعبان المعظم","رمضان المبارک","شوال المکرم","ذوالقعدہ","ذوالحجہ"],
+  ar:["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"],
+  fa:["محرم","صفر","ربیع‌الاول","ربیع‌الثانی","جمادی‌الاول","جمادی‌الثانی","رجب","شعبان","رمضان","شوال","ذی‌القعده","ذی‌الحجه"],
+  ps:["محرم","صفر","ربيع الاول","ربيع الثاني","جمادي الاول","جمادي الثاني","رجب","شعبان","رمضان","شوال","ذیقعده","ذیحجه"],
+  tr:["Muharrem","Safer","Rebiülevvel","Rebiülahir","Cemaziyelevvel","Cemaziyelahir","Recep","Şaban","Ramazan","Şevval","Zilkade","Zilhicce"],
+  id:["Muharram","Safar","Rabiul Awal","Rabiul Akhir","Jumadil Awal","Jumadil Akhir","Rajab","Syakban","Ramadan","Syawal","Zulkaidah","Zulhijah"],
+  bn:["মুহাররম","সফর","রবিউল আউয়াল","রবিউস সানি","জমাদিউল আউয়াল","জমাদিউস সানি","রজব","শাবান","রমজান","শাওয়াল","জিলকদ","জিলহজ"],
+  hi:["मुहर्रम","सफ़र","रबीउल अव्वल","रबीउस सानी","जमादिउल अव्वल","जमादिउस सानी","रजब","शाबान","रमज़ान","शव्वाल","ज़ील क़ादा","ज़िलहिज्जा"],
+  fr:["Mouharram","Safar","Rabi' al-awwal","Rabi' ath-thani","Joumada al-oula","Joumada ath-thania","Rajab","Chaabane","Ramadan","Chawwal","Dhou al-qi'da","Dhou al-hijja"]
+};
+HIJRI_MONTHS.pa = HIJRI_MONTHS.ur;
+const HIJRI_SUFFIX = { en:"AH", ur:"ہجری", pa:"ہجری", ar:"هـ", fa:"هجری", ps:"هجري", tr:"H.", id:"H", bn:"হিজরি", hi:"हिजरी", fr:"H" };
+
+// Fallback: tabular Islamic calendar (can differ from Umm al-Qura by at most a day)
+function hijriArithmetic(date){
+  const jd = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000) + 2440588;
+  let l = jd - 1948440 + 10632;
+  const n = Math.floor((l - 1) / 10631);
+  l = l - 10631 * n + 354;
+  const j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719)) + (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
+  l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+  const m = Math.floor((24 * l) / 709);
+  return { day: l - Math.floor((709 * m) / 24), month: m, year: 30 * n + j - 30 };
 }
+function hijriParts(date){
+  try{
+    const f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day:'numeric', month:'numeric', year:'numeric' });
+    if(f.resolvedOptions().calendar === 'islamic-umalqura'){
+      const o = {};
+      f.formatToParts(date).forEach(p => { if(p.type==='day'||p.type==='month'||p.type==='year') o[p.type] = parseInt(p.value, 10); });
+      if(o.day>=1 && o.day<=30 && o.month>=1 && o.month<=12 && o.year>=1300 && o.year<=1700) return o;
+    }
+  }catch(e){}
+  return hijriArithmetic(date);
+}
+function updateHijriGregorian(date){
+  const uiLang = (document.getElementById('htmlRoot').lang) || 'en';
+  const names = HIJRI_MONTHS[uiLang] || HIJRI_MONTHS.en;
+  const p = hijriParts(date || new Date());
+  document.getElementById('valHijri').textContent = `${p.day} ${names[p.month-1]} ${p.year} ${HIJRI_SUFFIX[uiLang] || HIJRI_SUFFIX.en}`;
+}
+
+/* Phones show ONE date cell: Hijri and Gregorian swap every 2 seconds (CSS in mobile.css). */
+setInterval(() => {
+  const t = document.querySelector('.date-track');
+  if(t) t.setAttribute('data-phase', t.getAttribute('data-phase') === 'g' ? 'h' : 'g');
+}, 2000);
 
 
 /* ================= LIVE CLOCK ================= */
@@ -148,5 +184,5 @@ setInterval(() => {
   document.getElementById('liveClockDisplay').textContent = `${h}:${m}:${s}`;
   const offset = -now.getTimezoneOffset()/60;
   document.getElementById('liveTimeZoneDisplay').textContent = `GMT${offset>=0?'+':''}${offset}`;
-  document.getElementById('rightTrackGregorian').textContent = now.toLocaleDateString(document.getElementById('htmlRoot').lang || 'en', {weekday:'short', day:'numeric', month:'short'});
+  document.getElementById('rightTrackGregorian').textContent = now.toLocaleDateString(document.getElementById('htmlRoot').lang || 'en', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
 }, 1000);
