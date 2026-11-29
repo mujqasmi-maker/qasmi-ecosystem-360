@@ -84,4 +84,5 @@ function setLanguage(lang){
   // Re-render the Hijri date in the new language immediately (was only ever English before).
   try{ updateHijriGregorian(new Date()); }catch(e){}
   try{ if(typeof convertCurrency==='function') convertCurrency(); }catch(e){}   // refresh currency note text
+  try{ if(typeof maOnLang==='function') maOnLang(); }catch(e){}                  // Mirath in-kind mode: unit names
 }

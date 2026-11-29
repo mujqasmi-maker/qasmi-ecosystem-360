@@ -1,7 +1,7 @@
 /* ============================================================
    assets/js/calculators.js
    Zakat + Mirath (inheritance) engine + Currency converter
-   Depends on: lang.js (T), lang-mirath.js (mrLabel)
+   Depends on: lang.js (T), lang-mirath.js (mrLabel). In-kind mode lives in mirath-assets.js
    (Edit only this file to fix/change this feature.)
    ============================================================ */
 /* ================= ZAKAT CALCULATOR (real Nisab-based logic) ================= */
@@ -234,7 +234,8 @@ function calculateMirathAdvanced(){
   const resultDiv = document.getElementById('mrResult');
   resultDiv.classList.remove('hidden');
 
-  if(estate <= 0){ resultDiv.innerHTML = T('mr_e_estate'); return; }
+  const assetsMode = (typeof MA !== 'undefined' && MA.mode === 'assets');   // see mirath-assets.js
+  if(!assetsMode && estate <= 0){ resultDiv.innerHTML = T('mr_e_estate'); return; }
 
   const input = {};
   MR_HEIRS.forEach(h => {
@@ -250,6 +251,8 @@ function calculateMirathAdvanced(){
 
   const shares = calcMirathEngine(input);
   if(shares.length === 0){ resultDiv.innerHTML = T('mr_e_none'); return; }
+
+  if(assetsMode){ resultDiv.innerHTML = maRender(shares, input); return; }   // in-kind result (mirath-assets.js)
 
   resultDiv.innerHTML = shares.map(([key, frac]) => {
     const label = mrLabel(key);

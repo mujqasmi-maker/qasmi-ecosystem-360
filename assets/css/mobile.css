@@ -18,7 +18,7 @@
 .devotional-strip .islamic-card-box{ min-width:0 !important; flex:1 1 100% !important; padding:.15rem .5rem !important; }
 .devotional-strip .islamic-card-box p{ font-size:clamp(.8rem,3.6vw,1rem) !important; line-height:1.5 !important; }
 
-/* --- date cell: ONE cell on phones, Hijri <-> Gregorian swap every 2 s (JS flips data-phase) --- */
+/* --- date cell: ONE cell on phones, Hijri <-> Gregorian swap every 5 s (JS flips data-phase) --- */
 .date-track .date-div{ display:none !important; }
 .date-track[data-phase="h"] #rightTrackGregorian{ display:none !important; }
 .date-track[data-phase="g"] .hijri-cell{ display:none !important; }
@@ -94,3 +94,8 @@ h1.gold-text{ font-size:1.25rem !important; margin-bottom:.25rem !important; }
 #founder-section .card-box > div{ gap:.6rem !important; }
 footer{ padding:.6rem !important; }
 
+
+/* --- Mirath heir boxes: long names wrap, +/- buttons never get clipped --- */
+#mrHeirGrid > *{ gap:.25rem !important; }
+#mrHeirGrid > * > span, #mrHeirGrid > * > label{ min-width:0; overflow-wrap:anywhere; flex:1 1 auto; }
+#mrHeirGrid > * > div{ flex:0 0 auto; }
