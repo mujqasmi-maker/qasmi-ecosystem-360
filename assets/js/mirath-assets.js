@@ -30,6 +30,11 @@ const MA_UNITS = [
   { id:'katha',   fam:'area', f:720,        n:{en:'Katha',   ur:'کٹھا',     bn:'কাঠা',     hi:'कट्ठा'},       reg:['bd','in'], approx:true },
   { id:'chhatak', fam:'area', f:45,         n:{en:'Chhatak', ur:'چھٹاک',    bn:'ছটাক',     hi:'छटाक'},        reg:['bd'], approx:true },
   { id:'bigha',   fam:'area', f:14400,      n:{en:'Bigha',   ur:'بیگھا',    bn:'বিঘা',     hi:'बीघा'},        reg:['bd','in'], approx:true },
+  { id:'kani',    fam:'area', f:17280,      n:{en:'Kani (Chattogram/Noakhali/Sylhet)', ur:'کانی', bn:'কানি', hi:'कानी'}, reg:['bd'], approx:true },
+  { id:'gonda',   fam:'area', f:864,        n:{en:'Gonda (1/20 kani)', ur:'گنڈہ', bn:'গণ্ডা', hi:'गंडा'}, reg:['bd'], approx:true },
+  { id:'kora',    fam:'area', f:216,        n:{en:'Kora (1/4 gonda)', ur:'کوڑا', bn:'কড়া', hi:'कौड़ा'}, reg:['bd'], approx:true },
+  { id:'kranti',  fam:'area', f:72,         n:{en:'Kranti (1/3 kora)', ur:'کرانتی', bn:'ক্রান্তি', hi:'क्रांति'}, reg:['bd'], approx:true },
+  { id:'til',     fam:'area', f:3.6,        n:{en:'Til (1/20 kranti)', ur:'تل', bn:'তিল', hi:'तिल'}, reg:['bd'], approx:true },
   { id:'gunta',   fam:'area', f:1089,       n:{en:'Gunta',   ur:'گنٹھا',    bn:'গুন্ঠা',    hi:'गुंठा'},       reg:['in'] },
   { id:'marla',   fam:'area', f:272.25,     n:{en:'Marla',   ur:'مرلہ',     bn:'মারলা',    hi:'मरला'},        reg:['pk','in'] },
   { id:'kanal',   fam:'area', f:5445,       n:{en:'Kanal',   ur:'کنال',     bn:'কানাল',    hi:'कनाल'},        reg:['pk','in'] },
@@ -69,7 +74,7 @@ const MA_REGIONS = ['gen','bd','pk','in'];
 /* Land breakdown presets per region (largest unit first). First one is the default. */
 const MA_AREA_CHAINS = {
   gen:[['acre','sqft'], ['hectare','sqm']],
-  bd: [['bigha','katha','chhatak','sqft'], ['katha','chhatak','sqft'], ['shatak','sqft'], ['acre','shatak']],
+  bd: [['bigha','katha','chhatak','sqft'], ['kani','gonda','kora','kranti','til'], ['kani','gonda','sqft'], ['katha','chhatak','sqft'], ['shatak','sqft'], ['acre','shatak']],
   pk: [['kanal','marla','sqft'], ['acre','kanal','marla'], ['murabba','acre','kanal']],
   in: [['bigha','katha','sqft'], ['acre','gunta','sqft'], ['acre','shatak'], ['kanal','marla']]
 };

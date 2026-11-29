@@ -121,7 +121,9 @@ function calcMirathEngine(input){
   let effPSisters  = siblingsExcluded ? 0 : pSisters;
   let effMSiblings = siblingsExcluded ? 0 : mSiblings;
 
+  const daughterLineEarly = (daughters>0) || (sDaughters>0 && sSons===0 && !hasChildren) || (daughters===1 && sDaughters>0);
   if(effFBrothers > 0){ effPBrothers = 0; effPSisters = 0; }
+  else if(daughterLineEarly && effFSisters > 0){ effPBrothers = 0; effPSisters = 0; }   // full sister as Asaba ma'a al-Ghayr outranks paternal siblings
   else if(effFSisters >= 2 && effPBrothers === 0){ effPSisters = 0; }
 
   const shares = [];
@@ -156,8 +158,14 @@ function calcMirathEngine(input){
     shares.push(['sdaughters_takmila', 1/6]);
   }
 
+  // Full sister(s) with no full brother and no daughter-line: fixed 1/2 (one) or 2/3 (two+).
+  // (Done here so a paternal brother can still take the remainder after them.)
+  if(!daughterLineEarly && effFBrothers===0 && effFSisters>0){
+    shares.push(['fsisters_fixed', effFSisters===1 ? 1/2 : 2/3]);
+  }
+
   let totalFixedSoFar = shares.reduce((a,[,f])=>a+f, 0);
-  let remaining = 1 - totalFixedSoFar;
+  let remaining = Math.max(0, 1 - totalFixedSoFar);   // never negative ('Awl case)
 
   const daughterLinePresent = (daughters>0) || (sDaughters>0 && sSons===0 && !hasChildren) || (daughters===1 && sDaughters>0);
   const asabaShares = [];
@@ -173,9 +181,9 @@ function calcMirathEngine(input){
     asabaShares.push(['ssons', remaining*(sSons*2/parts)]);
     if(sDaughters>0) asabaShares.push(['sdaughters_asaba', remaining*(sDaughters/parts)]);
     residueClaimed = true;
-  } else if(effFather && !hasAnyDescendant){
+  } else if(effFather){          // father: 1/6 + remainder when only female descendants, all remainder when none
     asabaShares.push(['father_residue', remaining]); residueClaimed = true;
-  } else if(effDada && !hasAnyDescendant){
+  } else if(effDada){            // grandfather: same rule as father
     asabaShares.push(['dada_residue', remaining]); residueClaimed = true;
   } else if(effFBrothers>0){
     const parts = effFBrothers*2 + effFSisters;
@@ -191,8 +199,6 @@ function calcMirathEngine(input){
     asabaShares.push(['fsisters_maal_ghayr', remaining]); residueClaimed = true;
   } else if(daughterLinePresent && effFSisters===0 && effPSisters>0 && effPBrothers===0){
     asabaShares.push(['psisters_maal_ghayr', remaining]); residueClaimed = true;
-  } else if(!daughterLinePresent && effFSisters>0 && effFBrothers===0){
-    shares.push(['fsisters_fixed', effFSisters===1 ? 1/2 : 2/3]);
   } else if(!daughterLinePresent && effFSisters===0 && effPSisters>0 && effPBrothers===0){
     shares.push(['psisters_fixed', effPSisters===1 ? 1/2 : 2/3]);
   }
@@ -225,7 +231,7 @@ function calcMirathEngine(input){
       }
     }
   }
-  return shares;
+  return shares.filter(([,f]) => f > 1e-12);   // drop empty lines (e.g. nothing left for the father's remainder after 'Awl)
 }
 
 
@@ -252,14 +258,19 @@ function calculateMirathAdvanced(){
   const shares = calcMirathEngine(input);
   if(shares.length === 0){ resultDiv.innerHTML = T('mr_e_none'); return; }
 
-  if(assetsMode){ resultDiv.innerHTML = maRender(shares, input); return; }   // in-kind result (mirath-assets.js)
+  // If part of the estate has no heir in the selected list (e.g. only a spouse), say so clearly.
+  const restFrac = 1 - shares.reduce((a,[,f]) => a + f, 0);
+  const restNote = restFrac > 1e-6
+    ? `<div class="mt-2 text-[11px] text-amber-300 leading-relaxed"><i class="fa-solid fa-triangle-exclamation"></i> ${T('ma_rest').replace('{p}', (restFrac*100).toFixed(2))}</div>` : '';
+
+  if(assetsMode){ resultDiv.innerHTML = maRender(shares, input) + restNote; return; }   // in-kind result (mirath-assets.js)
 
   resultDiv.innerHTML = shares.map(([key, frac]) => {
     const label = mrLabel(key);
     const amount = (frac * estate).toLocaleString(undefined,{maximumFractionDigits:2});
     const pct = (frac*100).toFixed(2);
     return `${label}: <strong>${amount}</strong> <span class="text-[var(--ink-dim)]">(${pct}%)</span>`;
-  }).join('<br>');
+  }).join('<br>') + restNote;
 }
 
 document.addEventListener('DOMContentLoaded', () => {
