@@ -177,6 +177,7 @@ const MR_LABEL_MAP = {
   msiblings_fixed:['msib','sfx_fixed']
 };
 function mrLabel(key){
+  if(/^(agn|dar)_/.test(key)) return T('ma_h_' + key.slice(4));   // distant relatives (see lang-ma.js)
   const m = MR_LABEL_MAP[key];
   if(!m) return key;
   const name = T('mr_' + m[0]);

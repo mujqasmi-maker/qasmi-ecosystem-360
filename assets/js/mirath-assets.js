@@ -286,6 +286,7 @@ function maCollect(){
 }
 /* how many persons share a group line (wives -> n wives, sons -> n sons ...) */
 function maGroupCount(key, input){
+  if(/^(agn|dar)_/.test(key)) return input[key.slice(4)] || 1;
   if(key === 'wives') return input.wives || 1;
   if(key === 'sons') return input.sons || 1;
   if(key.startsWith('daughters')) return input.daughters || 1;

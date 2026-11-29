@@ -60,31 +60,48 @@ const MR_HEIRS = [
   { key:'fSisters', type:'count' },
   { key:'pBrothers', type:'count' },
   { key:'pSisters', type:'count' },
-  { key:'mSiblings', type:'count' }
+  { key:'mSiblings', type:'count' },
+  /* distant relatives (shown in a collapsible block): agnates first, then dhawil-arham */
+  { key:'fbSon', type:'count', far:true },     { key:'pbSon', type:'count', far:true },
+  { key:'fUncle', type:'count', far:true },    { key:'pUncle', type:'count', far:true },
+  { key:'fUncleSon', type:'count', far:true }, { key:'pUncleSon', type:'count', far:true },
+  { key:'dSon', type:'count', far:true },      { key:'dDaughter', type:'count', far:true },
+  { key:'nana', type:'toggle', far:true },
+  { key:'sisSon', type:'count', far:true },    { key:'sisDaughter', type:'count', far:true },
+  { key:'broDaughter', type:'count', far:true },
+  { key:'khala', type:'count', far:true },     { key:'mamu', type:'count', far:true },     { key:'phupi', type:'count', far:true }
 ];
+const MR_AGN = ['fbSon','pbSon','fUncle','pUncle','fUncleSon','pUncleSon'];   // distant agnates, strongest first
+let MR_LAST_NOTES = [];                                                        // notes raised by the last engine run
 
 const MR_KEYMAP = { sSons:'ssons', sDaughters:'sdaughters', fBrothers:'fbro', fSisters:'fsis', pBrothers:'pbro', pSisters:'psis', mSiblings:'msib' };
 function MRK(k){ return MR_KEYMAP[k] || k; }
 
+function mrHeirName(h){ return h.far ? T('ma_h_'+h.key) : T('mr_'+MRK(h.key)); }
 function buildMirathHeirGrid(){
   const grid = document.getElementById('mrHeirGrid');
   if(!grid) return;
-  grid.innerHTML = MR_HEIRS.map(h => {
+  const cell = h => {
     if(h.type === 'toggle'){
       return `<label class="flex items-center justify-between gap-2 bg-[var(--navy-card)] border border-white/15 rounded-lg px-3 py-2.5 cursor-pointer">
-        <span class="text-[var(--ink-dim)]" data-i18n="mr_${MRK(h.key)}">${T('mr_'+MRK(h.key))}</span>
+        <span class="text-[var(--ink-dim)]" ${h.far?`data-i18n="ma_h_${h.key}"`:`data-i18n="mr_${MRK(h.key)}"`}>${mrHeirName(h)}</span>
         <input type="checkbox" id="mr_${h.key}" class="accent-[var(--gold)] w-4 h-4">
       </label>`;
     }
     return `<div class="flex items-center justify-between gap-2 bg-[var(--navy-card)] border border-white/15 rounded-lg px-3 py-2">
-      <span class="text-[var(--ink-dim)]" data-i18n="mr_${MRK(h.key)}">${T('mr_'+MRK(h.key))}</span>
+      <span class="text-[var(--ink-dim)]" ${h.far?`data-i18n="ma_h_${h.key}"`:`data-i18n="mr_${MRK(h.key)}"`}>${mrHeirName(h)}</span>
       <div class="flex items-center gap-1.5">
         <button type="button" onclick="mrStep('${h.key}',-1)" class="w-6 h-6 rounded-full bg-[var(--navy-soft)] border border-white/20 hover:border-[var(--gold)] text-xs">−</button>
         <input type="number" id="mr_${h.key}" value="0" min="0" ${h.max?`max="${h.max}"`:''} class="w-10 text-center bg-transparent text-white text-xs outline-none">
         <button type="button" onclick="mrStep('${h.key}',1)" class="w-6 h-6 rounded-full bg-[var(--navy-soft)] border border-white/20 hover:border-[var(--gold)] text-xs">+</button>
       </div>
     </div>`;
-  }).join('');
+  };
+  const near = MR_HEIRS.filter(h => !h.far).map(cell).join('');
+  const far  = MR_HEIRS.filter(h => h.far).map(cell).join('');
+  grid.innerHTML = near + `<details class="col-span-full"><summary class="cursor-pointer text-[var(--gold)] text-xs py-1" data-i18n="ma_far_t">${T('ma_far_t')}</summary>
+    <div class="text-[11px] text-[var(--ink-dim)] mb-2" data-i18n="ma_far_d">${T('ma_far_d')}</div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">${far}</div></details>`;
 }
 
 function mrStep(key, dir){
@@ -103,6 +120,8 @@ function calcMirathEngine(input){
     fBrothers, fSisters, pBrothers, pSisters, mSiblings
   } = input;
 
+  MR_LAST_NOTES = [];
+  const far = {}; MR_HEIRS.forEach(h => { if(h.far) far[h.key] = (typeof input[h.key]==='number') ? input[h.key] : (input[h.key] ? 1 : 0); });
   const hasChildren = sons>0 || daughters>0;
   const hasGrandkids = !hasChildren && (sSons>0 || sDaughters>0);
   const hasMaleDescendantAsaba = sons>0 || sSons>0;   // a son's son (even beside daughters) is a male-line asaba and blocks siblings
@@ -214,6 +233,40 @@ function calcMirathEngine(input){
   shares.push(...asabaShares);
   let total = shares.reduce((a,[,f])=>a+f, 0);
 
+  // Distant agnates (asaba): only when no nearer asaba took the residue, and no son / son's son / father / grandfather exists.
+  if(asabaShares.length === 0 && total < 1 - 1e-9 && !(father || dada || sons>0 || sSons>0)){
+    const k = MR_AGN.find(x => far[x] > 0);
+    if(k){ shares.push(['agn_' + k, 1 - total]); total = 1; }
+  }
+
+  // Dhawil-arham (Hanafi, ahl al-qarabah): only if there is no fixed-share heir (except a spouse) and no asaba at all.
+  const nonSpouseNow = shares.filter(([l]) => l!=='husband' && l!=='wives');
+  if(nonSpouseNow.length === 0){
+    const rest = 1 - total;
+    const g = k => far[k] || 0;
+    let out = null;
+    if(g('dSon') || g('dDaughter')){                       // class 1: daughters' children
+      const p = g('dSon')*2 + g('dDaughter');
+      out = [['dSon', g('dSon')*2/p], ['dDaughter', g('dDaughter')/p]];
+    } else if(g('nana')){                                  // class 2: maternal grandfather
+      out = [['nana', 1]];
+    } else if(g('sisSon') || g('sisDaughter') || g('broDaughter')){   // class 3: children of siblings
+      const w = { sisSon: g('sisSon')*2, sisDaughter: g('sisDaughter'), broDaughter: g('broDaughter') };
+      const p = w.sisSon + w.sisDaughter + w.broDaughter;
+      out = Object.keys(w).map(k => [k, w[k]/p]);
+      if(Object.values(w).filter(x => x>0).length > 1) MR_LAST_NOTES.push('n_mix');
+    } else if(g('khala') || g('mamu') || g('phupi')){      // class 4: aunts and uncles (father's side 2/3, mother's side 1/3)
+      const pat = g('phupi'), mat = g('mamu')*2 + g('khala');
+      const sidePat = (pat && mat) ? 2/3 : (pat ? 1 : 0), sideMat = (pat && mat) ? 1/3 : (mat ? 1 : 0);
+      out = [['phupi', pat ? sidePat : 0], ['mamu', mat ? sideMat*g('mamu')*2/mat : 0], ['khala', mat ? sideMat*g('khala')/mat : 0]];
+    }
+    if(out){
+      out.forEach(([k,f]) => { if(f > 1e-12) shares.push(['dar_' + k, rest*f]); });
+      total = shares.reduce((a,[,f])=>a+f, 0);
+      MR_LAST_NOTES.push('n_dar');
+    }
+  }
+
   if(total > 1.0000001){
     const factor = 1/total;
     for(let i=0;i<shares.length;i++) shares[i][1] *= factor;
@@ -222,7 +275,7 @@ function calcMirathEngine(input){
 
   const leftover = 1 - total;
   if(leftover > 0.0000001){
-    const nonSpouse = shares.filter(([l])=>l!=='husband' && l!=='wives');
+    const nonSpouse = shares.filter(([l])=>l!=='husband' && l!=='wives');   // ('agn_'/'dar_' lines are already complete, leftover is 0)
     const nonSpouseTotal = nonSpouse.reduce((a,[,f])=>a+f,0);
     if(nonSpouseTotal > 0){
       for(let i=0;i<shares.length;i++){
@@ -237,6 +290,9 @@ function calcMirathEngine(input){
 
 
 /* ---- Excluded heirs (hajb): which selected heirs got nothing, and why ---- */
+function mirathNotesHtml(){
+  return MR_LAST_NOTES.map(n => `<div class="mt-2 text-[11px] text-amber-300 leading-relaxed"><i class="fa-solid fa-circle-info"></i> ${T('ma_' + n)}</div>`).join('');
+}
 function mirathExcludedHtml(input, shares){
   const I = input, got = k => shares.some(([key]) => key === k || key.startsWith(k + '_'));
   const sonLine = I.sons>0 || I.sSons>0;
@@ -256,6 +312,10 @@ function mirathExcludedHtml(input, shares){
   const map = [['sSons','ssons'],['sDaughters','sdaughters'],['father','father'],['mother','mother'],['dada','dada'],['dadi','dadi'],['nani','nani'],
                ['fBrothers','fbrothers'],['fSisters','fsisters'],['pBrothers','pbrothers'],['pSisters','psisters'],['mSiblings','msiblings'],
                ['sons','sons'],['daughters','daughters'],['husband','husband'],['wives','wives']];
+  MR_HEIRS.filter(h => h.far).forEach(h => {
+    if(!present(h.key) || shares.some(([key]) => key.endsWith('_' + h.key))) return;
+    rows.push('<li><strong>' + T('ma_h_' + h.key) + '</strong> — ' + T('ma_' + (MR_AGN.includes(h.key) ? 'x_agn' : 'x_dar')) + '</li>');
+  });
   map.forEach(([heir, pre]) => {
     if(!present(heir) || got(pre) || (pre==='daughters' && got('daughters'))) return;
     if(heir==='sSons') add(heir, 'x_son');
@@ -284,7 +344,8 @@ function calculateMirathAdvanced(){
 
   const hasAnyHeir = input.husband || input.wives>0 || input.sons>0 || input.daughters>0 ||
     input.sSons>0 || input.sDaughters>0 || input.father || input.mother || input.dada || input.dadi || input.nani ||
-    input.fBrothers>0 || input.fSisters>0 || input.pBrothers>0 || input.pSisters>0 || input.mSiblings>0;
+    input.fBrothers>0 || input.fSisters>0 || input.pBrothers>0 || input.pSisters>0 || input.mSiblings>0 ||
+    MR_HEIRS.some(h => h.far && input[h.key]);
 
   if(!hasAnyHeir){ resultDiv.innerHTML = T('mr_e_heir'); return; }
 
@@ -297,14 +358,14 @@ function calculateMirathAdvanced(){
     ? `<div class="mt-2 text-[11px] text-amber-300 leading-relaxed"><i class="fa-solid fa-triangle-exclamation"></i> ${T('ma_rest').replace('{p}', (restFrac*100).toFixed(2))}</div>` : '';
 
   const discNote = `<div class="mt-3 pt-2 border-t border-white/10 text-[11px] text-[var(--ink-dim)] leading-relaxed"><strong>${T('ma_disc_t')}</strong> ${T('ma_disc')}</div>`;
-  if(assetsMode){ resultDiv.innerHTML = maRender(shares, input) + mirathExcludedHtml(input, shares) + restNote + discNote; return; }   // in-kind result (mirath-assets.js)
+  if(assetsMode){ resultDiv.innerHTML = maRender(shares, input) + mirathExcludedHtml(input, shares) + mirathNotesHtml() + (typeof lawGuideHtml==='function' ? lawGuideHtml(input) : '') + restNote + discNote; return; }   // in-kind result (mirath-assets.js)
 
   resultDiv.innerHTML = shares.map(([key, frac]) => {
     const label = mrLabel(key);
     const amount = (frac * estate).toLocaleString(undefined,{maximumFractionDigits:2});
     const pct = (frac*100).toFixed(2);
     return `${label}: <strong>${amount}</strong> <span class="text-[var(--ink-dim)]">(${pct}%)</span>`;
-  }).join('<br>') + mirathExcludedHtml(input, shares) + restNote + discNote;
+  }).join('<br>') + mirathExcludedHtml(input, shares) + mirathNotesHtml() + (typeof lawGuideHtml==='function' ? lawGuideHtml(input) : '') + restNote + discNote;
 }
 
 document.addEventListener('DOMContentLoaded', () => {
