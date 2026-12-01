@@ -90,7 +90,19 @@
       <div class="book-tab" data-book="ibnmajah" onclick="selectBook('ibnmajah')">سنن ابن ماجہ</div>
     </div>
 
-    <div class="flex flex-col sm:flex-row items-center gap-3 justify-between mb-3">
+    <div class="flex gap-2 mb-3">
+      <div class="toggle-chip active" id="mode-num" onclick="setMode('num')">حدیث نمبر کے مطابق</div>
+      <div class="toggle-chip" id="mode-kitab" onclick="setMode('kitab')">کتاب / باب کے مطابق</div>
+    </div>
+
+    <div id="kitabBar" class="hidden flex items-center gap-2 mb-3">
+      <button onclick="changeKitab(-1)" class="lang-pill w-10 h-10 rounded-full font-bold hover:border-[var(--gold)]"><i class="fa-solid fa-chevron-right"></i></button>
+      <input type="number" id="kitabNumInput" value="1" min="1" onchange="loadKitab()" class="lang-pill w-24 text-center text-sm rounded-lg py-2 px-2 outline-none font-bold">
+      <button onclick="changeKitab(1)" class="lang-pill w-10 h-10 rounded-full font-bold hover:border-[var(--gold)]"><i class="fa-solid fa-chevron-left"></i></button>
+      <span class="text-[11px] text-[var(--ink-dim)]">کتاب نمبر (جیسے بخاری میں 1 = کتاب بدء الوحی)۔ نام لوڈ ہونے پر اوپر نظر آئے گا۔</span>
+    </div>
+
+    <div id="numBar" class="flex flex-col sm:flex-row items-center gap-3 justify-between mb-3">
       <div class="flex items-center gap-2">
         <button onclick="changeHadithNum(-1)" class="lang-pill w-10 h-10 rounded-full font-bold hover:border-[var(--gold)]"><i class="fa-solid fa-chevron-right"></i></button>
         <input type="number" id="hadithNumInput" value="1" min="1" onchange="loadHadith()" class="lang-pill w-24 text-center text-sm rounded-lg py-2 px-2 outline-none font-bold">
@@ -184,13 +196,18 @@ const BOOKS = {
 };
 
 let currentBook = 'bukhari';
+let mode = 'num';                  // 'num' = one hadith by number, 'kitab' = a whole book (section) of the collection
+let kitabData = null, kitabShown = 0;
+const KITAB_PAGE = 20;             // hadith drawn per page in kitab mode
+function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+const HBASE = 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions';
 let activeLayers = { ar: true, ur: true, en: false };
 let currentHadithData = null;
 
 function toggleLayer(key){
   activeLayers[key] = !activeLayers[key];
   document.getElementById('chip-'+key).classList.toggle('active', activeLayers[key]);
-  renderHadith();
+  if(mode === 'kitab') renderKitab(false); else renderHadith();
 }
 
 function selectBook(book){
@@ -198,8 +215,75 @@ function selectBook(book){
   document.querySelectorAll('.book-tab').forEach(t => t.classList.toggle('active', t.dataset.book === book));
   document.getElementById('bookHeading').textContent = BOOKS[book].title;
   document.getElementById('hadithNumInput').value = 1;
-  loadHadith();
+  document.getElementById('kitabNumInput').value = 1;
+  if(mode === 'kitab') loadKitab(); else loadHadith();
 }
+
+function setMode(m){
+  mode = m;
+  document.getElementById('mode-num').classList.toggle('active', m === 'num');
+  document.getElementById('mode-kitab').classList.toggle('active', m === 'kitab');
+  document.getElementById('numBar').classList.toggle('hidden', m !== 'num');
+  document.getElementById('kitabBar').classList.toggle('hidden', m !== 'kitab');
+  if(m === 'kitab') loadKitab(); else { document.getElementById('bookHeading').textContent = BOOKS[currentBook].title; loadHadith(); }
+}
+function changeKitab(delta){
+  const input = document.getElementById('kitabNumInput');
+  input.value = Math.max(1, parseInt(input.value || '1') + delta);
+  loadKitab();
+}
+async function loadKitab(){
+  const n = parseInt(document.getElementById('kitabNumInput').value || '1');
+  const book = BOOKS[currentBook];
+  document.getElementById('loaderBox').classList.remove('hidden');
+  document.getElementById('hadithContainer').innerHTML = '';
+  document.getElementById('errorBox').classList.add('hidden');
+  document.getElementById('offlineBadge').classList.add('hidden');
+  let fromCache = false;
+  const got = {};
+  try{
+    for(const [k, ed] of [['ar', book.ar], ['ur', book.ur], ['en', book.en]]){
+      try{
+        const r = await fetchWithCache(`qasmi_hsec_${ed}_${n}`, `${HBASE}/${ed}/sections/${n}.json`);
+        got[k] = r.data; fromCache = fromCache || r.fromCache;
+      }catch(e){ if(k === 'ar') throw e; got[k] = null; }
+    }
+  }catch(e){
+    document.getElementById('loaderBox').classList.add('hidden');
+    document.getElementById('errorBox').classList.remove('hidden');
+    document.getElementById('errorBox').textContent = 'اس نمبر کی کتاب موجود نہیں — نمبر کم کر کے دیکھیں یا انٹرنیٹ چیک کریں۔';
+    return;
+  }
+  const byNum = (d) => { const m = {}; ((d && d.hadiths) || []).forEach(x => { m[x.hadithnumber] = x.text; }); return m; };
+  const ar = byNum(got.ar), ur = byNum(got.ur), en = byNum(got.en);
+  const meta = (got.ar && got.ar.metadata) || {};
+  const secName = (meta.section && (meta.section[n] || Object.values(meta.section)[0])) || '';
+  const enName = (got.en && got.en.metadata && got.en.metadata.section && Object.values(got.en.metadata.section)[0]) || '';
+  const nums = Object.keys(ar).map(Number).sort((a,b) => a - b);
+  kitabData = { n, title: [secName, enName].filter((v,i,a) => v && a.indexOf(v) === i).join(' — '), nums, ar, ur, en };
+  kitabShown = 0;
+  document.getElementById('loaderBox').classList.add('hidden');
+  if(fromCache) document.getElementById('offlineBadge').classList.remove('hidden');
+  renderKitab(true);
+}
+function renderKitab(reset){
+  if(!kitabData) return;
+  const c = document.getElementById('hadithContainer');
+  document.getElementById('bookHeading').textContent = `${BOOKS[currentBook].title} — کتاب ${kitabData.n}${kitabData.title ? ': ' + kitabData.title : ''} (${kitabData.nums.length} احادیث)`;
+  if(reset) kitabShown = Math.min(KITAB_PAGE, kitabData.nums.length);
+  let html = '';
+  kitabData.nums.slice(0, kitabShown).forEach(num => {
+    html += `<div class="pb-4 mb-4 border-b border-white/10"><div class="mb-2"><span class="hadith-num-badge">#${num}</span></div>`;
+    if(activeLayers.ar && kitabData.ar[num]) html += `<p class="hadith-arabic">${esc(kitabData.ar[num])}</p>`;
+    if(activeLayers.ur && kitabData.ur[num]) html += `<p class="hadith-translation">${esc(kitabData.ur[num])}</p>`;
+    if(activeLayers.en && kitabData.en[num]) html += `<p class="hadith-translation">${esc(kitabData.en[num])}</p>`;
+    html += '</div>';
+  });
+  if(kitabShown < kitabData.nums.length)
+    html += `<div class="text-center no-print"><button onclick="kitabMore()" class="lang-pill text-xs rounded-lg py-2.5 px-5 font-bold hover:border-[var(--gold)]">مزید دکھائیں (${kitabData.nums.length - kitabShown} باقی)</button></div>`;
+  c.innerHTML = html || '<p class="text-center text-[var(--ink-dim)] text-sm py-6">اس کتاب میں متن دستیاب نہیں۔</p>';
+}
+function kitabMore(){ kitabShown = Math.min(kitabShown + KITAB_PAGE, kitabData.nums.length); renderKitab(false); }
 
 function changeHadithNum(delta){
   const input = document.getElementById('hadithNumInput');
@@ -214,7 +298,7 @@ async function fetchWithCache(cacheKey, url){
     try{ return { data: JSON.parse(cached), fromCache: true }; }catch(e){}
   }
   const res = await fetch(url);
-  if(!res.ok) throw new Error('not ok');
+  if(!res.ok){ const er = new Error('not ok'); er.status = res.status; throw er; }
   const json = await res.json();
   try{ localStorage.setItem(cacheKey, JSON.stringify(json)); }catch(e){}
   return { data: json, fromCache: false };
@@ -274,9 +358,9 @@ function renderHadith(){
   const enText = extractText(currentHadithData.en, 'text');
 
   let html = `<div class="mb-3"><span class="hadith-num-badge">#${num}</span></div>`;
-  if(activeLayers.ar && arText) html += `<p class="hadith-arabic">${arText}</p>`;
-  if(activeLayers.ur && urText) html += `<p class="hadith-translation">${urText}</p>`;
-  if(activeLayers.en && enText) html += `<p class="hadith-translation">${enText}</p>`;
+  if(activeLayers.ar && arText) html += `<p class="hadith-arabic">${esc(arText)}</p>`;
+  if(activeLayers.ur && urText) html += `<p class="hadith-translation">${esc(urText)}</p>`;
+  if(activeLayers.en && enText) html += `<p class="hadith-translation">${esc(enText)}</p>`;
   if(!arText && !urText && !enText) html += `<p class="text-center text-[var(--ink-dim)] text-sm py-6">اس نمبر پر متن دستیاب نہیں۔</p>`;
 
   document.getElementById('hadithContainer').innerHTML = html;

@@ -388,8 +388,8 @@ function populateCurrencySelects(){
     from.appendChild(new Option(`${code.toUpperCase()} — ${name}`, code));
     to.appendChild(new Option(`${code.toUpperCase()} — ${name}`, code));
   });
-  from.value = 'aed';
-  to.value = 'pkr';
+  from.value = 'aed';   // default pair: UAE Dirham -> Bangladeshi Taka
+  to.value = 'bdt';
 }
 
 async function fetchCurrencyRates(base){

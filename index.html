@@ -182,6 +182,43 @@
   </div>
 </section>
 
+<!-- CURRENCY CONVERTER (moved up: AED -> BDT default) -->
+<section id="currency-section" class="max-w-7xl mx-auto px-5 py-6 relative z-10 border-t border-white/10">
+  <div class="max-w-3xl mx-auto">
+      <!-- LIVE CURRENCY CONVERTER -->
+      <div id="currency-card" class="card-box p-6 fade-up border-2 border-[var(--gold)]/40 relative">
+        <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
+          <div class="flex items-center gap-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-money-bill-transfer"></i></div>
+            <div><h3 class="font-bold text-lg text-white" data-i18n="x_cur_title">Live Currency Converter</h3><p class="text-[10px] text-[var(--emerald)]" data-i18n="x_cur_sub">Exchange rates updated daily</p></div>
+          </div>
+        </div>
+        <div class="bg-[var(--navy-soft)] p-4 rounded-xl border border-white/10">
+          <div class="grid sm:grid-cols-5 gap-2 items-end">
+            <div class="sm:col-span-2">
+              <label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="x_cur_amount">Amount</label>
+              <input type="number" id="curAmount" value="1" oninput="convertCurrency()" class="w-full bg-[var(--navy-card)] text-xs text-white p-2.5 rounded border border-white/20 outline-none focus:border-[var(--gold)]">
+            </div>
+            <div>
+              <label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="x_cur_from">From</label>
+              <select id="curFrom" onchange="convertCurrency()" class="w-full lang-pill text-xs rounded-lg py-2.5 px-2 outline-none font-bold"></select>
+            </div>
+            <div class="text-center pb-2.5">
+              <button onclick="swapCurrency()" class="w-8 h-8 rounded-full lang-pill hover:border-[var(--gold)]"><i class="fa-solid fa-arrows-left-right text-xs"></i></button>
+            </div>
+            <div>
+              <label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="x_cur_to">To</label>
+              <select id="curTo" onchange="convertCurrency()" class="w-full lang-pill text-xs rounded-lg py-2.5 px-2 outline-none font-bold"></select>
+            </div>
+          </div>
+          <div id="curResult" class="mt-4 text-center p-3 bg-[var(--navy-card)] border border-[var(--gold)]/40 rounded-lg">
+            <span class="text-lg font-bold gold-text" id="curResultText">—</span>
+          </div>
+          <p class="text-[9px] text-[var(--ink-dim)] opacity-70 mt-2 text-center" id="curUpdatedNote" data-i18n="x_cur_loading">Loading rates...</p>
+        </div>
+      </div>
+  </div>
+</section>
+
 <!-- AUDIO HUB (real streaming — compact size) -->
 <audio id="quranAudio" preload="metadata"></audio>
 <section id="audio-hub" class="max-w-7xl mx-auto px-5 py-5 relative z-10 border-t border-white/10">
@@ -339,37 +376,6 @@
       </div>
     </div>
 
-      <!-- LIVE CURRENCY CONVERTER -->
-      <div id="currency-card" class="card-box p-6 fade-up border-2 border-[var(--gold)]/40 relative sm:col-span-2">
-        <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
-          <div class="flex items-center gap-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-money-bill-transfer"></i></div>
-            <div><h3 class="font-bold text-lg text-white" data-i18n="x_cur_title">Live Currency Converter</h3><p class="text-[10px] text-[var(--emerald)]" data-i18n="x_cur_sub">Exchange rates updated daily</p></div>
-          </div>
-        </div>
-        <div class="bg-[var(--navy-soft)] p-4 rounded-xl border border-white/10">
-          <div class="grid sm:grid-cols-5 gap-2 items-end">
-            <div class="sm:col-span-2">
-              <label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="x_cur_amount">Amount</label>
-              <input type="number" id="curAmount" value="1" oninput="convertCurrency()" class="w-full bg-[var(--navy-card)] text-xs text-white p-2.5 rounded border border-white/20 outline-none focus:border-[var(--gold)]">
-            </div>
-            <div>
-              <label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="x_cur_from">From</label>
-              <select id="curFrom" onchange="convertCurrency()" class="w-full lang-pill text-xs rounded-lg py-2.5 px-2 outline-none font-bold"></select>
-            </div>
-            <div class="text-center pb-2.5">
-              <button onclick="swapCurrency()" class="w-8 h-8 rounded-full lang-pill hover:border-[var(--gold)]"><i class="fa-solid fa-arrows-left-right text-xs"></i></button>
-            </div>
-            <div>
-              <label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="x_cur_to">To</label>
-              <select id="curTo" onchange="convertCurrency()" class="w-full lang-pill text-xs rounded-lg py-2.5 px-2 outline-none font-bold"></select>
-            </div>
-          </div>
-          <div id="curResult" class="mt-4 text-center p-3 bg-[var(--navy-card)] border border-[var(--gold)]/40 rounded-lg">
-            <span class="text-lg font-bold gold-text" id="curResultText">—</span>
-          </div>
-          <p class="text-[9px] text-[var(--ink-dim)] opacity-70 mt-2 text-center" id="curUpdatedNote" data-i18n="x_cur_loading">Loading rates...</p>
-        </div>
-      </div>
     </div>
 
 </section>
@@ -461,6 +467,7 @@
 <script src="assets/js/lang-ma.js"></script>
 <script src="assets/js/calculators.js"></script>
 <script src="assets/js/mirath-assets.js"></script>
+<script src="assets/js/bd-land.js"></script>
 <script src="assets/js/law-guide.js"></script>
 <script src="assets/js/search.js"></script>
 <script src="assets/js/ai.js"></script>

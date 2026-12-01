@@ -35,6 +35,15 @@ const MA_UNITS = [
   { id:'kora',    fam:'area', f:216,        n:{en:'Kora (1/4 gonda)', ur:'کوڑا', bn:'কড়া', hi:'कौड़ा'}, reg:['bd'], approx:true },
   { id:'kranti',  fam:'area', f:72,         n:{en:'Kranti (1/3 kora)', ur:'کرانتی', bn:'ক্রান্তি', hi:'क्रांति'}, reg:['bd'], approx:true },
   { id:'til',     fam:'area', f:3.6,        n:{en:'Til (1/20 kranti)', ur:'تل', bn:'তিল', hi:'तिल'}, reg:['bd'], approx:true },
+  /* regional Bangladesh units: shown only when the chosen district profile (bd-land.js) defines them */
+  { id:'pakhi',   fam:'area', f:26*435.6,    n:{en:'Pakhi',  ur:'پاکھی',  bn:'পাখি',  hi:'पाखी'},   reg:['bd'], approx:true, prof:true },
+  { id:'doan',    fam:'area', f:24*435.6,    n:{en:'Doan',   ur:'دوان',   bn:'দোন',   hi:'दोन'},    reg:['bd'], approx:true, prof:true },
+  { id:'poa',     fam:'area', f:6*435.6,     n:{en:'Poa',    ur:'پوا',    bn:'পোয়া',  hi:'पोआ'},    reg:['bd'], approx:true, prof:true },
+  { id:'hal',     fam:'area', f:360*435.6,   n:{en:'Hal',    ur:'ہال',    bn:'হাল',   hi:'हाल'},    reg:['bd'], approx:true, prof:true },
+  { id:'kedar',   fam:'area', f:30*435.6,    n:{en:'Kedar',  ur:'کیدار',  bn:'কেদার',  hi:'केदार'},  reg:['bd'], approx:true, prof:true },
+  { id:'ara',     fam:'area', f:160*435.6,   n:{en:'Ara',    ur:'آرا',    bn:'আড়া',   hi:'आरा'},    reg:['bd'], approx:true, prof:true },
+  { id:'butha',   fam:'area', f:50*435.6,    n:{en:'Butha',  ur:'بوتھا',  bn:'বুঠা',   hi:'बुथा'},   reg:['bd'], approx:true, prof:true },
+  { id:'kati',    fam:'area', f:20*435.6,    n:{en:'Kati',   ur:'کاٹی',   bn:'কাটি',   hi:'काटी'},   reg:['bd'], approx:true, prof:true },
   { id:'gunta',   fam:'area', f:1089,       n:{en:'Gunta',   ur:'گنٹھا',    bn:'গুন্ঠা',    hi:'गुंठा'},       reg:['in'] },
   { id:'marla',   fam:'area', f:272.25,     n:{en:'Marla',   ur:'مرلہ',     bn:'মারলা',    hi:'मरला'},        reg:['pk','in'] },
   { id:'kanal',   fam:'area', f:5445,       n:{en:'Kanal',   ur:'کنال',     bn:'কানাল',    hi:'कनाल'},        reg:['pk','in'] },
@@ -74,7 +83,7 @@ const MA_REGIONS = ['gen','bd','pk','in'];
 /* Land breakdown presets per region (largest unit first). First one is the default. */
 const MA_AREA_CHAINS = {
   gen:[['acre','sqft'], ['hectare','sqm']],
-  bd: [['bigha','katha','chhatak','sqft'], ['kani','gonda','kora','kranti','til'], ['kani','gonda','sqft'], ['katha','chhatak','sqft'], ['shatak','sqft'], ['acre','shatak']],
+  bd: [['bigha','katha','chhatak','sqft'], ['bigha','shatak'], ['kani','gonda','kora','shatak'], ['kani','shatak'], ['kati','kora','shatak'], ['ara','butha','katha','shatak'], ['pakhi','shatak'], ['hal','kedar','shatak'], ['doan','poa','shatak'], ['kani','gonda','kora','kranti','til'], ['kani','gonda','sqft'], ['katha','chhatak','sqft'], ['shatak','sqft'], ['acre','shatak']],
   pk: [['kanal','marla','sqft'], ['acre','kanal','marla'], ['murabba','acre','kanal']],
   in: [['bigha','katha','sqft'], ['acre','gunta','sqft'], ['acre','shatak'], ['kanal','marla']]
 };
@@ -89,13 +98,15 @@ function maSave(){ try{ localStorage.setItem(MA_KEY, JSON.stringify({ custom:MA.
 /* ---------- unit helpers ---------- */
 function maLang(){ return (document.getElementById('htmlRoot') && document.getElementById('htmlRoot').lang) || 'en'; }
 function maAllUnits(){
-  const base = MA_UNITS.map(u => Object.assign({}, u, { f: (MA.store.over[u.id] > 0) ? MA.store.over[u.id] : u.f, orig:u.f }));
+  const po = MA.bdOver || {};   // district profile values (bd-land.js); the user's own edits still win
+  const base = MA_UNITS.map(u => Object.assign({}, u, { f: (MA.store.over[u.id] > 0) ? MA.store.over[u.id] : (po[u.id] > 0 ? po[u.id] : u.f), orig:(po[u.id] > 0 ? po[u.id] : u.f) }));
   const custom = MA.store.custom.map(c => ({ id:c.id, fam:'area', f:c.f, n:{en:c.name}, reg:['gen','bd','pk','in'], custom:true, orig:c.f }));
   return base.concat(custom);
 }
 function maUnit(id){ return maAllUnits().find(u => u.id === id); }
 function maUnitName(u){ return (u.n[maLang()] || u.n.en); }
-function maUnitsFor(fams){ return maAllUnits().filter(u => fams.includes(u.fam) && (u.reg.includes(MA.region) || u.custom)); }
+function maVisible(u){ return u.custom || (u.reg.includes(MA.region) && (!u.prof || (MA.bdOver && u.id in MA.bdOver))); }
+function maUnitsFor(fams){ return maAllUnits().filter(u => fams.includes(u.fam) && maVisible(u)); }
 
 /* ---------- number helpers ---------- */
 function maNum(x, d){ d = (d === undefined) ? 4 : d; return parseFloat(Number(x).toFixed(d)).toLocaleString(undefined, { maximumFractionDigits:d }); }
@@ -152,6 +163,7 @@ function maBuild(){
       <div><label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="ma_chain"></label>
         <select id="maChain" class="w-full bg-[var(--navy-card)] text-xs text-white p-2 rounded border border-white/20"></select></div>
     </div>
+    <div id="maBdBox" class="hidden bg-[var(--navy-card)] border border-white/10 rounded-lg p-2"></div>
     <div id="maRows" class="space-y-2"></div>
     <button type="button" id="maAdd" class="w-full border border-dashed border-[var(--gold)]/60 text-[var(--gold)] text-xs font-bold py-2 rounded hover:bg-[var(--gold)]/10">
       <i class="fa-solid fa-plus"></i> <span data-i18n="ma_add">Add asset</span></button>
@@ -197,6 +209,7 @@ function maSetMode(m){
 }
 
 function maRefreshAll(){
+  try{ if(typeof bdOnRefresh === 'function') bdOnRefresh(); }catch(e){}   // Bangladesh district profile (sets MA.bdOver first)
   // region + chain selects
   const rs = document.getElementById('maRegion');
   rs.innerHTML = MA_REGIONS.map(r => maOpt(r, maT('r_' + r), r === MA.region)).join('');
@@ -246,7 +259,7 @@ function maFillUnits(id){
 /* ---------- unit value editor ---------- */
 function maDrawUnitTable(){
   const t = document.getElementById('maUnitTable'); if(!t) return;
-  const rows = maAllUnits().filter(u => (u.fam === 'area' || u.fam === 'weight') && (u.reg.includes(MA.region) || u.custom));
+  const rows = maAllUnits().filter(u => (u.fam === 'area' || u.fam === 'weight') && maVisible(u));
   t.innerHTML = rows.map(u => `
     <div class="grid grid-cols-[1fr_6rem_auto] gap-1 items-center text-[11px]">
       <span class="truncate">1 ${maUnitName(u)} ${u.approx ? '<span class="text-amber-300" title="' + maT('approx') + '">≈</span>' : ''}<span class="text-[var(--ink-dim)]"> = ${u.fam === 'area' ? maT('sqft_eq') : maT('gram_eq')}…</span></span>
