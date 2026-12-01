@@ -34,6 +34,10 @@
   .stage-tab:hover{border-color:var(--gold);}
   .stage-tab.active{background:rgba(212,175,55,0.15);border-color:var(--gold);color:var(--gold-bright);}
   .book-row{display:flex;justify-content:space-between;align-items:center;background:var(--navy-soft);border:1px solid rgba(212,175,55,0.15);border-radius:8px;padding:10px 14px;margin-bottom:8px;}
+  .book-tr td{background:var(--navy-soft);border-top:1px solid rgba(212,175,55,0.12);border-bottom:1px solid rgba(212,175,55,0.12);}
+  .book-tr td:first-child{border-right:1px solid rgba(212,175,55,0.12);border-radius:0 8px 8px 0;}
+  .book-tr td:last-child{border-left:1px solid rgba(212,175,55,0.12);border-radius:8px 0 0 8px;}
+  summary{list-style:none;} summary::-webkit-details-marker{display:none;}
   .subject-tag{background:rgba(18,168,131,0.15);border:1px solid rgba(18,168,131,0.4);color:var(--emerald);font-size:9px;padding:2px 8px;border-radius:8px;}
   .floating-audio{ position:fixed; bottom:22px; right:22px; z-index:200; }
   html[dir="rtl"] .floating-audio{ right:auto; left:22px; }
@@ -67,27 +71,33 @@
   <div class="card-box p-6">
     <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-book-open-reader"></i> درسِ نظامی کیا ہے؟</h2>
     <p class="text-sm leading-loose text-[var(--ink-dim)]">
-      درسِ نظامی برصغیر پاک و ہند کے دینی مدارس میں پڑھایا جانے والا روایتی نصاب ہے، جسے ملا نظام الدین سہالوی (م 1748ء) نے ترتیب دیا۔ اس میں عربی زبان کے بنیادی علوم سے لے کر قرآن، حدیث اور فقہ کی اعلیٰ کتب تک، تقریباً آٹھ سال کا نصاب شامل ہے۔ آج بھی دارالعلوم دیوبند اور اس سے ملحقہ ہزاروں مدارس اسی نصاب کی بنیاد پر تعلیم دیتے ہیں۔
+      درسِ نظامی برصغیر پاک و ہند کے دینی مدارس میں پڑھایا جانے والا روایتی نصاب ہے، جسے ملا نظام الدین سہالوی (م 1748ء) نے ترتیب دیا۔ اس میں عربی زبان کے بنیادی علوم سے لے کر قرآن، حدیث اور فقہ کی اعلیٰ کتب تک، تقریباً آٹھ سال کا نصاب شامل ہے۔ اس پورٹل میں درجہ بہ درجہ نصاب دارالعلوم دیوبند کے مطابق دیا گیا ہے، جسے ہم بنیاد مانتے ہیں۔ آج بھی دارالعلوم دیوبند اور اس سے ملحقہ ہزاروں مدارس اسی نصاب کی بنیاد پر تعلیم دیتے ہیں۔
     </p>
   </div>
 </section>
 
 <!-- STAGES -->
 <section class="max-w-5xl mx-auto px-5 py-6 relative z-10">
-  <div class="card-box p-6">
-    <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-stairs"></i> درجات (کلاسیں)</h2>
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2" id="stageTabs">
-      <div class="stage-tab active" data-stage="0" onclick="selectStage(0)">اولیٰ</div>
-      <div class="stage-tab" data-stage="1" onclick="selectStage(1)">ثانیہ</div>
-      <div class="stage-tab" data-stage="2" onclick="selectStage(2)">ثالثہ</div>
-      <div class="stage-tab" data-stage="3" onclick="selectStage(3)">رابعہ</div>
-      <div class="stage-tab" data-stage="4" onclick="selectStage(4)">خامسہ</div>
-      <div class="stage-tab" data-stage="5" onclick="selectStage(5)">سادسہ</div>
-      <div class="stage-tab" data-stage="6" onclick="selectStage(6)">سابعہ (فضیلت)</div>
-      <div class="stage-tab" data-stage="7" onclick="selectStage(7)">دورۂ حدیث</div>
-    </div>
-    <p class="text-xs text-[var(--ink-dim)] mb-3">نوٹ: مختلف مدارس میں کتابوں کی تقسیم درجے کے حساب سے تھوڑی مختلف ہو سکتی ہے — یہ عمومی و معروف ترتیب ہے۔</p>
+  <div class="card-box p-5 sm:p-6">
+    <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-stairs"></i> درجات اور نصاب</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3" id="stageTabs"></div>
     <div id="stageContent"></div>
+    <p class="text-[10px] text-[var(--ink-dim)] mt-3" id="darsSrc"></p>
+  </div>
+</section>
+
+<section class="max-w-5xl mx-auto px-5 py-2 relative z-10">
+  <div class="madhab-note">
+    <i class="fa-solid fa-circle-info"></i> <b>چھ سالہ نظام والے مدارس:</b> جن مدارس میں عربی کا دورانیہ آٹھ کے بجائے چھ سال ہے، وہاں کتابیں تقریباً یہی ہیں، صرف ان کی ترتیب اور کس سال میں کون سی کتاب آئے گی — اس میں کچھ آگے پیچھے ہوتا ہے۔ ایسے مدرسے کے طالب علم کتابوں کی فہرست اسی نصاب سے ملا کر دیکھیں۔
+  </div>
+</section>
+
+<!-- TAKMILAT -->
+<section class="max-w-5xl mx-auto px-5 py-6 relative z-10">
+  <div class="card-box p-5 sm:p-6">
+    <h2 class="section-heading font-display font-bold text-xl gold-text"><i class="fa-solid fa-medal"></i> تکمیلات و تخصصات (فضیلت کے بعد)</h2>
+    <p class="text-xs text-[var(--ink-dim)] mb-3">دورۂ حدیث کے بعد کے ۱۷ درجات۔ کسی درجے پر کلک کر کے اس کا نصاب دیکھیں۔</p>
+    <div id="takmilList"></div>
   </div>
 </section>
 
@@ -127,70 +137,40 @@ function resizeFont(dir){
   localStorage.setItem('qasmi_font_scale', currentFontSizeRem);
 }
 
-const STAGES = [
-  { name:'اولیٰ', books:[
-    {subject:'نحو', title:'نحو میر، ہدایۃ النحو'},
-    {subject:'صرف', title:'علم الصیغہ، پنج گنج'},
-    {subject:'عربی زبان', title:'اردو کا پہلا/دوسرا درجہ (زبان کی بنیاد)'}
-  ]},
-  { name:'ثانیہ', books:[
-    {subject:'نحو', title:'کافیہ'},
-    {subject:'صرف', title:'شرح مأۃ عامل، مرقات'},
-    {subject:'منطق', title:'صغریٰ کبریٰ، ایساغوجی'}
-  ]},
-  { name:'ثالثہ', books:[
-    {subject:'نحو', title:'شرح جامی'},
-    {subject:'منطق', title:'شرح تہذیب المنطق'},
-    {subject:'بلاغت', title:'مختصر المعانی (ابتدائی حصہ)'},
-    {subject:'فقہ', title:'شرح وقایہ (حصہ اول)'}
-  ]},
-  { name:'رابعہ', books:[
-    {subject:'بلاغت', title:'مختصر المعانی (مکمل)'},
-    {subject:'فقہ', title:'شرح وقایہ (حصہ دوم)، کنز الدقائق'},
-    {subject:'اصولِ فقہ', title:'اصول الشاشی'},
-    {subject:'منطق', title:'قطبی'}
-  ]},
-  { name:'خامسہ', books:[
-    {subject:'فقہ', title:'ہدایہ (حصہ اول)'},
-    {subject:'اصولِ فقہ', title:'نور الانوار'},
-    {subject:'میراث', title:'سراجی'},
-    {subject:'منطق', title:'میر قطبی، شرح تہذیب'}
-  ]},
-  { name:'سادسہ', books:[
-    {subject:'فقہ', title:'ہدایہ (حصہ دوم و سوم)'},
-    {subject:'تفسیر', title:'تفسیر جلالین (آغاز)'},
-    {subject:'حدیث', title:'مشکاۃ المصابیح (آغاز)'}
-  ]},
-  { name:'سابعہ (فضیلت)', books:[
-    {subject:'تفسیر', title:'تفسیر جلالین (مکمل)، تفسیر بیضاوی (انتخاب)'},
-    {subject:'حدیث', title:'مشکاۃ المصابیح (مکمل)'},
-    {subject:'فقہ', title:'ہدایہ (حصہ چہارم)'},
-    {subject:'اصولِ فقہ', title:'حسامی، توضیح و تلویح (انتخاب)'}
-  ]},
-  { name:'دورۂ حدیث', books:[
-    {subject:'حدیث', title:'صحیح بخاری'},
-    {subject:'حدیث', title:'صحیح مسلم'},
-    {subject:'حدیث', title:'سنن ابو داؤد'},
-    {subject:'حدیث', title:'جامع ترمذی'},
-    {subject:'حدیث', title:'سنن نسائی'},
-    {subject:'حدیث', title:'سنن ابن ماجہ'},
-    {subject:'حدیث', title:'موطأ امام مالک، موطأ امام محمد، شرح معانی الآثار'}
-  ]}
-];
-
-function selectStage(idx){
-  document.querySelectorAll('.stage-tab').forEach(t => t.classList.toggle('active', parseInt(t.dataset.stage) === idx));
-  const stage = STAGES[idx];
-  const container = document.getElementById('stageContent');
-  container.innerHTML = stage.books.map(b => `
-    <div class="book-row">
-      <span class="text-sm text-white font-bold">${b.title}</span>
-      <span class="subject-tag">${b.subject}</span>
-    </div>
-  `).join('');
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function rowsTable(rows){
+  return '<div class="overflow-x-auto"><table class="w-full text-sm" style="border-collapse:separate;border-spacing:0 6px">'+
+   '<thead><tr class="text-[11px] text-[var(--ink-dim)]"><th class="text-right px-2 py-1" style="width:22%">فن</th><th class="text-right px-2 py-1">نصاب</th><th class="px-2 py-1" style="width:14%">ہفتہ وار گھنٹے</th></tr></thead><tbody>'+
+   rows.map(function(r){
+     return '<tr class="book-tr"><td class="px-2 py-2 align-top"><span class="subject-tag">'+esc(r[0])+'</span></td>'+
+       '<td class="px-2 py-2 text-white leading-loose">'+esc(r[1])+'</td>'+
+       '<td class="px-2 py-2 text-center gold-text font-bold align-top">'+esc(r[2]===''?'—':r[2])+'</td></tr>';
+   }).join('')+'</tbody></table></div>';
 }
-
-document.addEventListener('DOMContentLoaded', () => selectStage(0));
+function selectStage(idx){
+  document.querySelectorAll('.stage-tab').forEach(function(t){t.classList.toggle('active', parseInt(t.dataset.stage)===idx);});
+  var y=DARS_YEARS[idx];
+  var h='<h3 class="font-bold gold-text mb-2">'+esc(y.name)+'</h3>'+rowsTable(y.rows);
+  if(y.note) h+='<p class="text-xs text-[var(--ink-dim)] mt-2"><i class="fa-solid fa-moon"></i> '+esc(y.note)+'</p>';
+  document.getElementById('stageContent').innerHTML=h;
+}
+function buildStages(){
+  document.getElementById('stageTabs').innerHTML=DARS_YEARS.map(function(y,i){
+    return '<div class="stage-tab'+(i===0?' active':'')+'" data-stage="'+i+'" onclick="selectStage('+i+')">'+esc(y.alt)+'<div class="text-[9px] font-normal opacity-70">سال '+y.id+'</div></div>';
+  }).join('');
+  document.getElementById('darsSrc').textContent=DARS_SOURCE+' — گھنٹوں اور ناموں کی تصحیح کے لیے dars-data.js میں اصلاح کی جا سکتی ہے۔';
+  selectStage(0);
+}
+function buildTakmil(){
+  document.getElementById('takmilList').innerHTML=DARS_TAKMIL.map(function(t,i){
+    var body='';
+    if(t.desc) body+='<p class="text-xs text-[var(--ink-dim)] leading-loose">'+esc(t.desc)+'</p>';
+    if(t.rows) body+=rowsTable(t.rows);
+    if(t.sub) body+=t.sub.map(function(s){return '<h4 class="font-bold text-white text-sm mt-3 mb-1">'+esc(s.title)+'</h4>'+rowsTable(s.rows);}).join('');
+    return '<details class="bg-[var(--navy-soft)] rounded-lg mb-2 border border-white/10"><summary class="cursor-pointer px-3 py-3 text-sm font-bold text-white flex justify-between gap-2"><span>'+(i+1)+'۔ '+esc(t.name)+'</span><span class="subject-tag">'+esc(t.dur)+'</span></summary><div class="px-3 pb-3">'+body+'</div></details>';
+  }).join('');
+}
+document.addEventListener('DOMContentLoaded', function(){ buildStages(); buildTakmil(); });
 </script>
 <!-- FLOATING AUDIO SHORTCUT (links back to the live player on the homepage) -->
 <a href="index.html#audio-hub" class="floating-audio floating-audio-fab no-print" title="تلاوت سننے کے لیے آڈیو ہب پر جائیں">
@@ -198,6 +178,7 @@ document.addEventListener('DOMContentLoaded', () => selectStage(0));
 </a>
 
 <link rel="stylesheet" href="assets/css/nav.css">
+<script src="assets/js/dars-data.js"></script>
 <script src="assets/js/lang.js"></script>
 <script src="assets/js/lang-ui.js"></script>
 <script src="assets/js/nav.js"></script>
